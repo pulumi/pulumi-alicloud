@@ -224,6 +224,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated from version 1.6.0. New resource `alicloud.ess.Attachment` replaces it.
         /// </summary>
         [Output("instanceIds")]
+        [Obsolete(@"Field 'instance_ids' has been deprecated from provider version 1.6.0. New resource 'alicloud_ess_attachment' replaces it.")]
         public Output<ImmutableArray<string>> InstanceIds { get; private set; } = null!;
 
         /// <summary>
@@ -278,6 +279,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
         /// </summary>
         [Output("ioOptimized")]
+        [Obsolete(@"Attribute IoOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.")]
         public Output<string?> IoOptimized { get; private set; } = null!;
 
         /// <summary>
@@ -729,6 +731,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
         /// </summary>
         [Input("ioOptimized")]
+        [Obsolete(@"Attribute IoOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.")]
         public Input<string>? IoOptimized { get; set; }
 
         /// <summary>
@@ -1184,6 +1187,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated on instance resource. All the launched alicloud instances will be I/O optimized.
         /// </summary>
         [Input("ioOptimized")]
+        [Obsolete(@"Attribute IoOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.")]
         public Input<string>? IoOptimized { get; set; }
 
         /// <summary>

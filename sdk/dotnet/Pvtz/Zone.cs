@@ -71,6 +71,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -192,6 +193,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -287,6 +289,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// The name of the Private Zone. The `Name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

@@ -107,6 +107,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -255,6 +256,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("repeatWeekdays", required: true)]
@@ -389,6 +391,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

@@ -74,6 +74,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -164,6 +165,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -222,6 +224,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

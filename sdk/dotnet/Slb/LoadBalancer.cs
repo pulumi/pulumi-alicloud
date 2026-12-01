@@ -172,6 +172,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1 New field `LoadBalancerName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'load_balancer_name' instead")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -205,6 +206,7 @@ namespace Pulumi.AliCloud.Slb
         /// "slb.s3.small", "slb.s3.medium", "slb.s3.large" and "slb.s4.large".
         /// </summary>
         [Output("specification")]
+        [Obsolete(@"Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead")]
         public Output<string> Specification { get; private set; } = null!;
 
         /// <summary>
@@ -360,6 +362,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1 New field `LoadBalancerName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'load_balancer_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -393,6 +396,7 @@ namespace Pulumi.AliCloud.Slb
         /// "slb.s3.small", "slb.s3.medium", "slb.s3.large" and "slb.s4.large".
         /// </summary>
         [Input("specification")]
+        [Obsolete(@"Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead")]
         public Input<string>? Specification { get; set; }
 
         /// <summary>
@@ -516,6 +520,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1 New field `LoadBalancerName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'load_balancer_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -549,6 +554,7 @@ namespace Pulumi.AliCloud.Slb
         /// "slb.s3.small", "slb.s3.medium", "slb.s3.large" and "slb.s4.large".
         /// </summary>
         [Input("specification")]
+        [Obsolete(@"Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead")]
         public Input<string>? Specification { get; set; }
 
         /// <summary>

@@ -78,12 +78,14 @@ namespace Pulumi.AliCloud.ActionTrail
         public Output<string> MaxComputeWriteRoleArn { get; private set; } = null!;
 
         [Output("mnsTopicArn")]
+        [Obsolete(@"Field `MnsTopicArn` has been deprecated from version 1.118.0")]
         public Output<string?> MnsTopicArn { get; private set; } = null!;
 
         /// <summary>
         /// The name of the trail to be created, which must be unique for an account.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.95.0. New field 'trail_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -108,6 +110,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// The RAM role in ActionTrail permitted by the user.
         /// </summary>
         [Output("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from version 1.118.0")]
         public Output<string?> RoleName { get; private set; } = null!;
 
         /// <summary>
@@ -201,12 +204,14 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? MaxComputeWriteRoleArn { get; set; }
 
         [Input("mnsTopicArn")]
+        [Obsolete(@"Field `MnsTopicArn` has been deprecated from version 1.118.0")]
         public Input<string>? MnsTopicArn { get; set; }
 
         /// <summary>
         /// The name of the trail to be created, which must be unique for an account.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.95.0. New field 'trail_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -228,6 +233,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// The RAM role in ActionTrail permitted by the user.
         /// </summary>
         [Input("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from version 1.118.0")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>
@@ -286,12 +292,14 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? MaxComputeWriteRoleArn { get; set; }
 
         [Input("mnsTopicArn")]
+        [Obsolete(@"Field `MnsTopicArn` has been deprecated from version 1.118.0")]
         public Input<string>? MnsTopicArn { get; set; }
 
         /// <summary>
         /// The name of the trail to be created, which must be unique for an account.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.95.0. New field 'trail_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -316,6 +324,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// The RAM role in ActionTrail permitted by the user.
         /// </summary>
         [Input("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from version 1.118.0")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>

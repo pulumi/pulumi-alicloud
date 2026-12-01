@@ -139,12 +139,14 @@ namespace Pulumi.AliCloud.Cas
         public Output<int?> KeyWoVersion { get; private set; } = null!;
 
         [Output("lang")]
+        [Obsolete(@"Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.")]
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
         /// Name of the Certificate. This name must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("resourceGroupId")]
@@ -272,12 +274,14 @@ namespace Pulumi.AliCloud.Cas
         public Input<int>? KeyWoVersion { get; set; }
 
         [Input("lang")]
+        [Obsolete(@"Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
         /// Name of the Certificate. This name must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("resourceGroupId")]
@@ -374,12 +378,14 @@ namespace Pulumi.AliCloud.Cas
         public Input<int>? KeyWoVersion { get; set; }
 
         [Input("lang")]
+        [Obsolete(@"Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
         /// Name of the Certificate. This name must contain only alphanumeric characters or "-", and must not begin or end with "-", and "-" must not in the 3th and 4th character positions at the same time. Suffix `.sh` and `.tel` are not supported.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("resourceGroupId")]

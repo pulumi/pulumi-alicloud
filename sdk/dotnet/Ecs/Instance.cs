@@ -121,6 +121,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `AllocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `InternetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
         /// </summary>
         [Output("allocatePublicIp")]
+        [Obsolete(@"Field `AllocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `InternetMaxBandwidthOut` larger than 0 will allocate public ip for instance.")]
         public Output<bool?> AllocatePublicIp { get; private set; } = null!;
 
         /// <summary>
@@ -337,6 +338,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
         /// </summary>
         [Output("internetMaxBandwidthIn")]
+        [Obsolete(@"The attribute is invalid and no any affect for the instance. So it has been deprecated since version v1.121.2.")]
         public Output<int> InternetMaxBandwidthIn { get; private set; } = null!;
 
         /// <summary>
@@ -573,6 +575,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
         /// </summary>
         [Output("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.")]
         public Output<string> RoleName { get; private set; } = null!;
 
         /// <summary>
@@ -831,6 +834,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `AllocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `InternetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
         /// </summary>
         [Input("allocatePublicIp")]
+        [Obsolete(@"Field `AllocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `InternetMaxBandwidthOut` larger than 0 will allocate public ip for instance.")]
         public Input<bool>? AllocatePublicIp { get; set; }
 
         /// <summary>
@@ -1029,6 +1033,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
         /// </summary>
         [Input("internetMaxBandwidthIn")]
+        [Obsolete(@"The attribute is invalid and no any affect for the instance. So it has been deprecated since version v1.121.2.")]
         public Input<int>? InternetMaxBandwidthIn { get; set; }
 
         /// <summary>
@@ -1257,6 +1262,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
         /// </summary>
         [Input("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>
@@ -1485,6 +1491,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `AllocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `InternetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
         /// </summary>
         [Input("allocatePublicIp")]
+        [Obsolete(@"Field `AllocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `InternetMaxBandwidthOut` larger than 0 will allocate public ip for instance.")]
         public Input<bool>? AllocatePublicIp { get; set; }
 
         /// <summary>
@@ -1707,6 +1714,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
         /// </summary>
         [Input("internetMaxBandwidthIn")]
+        [Obsolete(@"The attribute is invalid and no any affect for the instance. So it has been deprecated since version v1.121.2.")]
         public Input<int>? InternetMaxBandwidthIn { get; set; }
 
         /// <summary>
@@ -1965,6 +1973,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
         /// </summary>
         [Input("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>

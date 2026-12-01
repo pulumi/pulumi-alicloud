@@ -136,6 +136,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field `MountTargetDomain` has been deprecated from provider version 1.53.0. New field `Ids` replaces it.
         /// </summary>
         [Input("mountTargetDomain")]
+        [Obsolete(@"Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.")]
         public string? MountTargetDomain { get; set; }
 
         /// <summary>
@@ -160,6 +161,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field `Type` has been deprecated from provider version 1.95.0. New field `NetworkType` replaces it.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.")]
         public string? Type { get; set; }
 
         /// <summary>
@@ -210,6 +212,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field `MountTargetDomain` has been deprecated from provider version 1.53.0. New field `Ids` replaces it.
         /// </summary>
         [Input("mountTargetDomain")]
+        [Obsolete(@"Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.")]
         public Input<string>? MountTargetDomain { get; set; }
 
         /// <summary>
@@ -234,6 +237,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field `Type` has been deprecated from provider version 1.95.0. New field `NetworkType` replaces it.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
@@ -274,6 +278,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// MountTargetDomain of the MountTarget.
         /// </summary>
+        [Obsolete(@"Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.")]
         public readonly string? MountTargetDomain;
         /// <summary>
         /// (Available 1.95.0+) NetworkType of The MountTarget.
@@ -291,6 +296,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// Field `Type` has been deprecated from provider version 1.95.0. New field `NetworkType` replaces it.
         /// </summary>
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.")]
         public readonly string? Type;
         /// <summary>
         /// VpcId of The MountTarget.
@@ -331,12 +337,16 @@ namespace Pulumi.AliCloud.Nas
             FileSystemId = fileSystemId;
             Id = id;
             Ids = ids;
+#pragma warning disable CS0618
             MountTargetDomain = mountTargetDomain;
+#pragma warning restore CS0618
             NetworkType = networkType;
             OutputFile = outputFile;
             Status = status;
             Targets = targets;
+#pragma warning disable CS0618
             Type = type;
+#pragma warning restore CS0618
             VpcId = vpcId;
             VswitchId = vswitchId;
         }

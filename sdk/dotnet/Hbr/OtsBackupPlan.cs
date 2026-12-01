@@ -211,6 +211,7 @@ namespace Pulumi.AliCloud.Hbr
         /// - `startTime` Backup start time, UNIX time seconds.
         /// </summary>
         [Output("schedule")]
+        [Obsolete(@"Field 'schedule' has been deprecated from version 1.163.0. Use 'rules' instead.")]
         public Output<string?> Schedule { get; private set; } = null!;
 
         /// <summary>
@@ -342,6 +343,7 @@ namespace Pulumi.AliCloud.Hbr
         /// - `startTime` Backup start time, UNIX time seconds.
         /// </summary>
         [Input("schedule")]
+        [Obsolete(@"Field 'schedule' has been deprecated from version 1.163.0. Use 'rules' instead.")]
         public Input<string>? Schedule { get; set; }
 
         /// <summary>
@@ -435,6 +437,7 @@ namespace Pulumi.AliCloud.Hbr
         /// - `startTime` Backup start time, UNIX time seconds.
         /// </summary>
         [Input("schedule")]
+        [Obsolete(@"Field 'schedule' has been deprecated from version 1.163.0. Use 'rules' instead.")]
         public Input<string>? Schedule { get; set; }
 
         /// <summary>

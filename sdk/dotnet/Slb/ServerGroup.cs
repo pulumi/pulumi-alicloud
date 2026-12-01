@@ -111,6 +111,7 @@ namespace Pulumi.AliCloud.Slb
         /// &gt; **NOTE:** Field `Servers` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.slb.ServerGroupServerAttachment`.
         /// </summary>
         [Output("servers")]
+        [Obsolete(@"Field `Servers` has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource `alicloud.slb.ServerGroupServerAttachment`.")]
         public Output<ImmutableArray<Outputs.ServerGroupServer>> Servers { get; private set; } = null!;
 
         /// <summary>

@@ -154,12 +154,14 @@ namespace Pulumi.AliCloud.Rds
         /// Field `Period` has been deprecated from provider version 1.283.0.
         /// </summary>
         [Output("period")]
+        [Obsolete(@"Field `Period` has been deprecated from provider version 1.283.0.")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
         /// Field `PeriodUnit` has been deprecated from provider version 1.283.0.
         /// </summary>
         [Output("periodUnit")]
+        [Obsolete(@"Field `PeriodUnit` has been deprecated from provider version 1.283.0.")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
@@ -345,12 +347,14 @@ namespace Pulumi.AliCloud.Rds
         /// Field `Period` has been deprecated from provider version 1.283.0.
         /// </summary>
         [Input("period")]
+        [Obsolete(@"Field `Period` has been deprecated from provider version 1.283.0.")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
         /// Field `PeriodUnit` has been deprecated from provider version 1.283.0.
         /// </summary>
         [Input("periodUnit")]
+        [Obsolete(@"Field `PeriodUnit` has been deprecated from provider version 1.283.0.")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
@@ -498,12 +502,14 @@ namespace Pulumi.AliCloud.Rds
         /// Field `Period` has been deprecated from provider version 1.283.0.
         /// </summary>
         [Input("period")]
+        [Obsolete(@"Field `Period` has been deprecated from provider version 1.283.0.")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
         /// Field `PeriodUnit` has been deprecated from provider version 1.283.0.
         /// </summary>
         [Input("periodUnit")]
+        [Obsolete(@"Field `PeriodUnit` has been deprecated from provider version 1.283.0.")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>

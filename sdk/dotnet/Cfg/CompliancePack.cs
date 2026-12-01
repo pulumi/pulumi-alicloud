@@ -130,6 +130,7 @@ namespace Pulumi.AliCloud.Cfg
         /// A list of Config Rules. See `ConfigRules` below. **NOTE:** Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.
         /// </summary>
         [Output("configRules")]
+        [Obsolete(@"Field `ConfigRules` has been deprecated from provider version 1.141.0. New field `ConfigRuleIds` instead.")]
         public Output<ImmutableArray<Outputs.CompliancePackConfigRule>> ConfigRules { get; private set; } = null!;
 
         /// <summary>

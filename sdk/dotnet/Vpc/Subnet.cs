@@ -14,6 +14,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class Subnet : global::Pulumi.CustomResource
     {
         [Output("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         [Output("cidrBlock")]
@@ -38,6 +39,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool> IsDefault { get; private set; } = null!;
 
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("status")]
@@ -105,6 +107,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class SubnetArgs : global::Pulumi.ResourceArgs
     {
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         [Input("cidrBlock")]
@@ -123,6 +126,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? IsDefault { get; set; }
 
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("tags")]
@@ -154,6 +158,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class SubnetState : global::Pulumi.ResourceArgs
     {
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         [Input("cidrBlock")]
@@ -178,6 +183,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? IsDefault { get; set; }
 
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("status")]

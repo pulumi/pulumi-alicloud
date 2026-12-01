@@ -32,6 +32,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// <summary>
         /// Field `IpWhitelist` has been deprecated from provider version 1.245.0. New field `IpWhitelists` instead.
         /// </summary>
+        [Obsolete(@"Field 'ip_whitelist' has been deprecated from provider version 1.245.0. New field 'ip_whitelists' instead.")]
         public readonly ImmutableArray<string> IpWhitelists;
 
         [OutputConstructor]
@@ -47,7 +48,9 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
             FlowOutBandwidth = flowOutBandwidth;
             FlowOutType = flowOutType;
             InternetSpec = internetSpec;
+#pragma warning disable CS0618
             IpWhitelists = ipWhitelists;
+#pragma warning restore CS0618
         }
     }
 }

@@ -215,18 +215,21 @@ namespace Pulumi.AliCloud.CS
         /// (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute CertificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Output("certificateAuthorities")]
+        [Obsolete(@"Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Output<ImmutableArray<Outputs.EdgeKubernetesCertificateAuthority>> CertificateAuthorities { get; private set; } = null!;
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Output("clientCert")]
+        [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Output<string?> ClientCert { get; private set; } = null!;
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Output("clientKey")]
+        [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Output<string?> ClientKey { get; private set; } = null!;
 
         /// <summary>
@@ -235,6 +238,7 @@ namespace Pulumi.AliCloud.CS
         /// *Removed params*
         /// </summary>
         [Output("clusterCaCert")]
+        [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
         public Output<string?> ClusterCaCert { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +283,7 @@ namespace Pulumi.AliCloud.CS
         /// The path of kube config, like ~/.kube/config. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Output("kubeConfig")]
+        [Obsolete(@"Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Output<string?> KubeConfig { get; private set; } = null!;
 
         /// <summary>
@@ -294,6 +299,7 @@ namespace Pulumi.AliCloud.CS
         /// A list of one element containing information about the associated log store. See `LogConfig` below.
         /// </summary>
         [Output("logConfig")]
+        [Obsolete(@"Field 'log_config' has been removed from provider version 1.103.0. New field 'addons' replaces it.")]
         public Output<Outputs.EdgeKubernetesLogConfig?> LogConfig { get; private set; } = null!;
 
         /// <summary>
@@ -575,12 +581,14 @@ namespace Pulumi.AliCloud.CS
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Input("clientCert")]
+        [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Input<string>? ClientCert { get; set; }
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Input("clientKey")]
+        [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Input<string>? ClientKey { get; set; }
 
         /// <summary>
@@ -589,6 +597,7 @@ namespace Pulumi.AliCloud.CS
         /// *Removed params*
         /// </summary>
         [Input("clusterCaCert")]
+        [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
         public Input<string>? ClusterCaCert { get; set; }
 
         /// <summary>
@@ -627,6 +636,7 @@ namespace Pulumi.AliCloud.CS
         /// The path of kube config, like ~/.kube/config. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Input("kubeConfig")]
+        [Obsolete(@"Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Input<string>? KubeConfig { get; set; }
 
         /// <summary>
@@ -642,6 +652,7 @@ namespace Pulumi.AliCloud.CS
         /// A list of one element containing information about the associated log store. See `LogConfig` below.
         /// </summary>
         [Input("logConfig")]
+        [Obsolete(@"Field 'log_config' has been removed from provider version 1.103.0. New field 'addons' replaces it.")]
         public Input<Inputs.EdgeKubernetesLogConfigArgs>? LogConfig { get; set; }
 
         /// <summary>
@@ -907,12 +918,14 @@ namespace Pulumi.AliCloud.CS
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Input("clientCert")]
+        [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Input<string>? ClientCert { get; set; }
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Input("clientKey")]
+        [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Input<string>? ClientKey { get; set; }
 
         /// <summary>
@@ -921,6 +934,7 @@ namespace Pulumi.AliCloud.CS
         /// *Removed params*
         /// </summary>
         [Input("clusterCaCert")]
+        [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
         public Input<string>? ClusterCaCert { get; set; }
 
         /// <summary>
@@ -971,6 +985,7 @@ namespace Pulumi.AliCloud.CS
         /// The path of kube config, like ~/.kube/config. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Input("kubeConfig")]
+        [Obsolete(@"Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Input<string>? KubeConfig { get; set; }
 
         /// <summary>
@@ -986,6 +1001,7 @@ namespace Pulumi.AliCloud.CS
         /// A list of one element containing information about the associated log store. See `LogConfig` below.
         /// </summary>
         [Input("logConfig")]
+        [Obsolete(@"Field 'log_config' has been removed from provider version 1.103.0. New field 'addons' replaces it.")]
         public Input<Inputs.EdgeKubernetesLogConfigGetArgs>? LogConfig { get; set; }
 
         /// <summary>

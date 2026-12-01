@@ -84,6 +84,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// This attribute has been deprecated.
         /// </summary>
         [Output("perm")]
+        [Obsolete(@"Attribute perm has been deprecated and suggest removing it from your template.")]
         public Output<int> Perm { get; private set; } = null!;
 
         /// <summary>
@@ -106,6 +107,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `TopicName` after version 1.97.0.
         /// </summary>
         [Output("topic")]
+        [Obsolete(@"Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.")]
         public Output<string> TopicDeprecated { get; private set; } = null!;
 
         /// <summary>
@@ -176,6 +178,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// This attribute has been deprecated.
         /// </summary>
         [Input("perm")]
+        [Obsolete(@"Attribute perm has been deprecated and suggest removing it from your template.")]
         public Input<int>? Perm { get; set; }
 
         /// <summary>
@@ -204,6 +207,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `TopicName` after version 1.97.0.
         /// </summary>
         [Input("topic")]
+        [Obsolete(@"Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.")]
         public Input<string>? TopicDeprecated { get; set; }
 
         /// <summary>
@@ -236,6 +240,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// This attribute has been deprecated.
         /// </summary>
         [Input("perm")]
+        [Obsolete(@"Attribute perm has been deprecated and suggest removing it from your template.")]
         public Input<int>? Perm { get; set; }
 
         /// <summary>
@@ -264,6 +269,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `TopicName` after version 1.97.0.
         /// </summary>
         [Input("topic")]
+        [Obsolete(@"Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.")]
         public Input<string>? TopicDeprecated { get; set; }
 
         /// <summary>

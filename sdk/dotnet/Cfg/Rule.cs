@@ -185,12 +185,14 @@ namespace Pulumi.AliCloud.Cfg
         /// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
         /// </summary>
         [Output("scopeComplianceResourceTypes")]
+        [Obsolete(@"Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.")]
         public Output<string> ScopeComplianceResourceTypes { get; private set; } = null!;
 
         /// <summary>
         /// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
         /// </summary>
         [Output("sourceDetailMessageType")]
+        [Obsolete(@"Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.")]
         public Output<string> SourceDetailMessageType { get; private set; } = null!;
 
         /// <summary>
@@ -203,6 +205,7 @@ namespace Pulumi.AliCloud.Cfg
         /// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
         /// </summary>
         [Output("sourceMaximumExecutionFrequency")]
+        [Obsolete(@"Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.")]
         public Output<string> SourceMaximumExecutionFrequency { get; private set; } = null!;
 
         /// <summary>
@@ -353,12 +356,14 @@ namespace Pulumi.AliCloud.Cfg
         /// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
         /// </summary>
         [Input("scopeComplianceResourceTypes")]
+        [Obsolete(@"Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.")]
         public Input<string>? ScopeComplianceResourceTypes { get; set; }
 
         /// <summary>
         /// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
         /// </summary>
         [Input("sourceDetailMessageType")]
+        [Obsolete(@"Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.")]
         public Input<string>? SourceDetailMessageType { get; set; }
 
         /// <summary>
@@ -371,6 +376,7 @@ namespace Pulumi.AliCloud.Cfg
         /// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
         /// </summary>
         [Input("sourceMaximumExecutionFrequency")]
+        [Obsolete(@"Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.")]
         public Input<string>? SourceMaximumExecutionFrequency { get; set; }
 
         /// <summary>
@@ -531,12 +537,14 @@ namespace Pulumi.AliCloud.Cfg
         /// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
         /// </summary>
         [Input("scopeComplianceResourceTypes")]
+        [Obsolete(@"Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.")]
         public Input<string>? ScopeComplianceResourceTypes { get; set; }
 
         /// <summary>
         /// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
         /// </summary>
         [Input("sourceDetailMessageType")]
+        [Obsolete(@"Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.")]
         public Input<string>? SourceDetailMessageType { get; set; }
 
         /// <summary>
@@ -549,6 +557,7 @@ namespace Pulumi.AliCloud.Cfg
         /// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
         /// </summary>
         [Input("sourceMaximumExecutionFrequency")]
+        [Obsolete(@"Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.")]
         public Input<string>? SourceMaximumExecutionFrequency { get; set; }
 
         /// <summary>

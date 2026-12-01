@@ -66,6 +66,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
         /// </summary>
         [Output("abandonAbleCheckIds")]
+        [Obsolete(@"Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.")]
         public Output<ImmutableArray<string>> AbandonAbleCheckIds { get; private set; } = null!;
 
         /// <summary>

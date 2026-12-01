@@ -175,18 +175,21 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `InstantAccess` has been deprecated from provider version 1.231.0.
         /// </summary>
         [Output("instantAccess")]
+        [Obsolete(@"Field `InstantAccess` has been deprecated from provider version 1.231.0.")]
         public Output<bool?> InstantAccess { get; private set; } = null!;
 
         /// <summary>
         /// Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.
         /// </summary>
         [Output("instantAccessRetentionDays")]
+        [Obsolete(@"Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.")]
         public Output<int?> InstantAccessRetentionDays { get; private set; } = null!;
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -305,18 +308,21 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `InstantAccess` has been deprecated from provider version 1.231.0.
         /// </summary>
         [Input("instantAccess")]
+        [Obsolete(@"Field `InstantAccess` has been deprecated from provider version 1.231.0.")]
         public Input<bool>? InstantAccess { get; set; }
 
         /// <summary>
         /// Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.
         /// </summary>
         [Input("instantAccessRetentionDays")]
+        [Obsolete(@"Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.")]
         public Input<int>? InstantAccessRetentionDays { get; set; }
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -403,18 +409,21 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `InstantAccess` has been deprecated from provider version 1.231.0.
         /// </summary>
         [Input("instantAccess")]
+        [Obsolete(@"Field `InstantAccess` has been deprecated from provider version 1.231.0.")]
         public Input<bool>? InstantAccess { get; set; }
 
         /// <summary>
         /// Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.
         /// </summary>
         [Input("instantAccessRetentionDays")]
+        [Obsolete(@"Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.")]
         public Input<int>? InstantAccessRetentionDays { get; set; }
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

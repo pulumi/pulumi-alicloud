@@ -86,6 +86,7 @@ namespace Pulumi.AliCloud.Ram
         /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.245.0. New field `GroupName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
 
@@ -159,6 +160,7 @@ namespace Pulumi.AliCloud.Ram
         /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.245.0. New field `GroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         public GroupArgs()
@@ -200,6 +202,7 @@ namespace Pulumi.AliCloud.Ram
         /// . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.245.0. New field `GroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         public GroupState()

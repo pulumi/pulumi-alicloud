@@ -153,6 +153,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.119.1. New field `ForwardEntryName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.119.1. New field `ForwardEntryName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -265,6 +266,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.119.1. New field `ForwardEntryName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.119.1. New field `ForwardEntryName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -339,6 +341,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.119.1. New field `ForwardEntryName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.119.1. New field `ForwardEntryName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

@@ -63,6 +63,7 @@ namespace Pulumi.AliCloud.Eds
         /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
         /// </summary>
         [Output("bandwidth")]
+        [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
@@ -105,6 +106,7 @@ namespace Pulumi.AliCloud.Eds
         /// Whether the Open Internet Access Function.
         /// </summary>
         [Output("enableInternetAccess")]
+        [Obsolete(@"Field 'enable_internet_access' has been deprecated from provider version 1.142.0.")]
         public Output<bool> EnableInternetAccess { get; private set; } = null!;
 
         /// <summary>
@@ -181,6 +183,7 @@ namespace Pulumi.AliCloud.Eds
         /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
         /// </summary>
         [Input("bandwidth")]
+        [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
@@ -223,6 +226,7 @@ namespace Pulumi.AliCloud.Eds
         /// Whether the Open Internet Access Function.
         /// </summary>
         [Input("enableInternetAccess")]
+        [Obsolete(@"Field 'enable_internet_access' has been deprecated from provider version 1.142.0.")]
         public Input<bool>? EnableInternetAccess { get; set; }
 
         /// <summary>
@@ -255,6 +259,7 @@ namespace Pulumi.AliCloud.Eds
         /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
         /// </summary>
         [Input("bandwidth")]
+        [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
@@ -297,6 +302,7 @@ namespace Pulumi.AliCloud.Eds
         /// Whether the Open Internet Access Function.
         /// </summary>
         [Input("enableInternetAccess")]
+        [Obsolete(@"Field 'enable_internet_access' has been deprecated from provider version 1.142.0.")]
         public Input<bool>? EnableInternetAccess { get; set; }
 
         /// <summary>

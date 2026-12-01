@@ -97,6 +97,7 @@ namespace Pulumi.AliCloud.Kms
         /// Field `DeletionWindowInDays` has been deprecated from provider version 1.85.0. New field `PendingWindowInDays` instead.
         /// </summary>
         [Output("deletionWindowInDays")]
+        [Obsolete(@"Field `DeletionWindowInDays` has been deprecated from provider version 1.85.0. New field `PendingWindowInDays` instead.")]
         public Output<int?> DeletionWindowInDays { get; private set; } = null!;
 
         /// <summary>
@@ -123,6 +124,7 @@ namespace Pulumi.AliCloud.Kms
         /// &gt; **NOTE:** When the pre-deletion days elapses, the key is permanently deleted and cannot be recovered.
         /// </summary>
         [Output("isEnabled")]
+        [Obsolete(@"Field `IsEnabled` has been deprecated from provider version 1.85.0. New field `KeyState` instead.")]
         public Output<bool> IsEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -137,6 +139,7 @@ namespace Pulumi.AliCloud.Kms
         /// Field `KeyState` has been deprecated from provider version 1.123.1. New field `Status` instead.
         /// </summary>
         [Output("keyState")]
+        [Obsolete(@"Field `KeyState` has been deprecated from provider version 1.123.1. New field `Status` instead.")]
         public Output<string> KeyStatus { get; private set; } = null!;
 
         /// <summary>
@@ -287,6 +290,7 @@ namespace Pulumi.AliCloud.Kms
         /// Field `DeletionWindowInDays` has been deprecated from provider version 1.85.0. New field `PendingWindowInDays` instead.
         /// </summary>
         [Input("deletionWindowInDays")]
+        [Obsolete(@"Field `DeletionWindowInDays` has been deprecated from provider version 1.85.0. New field `PendingWindowInDays` instead.")]
         public Input<int>? DeletionWindowInDays { get; set; }
 
         /// <summary>
@@ -313,6 +317,7 @@ namespace Pulumi.AliCloud.Kms
         /// &gt; **NOTE:** When the pre-deletion days elapses, the key is permanently deleted and cannot be recovered.
         /// </summary>
         [Input("isEnabled")]
+        [Obsolete(@"Field `IsEnabled` has been deprecated from provider version 1.85.0. New field `KeyState` instead.")]
         public Input<bool>? IsEnabled { get; set; }
 
         /// <summary>
@@ -327,6 +332,7 @@ namespace Pulumi.AliCloud.Kms
         /// Field `KeyState` has been deprecated from provider version 1.123.1. New field `Status` instead.
         /// </summary>
         [Input("keyState")]
+        [Obsolete(@"Field `KeyState` has been deprecated from provider version 1.123.1. New field `Status` instead.")]
         public Input<string>? KeyStatus { get; set; }
 
         /// <summary>
@@ -445,6 +451,7 @@ namespace Pulumi.AliCloud.Kms
         /// Field `DeletionWindowInDays` has been deprecated from provider version 1.85.0. New field `PendingWindowInDays` instead.
         /// </summary>
         [Input("deletionWindowInDays")]
+        [Obsolete(@"Field `DeletionWindowInDays` has been deprecated from provider version 1.85.0. New field `PendingWindowInDays` instead.")]
         public Input<int>? DeletionWindowInDays { get; set; }
 
         /// <summary>
@@ -471,6 +478,7 @@ namespace Pulumi.AliCloud.Kms
         /// &gt; **NOTE:** When the pre-deletion days elapses, the key is permanently deleted and cannot be recovered.
         /// </summary>
         [Input("isEnabled")]
+        [Obsolete(@"Field `IsEnabled` has been deprecated from provider version 1.85.0. New field `KeyState` instead.")]
         public Input<bool>? IsEnabled { get; set; }
 
         /// <summary>
@@ -485,6 +493,7 @@ namespace Pulumi.AliCloud.Kms
         /// Field `KeyState` has been deprecated from provider version 1.123.1. New field `Status` instead.
         /// </summary>
         [Input("keyState")]
+        [Obsolete(@"Field `KeyState` has been deprecated from provider version 1.123.1. New field `Status` instead.")]
         public Input<string>? KeyStatus { get; set; }
 
         /// <summary>

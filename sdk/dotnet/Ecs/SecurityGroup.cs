@@ -99,6 +99,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `InnerAccess` has been deprecated from provider version 1.55.3. New field `InnerAccessPolicy` instead.
         /// </summary>
         [Output("innerAccess")]
+        [Obsolete(@"Field `InnerAccess` has been deprecated from provider version 1.55.3. New field `InnerAccessPolicy` instead.")]
         public Output<bool> InnerAccess { get; private set; } = null!;
 
         /// <summary>
@@ -113,6 +114,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.239.0. New field `SecurityGroupName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.239.0. New field `SecurityGroupName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -201,6 +203,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `InnerAccess` has been deprecated from provider version 1.55.3. New field `InnerAccessPolicy` instead.
         /// </summary>
         [Input("innerAccess")]
+        [Obsolete(@"Field `InnerAccess` has been deprecated from provider version 1.55.3. New field `InnerAccessPolicy` instead.")]
         public Input<bool>? InnerAccess { get; set; }
 
         /// <summary>
@@ -215,6 +218,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.239.0. New field `SecurityGroupName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.239.0. New field `SecurityGroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -277,6 +281,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `InnerAccess` has been deprecated from provider version 1.55.3. New field `InnerAccessPolicy` instead.
         /// </summary>
         [Input("innerAccess")]
+        [Obsolete(@"Field `InnerAccess` has been deprecated from provider version 1.55.3. New field `InnerAccessPolicy` instead.")]
         public Input<bool>? InnerAccess { get; set; }
 
         /// <summary>
@@ -291,6 +296,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.239.0. New field `SecurityGroupName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.239.0. New field `SecurityGroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

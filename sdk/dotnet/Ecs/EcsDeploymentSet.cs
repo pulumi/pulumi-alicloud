@@ -69,12 +69,14 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Domain` has been deprecated from provider version 1.243.0.
         /// </summary>
         [Output("domain")]
+        [Obsolete(@"Field `Domain` has been deprecated from provider version 1.243.0.")]
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
         /// Field `Granularity` has been deprecated from provider version 1.243.0.
         /// </summary>
         [Output("granularity")]
+        [Obsolete(@"Field `Granularity` has been deprecated from provider version 1.243.0.")]
         public Output<string> Granularity { get; private set; } = null!;
 
         /// <summary>
@@ -153,12 +155,14 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Domain` has been deprecated from provider version 1.243.0.
         /// </summary>
         [Input("domain")]
+        [Obsolete(@"Field `Domain` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
         /// Field `Granularity` has been deprecated from provider version 1.243.0.
         /// </summary>
         [Input("granularity")]
+        [Obsolete(@"Field `Granularity` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Granularity { get; set; }
 
         /// <summary>
@@ -199,12 +203,14 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Domain` has been deprecated from provider version 1.243.0.
         /// </summary>
         [Input("domain")]
+        [Obsolete(@"Field `Domain` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
         /// Field `Granularity` has been deprecated from provider version 1.243.0.
         /// </summary>
         [Input("granularity")]
+        [Obsolete(@"Field `Granularity` has been deprecated from provider version 1.243.0.")]
         public Input<string>? Granularity { get; set; }
 
         /// <summary>

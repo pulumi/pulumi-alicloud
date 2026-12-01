@@ -80,9 +80,11 @@ namespace Pulumi.AliCloud.Ecs
         public Output<bool?> Force { get; private set; } = null!;
 
         [Output("instantAccess")]
+        [Obsolete(@"Field `InstantAccess` has been deprecated from provider version 1.231.0.")]
         public Output<bool?> InstantAccess { get; private set; } = null!;
 
         [Output("instantAccessRetentionDays")]
+        [Obsolete(@"Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.")]
         public Output<int?> InstantAccessRetentionDays { get; private set; } = null!;
 
         /// <summary>
@@ -90,6 +92,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It cannot start with auto, because snapshot names starting with auto are recognized as automatic snapshots.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("regionId")]
@@ -184,9 +187,11 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? Force { get; set; }
 
         [Input("instantAccess")]
+        [Obsolete(@"Field `InstantAccess` has been deprecated from provider version 1.231.0.")]
         public Input<bool>? InstantAccess { get; set; }
 
         [Input("instantAccessRetentionDays")]
+        [Obsolete(@"Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.")]
         public Input<int>? InstantAccessRetentionDays { get; set; }
 
         /// <summary>
@@ -194,6 +199,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It cannot start with auto, because snapshot names starting with auto are recognized as automatic snapshots.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -256,9 +262,11 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? Force { get; set; }
 
         [Input("instantAccess")]
+        [Obsolete(@"Field `InstantAccess` has been deprecated from provider version 1.231.0.")]
         public Input<bool>? InstantAccess { get; set; }
 
         [Input("instantAccessRetentionDays")]
+        [Obsolete(@"Field `InstantAccessRetentionDays` has been deprecated from provider version 1.231.0.")]
         public Input<int>? InstantAccessRetentionDays { get; set; }
 
         /// <summary>
@@ -266,6 +274,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It cannot start with auto, because snapshot names starting with auto are recognized as automatic snapshots.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.120.0. New field `SnapshotName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("regionId")]

@@ -73,6 +73,7 @@ namespace Pulumi.AliCloud.Esa
         /// Field `CreateTime` has been deprecated from provider version 1.281.0. New field `StartTime` instead.
         /// </summary>
         [Output("createTime")]
+        [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.281.0. New field `StartTime` instead")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
@@ -163,6 +164,7 @@ namespace Pulumi.AliCloud.Esa
         /// Field `CreateTime` has been deprecated from provider version 1.281.0. New field `StartTime` instead.
         /// </summary>
         [Input("createTime")]
+        [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.281.0. New field `StartTime` instead")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
@@ -215,6 +217,7 @@ namespace Pulumi.AliCloud.Esa
         /// Field `CreateTime` has been deprecated from provider version 1.281.0. New field `StartTime` instead.
         /// </summary>
         [Input("createTime")]
+        [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.281.0. New field `StartTime` instead")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>

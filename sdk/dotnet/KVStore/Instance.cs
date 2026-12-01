@@ -255,6 +255,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
         /// </summary>
         [Output("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         /// <summary>
@@ -317,12 +318,14 @@ namespace Pulumi.AliCloud.KVStore
         /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
         /// </summary>
         [Output("connectionString")]
+        [Obsolete(@"Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Output<string> ConnectionString { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
         /// </summary>
         [Output("connectionStringPrefix")]
+        [Obsolete(@"Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Output<string?> ConnectionStringPrefix { get; private set; } = null!;
 
         /// <summary>
@@ -367,6 +370,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
         /// </summary>
         [Output("enablePublic")]
+        [Obsolete(@"Field 'enable_public' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Output<bool> EnablePublic { get; private set; } = null!;
 
         /// <summary>
@@ -416,6 +420,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
         /// </summary>
         [Output("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -429,6 +434,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `DbInstanceName` instead.
         /// </summary>
         [Output("instanceName")]
+        [Obsolete(@"Field `InstanceName` has been deprecated from version 1.101.0. Use `DbInstanceName` instead.")]
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
@@ -491,6 +497,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `Config` instead. See `Parameters` below.
         /// </summary>
         [Output("parameters")]
+        [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public Output<ImmutableArray<Outputs.InstanceParameter>> Parameters { get; private set; } = null!;
 
         /// <summary>
@@ -745,6 +752,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -805,6 +813,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
         /// </summary>
         [Input("connectionStringPrefix")]
+        [Obsolete(@"Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Input<string>? ConnectionStringPrefix { get; set; }
 
         /// <summary>
@@ -849,6 +858,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
         /// </summary>
         [Input("enablePublic")]
+        [Obsolete(@"Field 'enable_public' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Input<bool>? EnablePublic { get; set; }
 
         /// <summary>
@@ -892,6 +902,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -905,6 +916,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `DbInstanceName` instead.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"Field `InstanceName` has been deprecated from version 1.101.0. Use `DbInstanceName` instead.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
@@ -1202,6 +1214,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.101.0. Use 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -1276,12 +1289,14 @@ namespace Pulumi.AliCloud.KVStore
         /// &gt; **NOTE:** If you specify the `SrcdbInstanceId` parameter, you must specify the `BackupId` or `RestoreTime` parameter.
         /// </summary>
         [Input("connectionString")]
+        [Obsolete(@"Field 'connection_string' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
         /// </summary>
         [Input("connectionStringPrefix")]
+        [Obsolete(@"Field 'connection_string_prefix' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Input<string>? ConnectionStringPrefix { get; set; }
 
         /// <summary>
@@ -1326,6 +1341,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and resource `alicloud.kvstore.Connection` instead.
         /// </summary>
         [Input("enablePublic")]
+        [Obsolete(@"Field 'enable_public' has been deprecated from version 1.101.0. Please use resource 'alicloud_kvstore_connection' instead.")]
         public Input<bool>? EnablePublic { get; set; }
 
         /// <summary>
@@ -1375,6 +1391,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `PaymentType` instead.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated from version 1.101.0. Use 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -1388,6 +1405,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from provider version 1.101.0 and `DbInstanceName` instead.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"Field `InstanceName` has been deprecated from version 1.101.0. Use `DbInstanceName` instead.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>

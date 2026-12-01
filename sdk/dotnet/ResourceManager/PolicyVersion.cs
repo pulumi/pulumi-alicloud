@@ -81,6 +81,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// &gt; **NOTE:** If set to default version, the resource cannot be deleted. You need to set the other version as the default version in policy before you delete this resource.
         /// </summary>
         [Output("isDefaultVersion")]
+        [Obsolete(@"Field 'is_default_version' has been deprecated from provider version 1.90.0")]
         public Output<bool?> IsDefaultVersion { get; private set; } = null!;
 
         /// <summary>
@@ -147,6 +148,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// &gt; **NOTE:** If set to default version, the resource cannot be deleted. You need to set the other version as the default version in policy before you delete this resource.
         /// </summary>
         [Input("isDefaultVersion")]
+        [Obsolete(@"Field 'is_default_version' has been deprecated from provider version 1.90.0")]
         public Input<bool>? IsDefaultVersion { get; set; }
 
         /// <summary>
@@ -175,6 +177,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// &gt; **NOTE:** If set to default version, the resource cannot be deleted. You need to set the other version as the default version in policy before you delete this resource.
         /// </summary>
         [Input("isDefaultVersion")]
+        [Obsolete(@"Field 'is_default_version' has been deprecated from provider version 1.90.0")]
         public Input<bool>? IsDefaultVersion { get; set; }
 
         /// <summary>

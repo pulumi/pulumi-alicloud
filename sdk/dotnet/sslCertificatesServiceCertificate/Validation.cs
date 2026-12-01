@@ -67,11 +67,9 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     ///     });
     /// 
     ///     var defaultAlidnsRecord = new List&lt;AliCloud.Dns.AlidnsRecord&gt;();
-    ///     foreach (var range in defaultApply.DomainValidationLists.Apply(domainValidationLists =&gt; domainValidationLists.ToDictionary(item =&gt; {
-    ///         var v = item.Value;
+    ///     foreach (var range in defaultApply.DomainValidationLists.Apply(domainValidationLists =&gt; domainValidationLists.ToDictionary(v =&gt; {
     ///         return v.Domain;
-    ///     }, item =&gt; {
-    ///         var v = item.Value;
+    ///     }, v =&gt; {
     ///         return v;
     ///     })).Select(pair =&gt; new { pair.Key, pair.Value }))
     ///     {
@@ -87,8 +85,7 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     ///     var defaultValidation = new AliCloud.SslCertificatesServiceCertificate.Validation("default", new()
     ///     {
     ///         InstanceId = @default.Id,
-    ///         ValidationRecordIds = defaultAlidnsRecord.Apply(defaultAlidnsRecord =&gt; (defaultAlidnsRecord).Values.Select(r =&gt; 
-    ///         {
+    ///         ValidationRecordIds = defaultAlidnsRecord.Apply(defaultAlidnsRecord =&gt; (defaultAlidnsRecord).Values.Select(r =&gt; {
     ///             return r.Id;
     ///         }).ToList()),
     ///     });

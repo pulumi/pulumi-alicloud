@@ -127,6 +127,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The name of key pair used to bind.
         /// </summary>
         [Output("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Output<string> KeyName { get; private set; } = null!;
 
         [Output("keyPairName")]
@@ -200,6 +201,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The name of key pair used to bind.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         [Input("keyPairName")]
@@ -235,6 +237,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The name of key pair used to bind.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         [Input("keyPairName")]

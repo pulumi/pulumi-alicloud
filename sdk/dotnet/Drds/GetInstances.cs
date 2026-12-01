@@ -142,6 +142,7 @@ namespace Pulumi.AliCloud.Drds
         /// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
         /// </summary>
         [Input("nameRegex")]
+        [Obsolete(@"Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.")]
         public string? NameRegex { get; set; }
 
         [Input("outputFile")]
@@ -177,6 +178,7 @@ namespace Pulumi.AliCloud.Drds
         /// A regex string to filter results by instance description. It is deprecated since v1.91.0 and will be removed in a future release, please use 'description_regex' instead.
         /// </summary>
         [Input("nameRegex")]
+        [Obsolete(@"Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.")]
         public Input<string>? NameRegex { get; set; }
 
         [Input("outputFile")]
@@ -209,6 +211,7 @@ namespace Pulumi.AliCloud.Drds
         /// A list of DRDS instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
+        [Obsolete(@"Field 'name_regex' is deprecated and will be removed in a future release. Please use 'description_regex' instead.")]
         public readonly string? NameRegex;
         public readonly string? OutputFile;
 
@@ -233,7 +236,9 @@ namespace Pulumi.AliCloud.Drds
             Id = id;
             Ids = ids;
             Instances = instances;
+#pragma warning disable CS0618
             NameRegex = nameRegex;
+#pragma warning restore CS0618
             OutputFile = outputFile;
         }
     }

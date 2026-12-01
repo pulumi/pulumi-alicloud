@@ -217,6 +217,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// <summary>
         /// (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
         /// </summary>
+        [Obsolete(@"Field 'options' has been deprecated from provider version 1.197.0.")]
         public readonly ImmutableArray<Outputs.GetLaunchOptionsOptionResult> Options;
         public readonly string? OutputFile;
         public readonly string ProductId;
@@ -241,7 +242,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
             Ids = ids;
             LaunchOptions = launchOptions;
             NameRegex = nameRegex;
+#pragma warning disable CS0618
             Options = options;
+#pragma warning restore CS0618
             OutputFile = outputFile;
             ProductId = productId;
         }

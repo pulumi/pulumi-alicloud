@@ -87,6 +87,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// &gt; **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
         /// </summary>
         [Output("containerImageScan")]
+        [Obsolete(@"Field 'container_image_scan' has been deprecated from provider version 1.212.0. Container Image security scan. Interval type, value interval:[0,200000].> The step size is 20, that is, only multiples of 20 can be filled in.")]
         public Output<string?> ContainerImageScan { get; private set; } = null!;
 
         /// <summary>
@@ -176,6 +177,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// &gt; **NOTE:** Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.
         /// </summary>
         [Output("postPayModuleSwitch")]
+        [Obsolete(@"Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.")]
         public Output<string?> PostPayModuleSwitch { get; private set; } = null!;
 
         /// <summary>
@@ -435,6 +437,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// &gt; **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
         /// </summary>
         [Input("containerImageScan")]
+        [Obsolete(@"Field 'container_image_scan' has been deprecated from provider version 1.212.0. Container Image security scan. Interval type, value interval:[0,200000].> The step size is 20, that is, only multiples of 20 can be filled in.")]
         public Input<string>? ContainerImageScan { get; set; }
 
         /// <summary>
@@ -518,6 +521,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// &gt; **NOTE:** Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.
         /// </summary>
         [Input("postPayModuleSwitch")]
+        [Obsolete(@"Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.")]
         public Input<string>? PostPayModuleSwitch { get; set; }
 
         /// <summary>
@@ -733,6 +737,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// &gt; **NOTE:**  The step size is 20, that is, only multiples of 20 can be filled in.
         /// </summary>
         [Input("containerImageScan")]
+        [Obsolete(@"Field 'container_image_scan' has been deprecated from provider version 1.212.0. Container Image security scan. Interval type, value interval:[0,200000].> The step size is 20, that is, only multiples of 20 can be filled in.")]
         public Input<string>? ContainerImageScan { get; set; }
 
         /// <summary>
@@ -822,6 +827,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// &gt; **NOTE:** Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.
         /// </summary>
         [Input("postPayModuleSwitch")]
+        [Obsolete(@"Field `PostPayModuleSwitch` has been deprecated from provider version 1.269.0. New field `PostPayModuleSwitchObj` instead.")]
         public Input<string>? PostPayModuleSwitch { get; set; }
 
         /// <summary>

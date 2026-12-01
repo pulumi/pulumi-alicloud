@@ -103,6 +103,7 @@ namespace Pulumi.AliCloud.Ecs
         /// (It has been deprecated from version 1.126.0 and using new attribute `PaymentType` instead) Elastic IP instance charge type. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid".
         /// </summary>
         [Output("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -136,6 +137,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.126.0 and using new attribute `AddressName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("netmode")]
@@ -272,6 +274,7 @@ namespace Pulumi.AliCloud.Ecs
         /// (It has been deprecated from version 1.126.0 and using new attribute `PaymentType` instead) Elastic IP instance charge type. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid".
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -305,6 +308,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.126.0 and using new attribute `AddressName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("netmode")]
@@ -411,6 +415,7 @@ namespace Pulumi.AliCloud.Ecs
         /// (It has been deprecated from version 1.126.0 and using new attribute `PaymentType` instead) Elastic IP instance charge type. Valid values are "PrePaid" and "PostPaid". Default to "PostPaid".
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -444,6 +449,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.126.0 and using new attribute `AddressName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("netmode")]

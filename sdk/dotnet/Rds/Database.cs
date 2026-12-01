@@ -142,6 +142,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE:** The value of "DataBaseName" or "CharacterSet"  does not support modification.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.266.0. New field 'data_base_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -240,6 +241,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE:** The value of "DataBaseName" or "CharacterSet"  does not support modification.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.266.0. New field 'data_base_name' instead.")]
         public Input<string>? Name { get; set; }
 
         public DatabaseArgs()
@@ -294,6 +296,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE:** The value of "DataBaseName" or "CharacterSet"  does not support modification.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.266.0. New field 'data_base_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

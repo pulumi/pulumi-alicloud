@@ -124,6 +124,7 @@ namespace Pulumi.AliCloud.Vpc
         /// IPv6 gateways do not distinguish between specifications. This parameter is no longer used.
         /// </summary>
         [Output("spec")]
+        [Obsolete(@"Field 'Spec' has been deprecated from provider version 1.205.0. IPv6 gateways do not distinguish between specifications. This parameter is no longer used.")]
         public Output<string> Spec { get; private set; } = null!;
 
         /// <summary>
@@ -212,6 +213,7 @@ namespace Pulumi.AliCloud.Vpc
         /// IPv6 gateways do not distinguish between specifications. This parameter is no longer used.
         /// </summary>
         [Input("spec")]
+        [Obsolete(@"Field 'Spec' has been deprecated from provider version 1.205.0. IPv6 gateways do not distinguish between specifications. This parameter is no longer used.")]
         public Input<string>? Spec { get; set; }
 
         [Input("tags")]
@@ -292,6 +294,7 @@ namespace Pulumi.AliCloud.Vpc
         /// IPv6 gateways do not distinguish between specifications. This parameter is no longer used.
         /// </summary>
         [Input("spec")]
+        [Obsolete(@"Field 'Spec' has been deprecated from provider version 1.205.0. IPv6 gateways do not distinguish between specifications. This parameter is no longer used.")]
         public Input<string>? Spec { get; set; }
 
         /// <summary>

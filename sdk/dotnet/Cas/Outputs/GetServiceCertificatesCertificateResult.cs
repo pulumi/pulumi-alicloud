@@ -68,6 +68,7 @@ namespace Pulumi.AliCloud.Cas.Outputs
         /// <summary>
         /// (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `Name` has been deprecated from provider version 1.129.0. New field `CertificateName` instead.
         /// </summary>
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.129.0. New field `CertificateName` instead.")]
         public readonly string Name;
         /// <summary>
         /// The name of the organization that is associated with the certificate.
@@ -137,7 +138,9 @@ namespace Pulumi.AliCloud.Cas.Outputs
             Id = id;
             Issuer = issuer;
             Key = key;
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
             OrgName = orgName;
             Province = province;
             Sans = sans;

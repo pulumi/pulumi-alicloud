@@ -55,6 +55,7 @@ namespace Pulumi.AliCloud.Dns
         /// The Name of the domain group. The `GroupName` has been deprecated from provider version 1.97.0. Please use `DomainGroupName` instead.
         /// </summary>
         [Output("groupName")]
+        [Obsolete(@"Field 'group_name' has been deprecated from version 1.97.0. Use 'domain_group_name' instead.")]
         public Output<string> GroupName { get; private set; } = null!;
 
         /// <summary>
@@ -119,6 +120,7 @@ namespace Pulumi.AliCloud.Dns
         /// The Name of the domain group. The `GroupName` has been deprecated from provider version 1.97.0. Please use `DomainGroupName` instead.
         /// </summary>
         [Input("groupName")]
+        [Obsolete(@"Field 'group_name' has been deprecated from version 1.97.0. Use 'domain_group_name' instead.")]
         public Input<string>? GroupName { get; set; }
 
         /// <summary>
@@ -145,6 +147,7 @@ namespace Pulumi.AliCloud.Dns
         /// The Name of the domain group. The `GroupName` has been deprecated from provider version 1.97.0. Please use `DomainGroupName` instead.
         /// </summary>
         [Input("groupName")]
+        [Obsolete(@"Field 'group_name' has been deprecated from version 1.97.0. Use 'domain_group_name' instead.")]
         public Input<string>? GroupName { get; set; }
 
         /// <summary>

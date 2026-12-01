@@ -118,6 +118,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// . Field 'name' has been deprecated from provider version 1.263.0.
         /// </summary>
         [Output("autoPay")]
+        [Obsolete(@"Field 'auto_pay' has been deprecated since provider version 1.263.0.")]
         public Output<bool?> AutoPay { get; private set; } = null!;
 
         /// <summary>
@@ -232,6 +233,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// . Field 'router_table_id' has been deprecated from provider version 1.263.0.
         /// </summary>
         [Output("oppositeInterfaceId")]
+        [Obsolete(@"Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.")]
         public Output<string> OppositeInterfaceId { get; private set; } = null!;
 
         /// <summary>
@@ -480,6 +482,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// . Field 'name' has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("autoPay")]
+        [Obsolete(@"Field 'auto_pay' has been deprecated since provider version 1.263.0.")]
         public Input<bool>? AutoPay { get; set; }
 
         /// <summary>
@@ -540,6 +543,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// . Field 'router_table_id' has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("oppositeInterfaceId")]
+        [Obsolete(@"Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.")]
         public Input<string>? OppositeInterfaceId { get; set; }
 
         /// <summary>
@@ -702,6 +706,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// . Field 'name' has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("autoPay")]
+        [Obsolete(@"Field 'auto_pay' has been deprecated since provider version 1.263.0.")]
         public Input<bool>? AutoPay { get; set; }
 
         /// <summary>
@@ -816,6 +821,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// . Field 'router_table_id' has been deprecated from provider version 1.263.0.
         /// </summary>
         [Input("oppositeInterfaceId")]
+        [Obsolete(@"Field 'opposite_interface_id' has been deprecated since provider version 1.263.0.")]
         public Input<string>? OppositeInterfaceId { get; set; }
 
         /// <summary>

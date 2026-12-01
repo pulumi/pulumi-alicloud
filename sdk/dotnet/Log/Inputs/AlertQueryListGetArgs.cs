@@ -34,6 +34,7 @@ namespace Pulumi.AliCloud.Log.Inputs
         /// Query logstore, use store for new alert, Deprecated from 1.161.0+.
         /// </summary>
         [Input("logstore")]
+        [Obsolete(@"Deprecated from 1.161.0+, use store")]
         public Input<string>? Logstore { get; set; }
 
         /// <summary>

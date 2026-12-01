@@ -133,6 +133,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `NetworkInterfaceName` instead
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public string? Name { get; set; }
 
         /// <summary>
@@ -163,6 +164,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
         /// </summary>
         [Input("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public string? PrivateIp { get; set; }
 
         /// <summary>
@@ -249,6 +251,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `NetworkInterfaceName` instead
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -279,6 +282,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
         /// </summary>
         [Input("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Input<string>? PrivateIp { get; set; }
 
         /// <summary>
@@ -361,6 +365,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The network interface name.
         /// </summary>
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public readonly string? Name;
         public readonly string? NameRegex;
         /// <summary>
@@ -379,6 +384,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// The primary private IP address of the ENI.
         /// </summary>
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public readonly string? PrivateIp;
         /// <summary>
         /// The resource group id.
@@ -454,13 +460,17 @@ namespace Pulumi.AliCloud.Ecs
             Ids = ids;
             InstanceId = instanceId;
             Interfaces = interfaces;
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
             NameRegex = nameRegex;
             Names = names;
             NetworkInterfaceName = networkInterfaceName;
             OutputFile = outputFile;
             PrimaryIpAddress = primaryIpAddress;
+#pragma warning disable CS0618
             PrivateIp = privateIp;
+#pragma warning restore CS0618
             ResourceGroupId = resourceGroupId;
             SecurityGroupId = securityGroupId;
             ServiceManaged = serviceManaged;

@@ -483,6 +483,7 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// **Deprecated** It has been deprecated from v1.123.1 and replaced by `Balancers`. Each element contains the following attributes:
         /// </summary>
+        [Obsolete(@"Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.")]
         public readonly ImmutableArray<Outputs.GetApplicationLoadBalancersSlbResult> Slbs;
         /// <summary>
         /// SLB current status. Possible values: `Inactive`, `Active` and `Locked`.
@@ -579,7 +580,9 @@ namespace Pulumi.AliCloud.Slb
             ServerId = serverId;
             ServerIntranetAddress = serverIntranetAddress;
             SlaveZoneId = slaveZoneId;
+#pragma warning disable CS0618
             Slbs = slbs;
+#pragma warning restore CS0618
             Status = status;
             Tags = tags;
             TotalCount = totalCount;

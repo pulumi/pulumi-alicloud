@@ -28,6 +28,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// <summary>
         /// The bootstrap scripts priority.
         /// </summary>
+        [Obsolete(@"Field 'priority' has been deprecated from provider version 1.227.0.")]
         public readonly int? Priority;
         /// <summary>
         /// The bootstrap script args, e.g. "--a=b".
@@ -61,7 +62,9 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
             ExecutionFailStrategy = executionFailStrategy;
             ExecutionMoment = executionMoment;
             NodeSelector = nodeSelector;
+#pragma warning disable CS0618
             Priority = priority;
+#pragma warning restore CS0618
             ScriptArgs = scriptArgs;
             ScriptName = scriptName;
             ScriptPath = scriptPath;

@@ -107,6 +107,7 @@ namespace Pulumi.AliCloud.Ram
         /// Specifies whether MFA is required for all RAM users when they log on to the Alibaba Cloud Management Console by using usernames and passwords. Valid values: `True` and `False`
         /// </summary>
         [Output("enforceMfaForLogin")]
+        [Obsolete(@"This property has been deprecated as it is no longer supported by Aliyun.")]
         public Output<bool> EnforceMfaForLogin { get; private set; } = null!;
 
         /// <summary>
@@ -267,6 +268,7 @@ namespace Pulumi.AliCloud.Ram
         /// Specifies whether MFA is required for all RAM users when they log on to the Alibaba Cloud Management Console by using usernames and passwords. Valid values: `True` and `False`
         /// </summary>
         [Input("enforceMfaForLogin")]
+        [Obsolete(@"This property has been deprecated as it is no longer supported by Aliyun.")]
         public Input<bool>? EnforceMfaForLogin { get; set; }
 
         /// <summary>
@@ -395,6 +397,7 @@ namespace Pulumi.AliCloud.Ram
         /// Specifies whether MFA is required for all RAM users when they log on to the Alibaba Cloud Management Console by using usernames and passwords. Valid values: `True` and `False`
         /// </summary>
         [Input("enforceMfaForLogin")]
+        [Obsolete(@"This property has been deprecated as it is no longer supported by Aliyun.")]
         public Input<bool>? EnforceMfaForLogin { get; set; }
 
         /// <summary>

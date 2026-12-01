@@ -16,12 +16,14 @@ namespace Pulumi.AliCloud.KVStore.Inputs
         /// Field `Parameters` has been deprecated from provider version 1.101.0 and `Config` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// Field `Parameters` has been deprecated from provider version 1.101.0 and `Config` instead.
         /// </summary>
         [Input("value")]
+        [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public Input<string>? Value { get; set; }
 
         public InstanceParameterGetArgs()

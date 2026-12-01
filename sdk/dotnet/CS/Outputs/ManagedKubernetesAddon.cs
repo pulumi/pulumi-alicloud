@@ -41,8 +41,7 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// {
         ///     var k8s = new AliCloud.CS.ManagedKubernetes("k8s", new()
         ///     {
-        ///         Addons = .Select(entry =&gt; 
-        ///         {
+        ///         Addons = .Select(entry =&gt; {
         ///             return new AliCloud.CS.Inputs.ManagedKubernetesAddonArgs
         ///             {
         ///                 Name = Output.Create(Std.Lookup.Invoke(new()

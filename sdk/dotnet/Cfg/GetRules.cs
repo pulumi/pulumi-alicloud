@@ -121,6 +121,7 @@ namespace Pulumi.AliCloud.Cfg
         /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead.
         /// </summary>
         [Input("configRuleState")]
+        [Obsolete(@"Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.")]
         public string? ConfigRuleState { get; set; }
 
         /// <summary>
@@ -183,6 +184,7 @@ namespace Pulumi.AliCloud.Cfg
         /// Field `ConfigRuleState` has been deprecated from provider version 1.124.1. New field `Status` instead.
         /// </summary>
         [Input("configRuleState")]
+        [Obsolete(@"Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.")]
         public Input<string>? ConfigRuleState { get; set; }
 
         /// <summary>
@@ -246,6 +248,7 @@ namespace Pulumi.AliCloud.Cfg
         /// <summary>
         /// The state of the Config Rule.
         /// </summary>
+        [Obsolete(@"Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.")]
         public readonly string? ConfigRuleState;
         public readonly bool? EnableDetails;
         /// <summary>
@@ -303,7 +306,9 @@ namespace Pulumi.AliCloud.Cfg
 
             string? status)
         {
+#pragma warning disable CS0618
             ConfigRuleState = configRuleState;
+#pragma warning restore CS0618
             EnableDetails = enableDetails;
             Id = id;
             Ids = ids;

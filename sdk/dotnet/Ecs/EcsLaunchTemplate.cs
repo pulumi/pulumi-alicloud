@@ -318,6 +318,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `LaunchTemplateName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'launch_template_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -416,24 +417,28 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Output("systemDiskCategory")]
+        [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskCategory { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Output("systemDiskDescription")]
+        [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskDescription { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Output("systemDiskName")]
+        [Obsolete(@"Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskName { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Output("systemDiskSize")]
+        [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<int> SystemDiskSize { get; private set; } = null!;
 
         /// <summary>
@@ -472,6 +477,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `UserData` instead.
         /// </summary>
         [Output("userdata")]
+        [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
         public Output<string> Userdata { get; private set; } = null!;
 
         /// <summary>
@@ -708,6 +714,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `LaunchTemplateName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'launch_template_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -812,24 +819,28 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskCategory")]
+        [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskDescription")]
+        [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskDescription { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskName")]
+        [Obsolete(@"Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskName { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskSize")]
+        [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<int>? SystemDiskSize { get; set; }
 
         [Input("tags")]
@@ -880,6 +891,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `UserData` instead.
         /// </summary>
         [Input("userdata")]
+        [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
         public Input<string>? Userdata { get; set; }
 
         /// <summary>
@@ -1084,6 +1096,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `LaunchTemplateName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'launch_template_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -1188,24 +1201,28 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskCategory")]
+        [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskDescription")]
+        [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskDescription { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskName")]
+        [Obsolete(@"Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskName { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.120.0, and use field `SystemDisk` instead.
         /// </summary>
         [Input("systemDiskSize")]
+        [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<int>? SystemDiskSize { get; set; }
 
         [Input("tags")]
@@ -1256,6 +1273,7 @@ namespace Pulumi.AliCloud.Ecs
         /// It has been deprecated from version 1.120.0, and use field `UserData` instead.
         /// </summary>
         [Input("userdata")]
+        [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
         public Input<string>? Userdata { get; set; }
 
         /// <summary>

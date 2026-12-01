@@ -16,10 +16,12 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// <summary>
         /// Field `Parameters` has been deprecated from provider version 1.101.0 and `Config` instead.
         /// </summary>
+        [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public readonly string? Name;
         /// <summary>
         /// Field `Parameters` has been deprecated from provider version 1.101.0 and `Config` instead.
         /// </summary>
+        [Obsolete(@"Field 'parameters' has been deprecated from version 1.101.0. Use 'config' instead.")]
         public readonly string? Value;
 
         [OutputConstructor]
@@ -28,8 +30,12 @@ namespace Pulumi.AliCloud.KVStore.Outputs
 
             string? value)
         {
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Value = value;
+#pragma warning restore CS0618
         }
     }
 }

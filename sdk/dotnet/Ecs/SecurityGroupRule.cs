@@ -145,6 +145,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `SourceGroupOwnerId` instead. This parameter is invalid if `CidrIp` has already been set.
         /// </summary>
         [Output("sourceGroupOwnerAccount")]
+        [Obsolete(@"Use SourceGroupOwnerId instead.")]
         public Output<string?> SourceGroupOwnerAccount { get; private set; } = null!;
 
         /// <summary>
@@ -278,6 +279,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `SourceGroupOwnerId` instead. This parameter is invalid if `CidrIp` has already been set.
         /// </summary>
         [Input("sourceGroupOwnerAccount")]
+        [Obsolete(@"Use SourceGroupOwnerId instead.")]
         public Input<string>? SourceGroupOwnerAccount { get; set; }
 
         /// <summary>
@@ -379,6 +381,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `SourceGroupOwnerId` instead. This parameter is invalid if `CidrIp` has already been set.
         /// </summary>
         [Input("sourceGroupOwnerAccount")]
+        [Obsolete(@"Use SourceGroupOwnerId instead.")]
         public Input<string>? SourceGroupOwnerAccount { get; set; }
 
         /// <summary>

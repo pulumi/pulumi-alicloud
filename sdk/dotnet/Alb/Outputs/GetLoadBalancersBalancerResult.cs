@@ -57,6 +57,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// <summary>
         /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
         /// </summary>
+        [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter 'load_balancer_business_status' instead.")]
         public readonly string LoadBalancerBussinessStatus;
         /// <summary>
         /// The edition of the ALB instance.
@@ -153,7 +154,9 @@ namespace Pulumi.AliCloud.Alb.Outputs
             Id = id;
             LoadBalancerBillingConfigs = loadBalancerBillingConfigs;
             LoadBalancerBusinessStatus = loadBalancerBusinessStatus;
+#pragma warning disable CS0618
             LoadBalancerBussinessStatus = loadBalancerBussinessStatus;
+#pragma warning restore CS0618
             LoadBalancerEdition = loadBalancerEdition;
             LoadBalancerId = loadBalancerId;
             LoadBalancerName = loadBalancerName;

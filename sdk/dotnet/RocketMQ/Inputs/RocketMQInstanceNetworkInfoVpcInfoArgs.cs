@@ -28,6 +28,7 @@ namespace Pulumi.AliCloud.RocketMQ.Inputs
         /// VPC switch id.
         /// </summary>
         [Input("vswitchId")]
+        [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.231.0. New field 'vswitches' instead.")]
         public Input<string>? VswitchId { get; set; }
 
         [Input("vswitches")]

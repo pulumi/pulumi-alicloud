@@ -92,6 +92,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead.
         /// </summary>
         [Output("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         /// <summary>
@@ -186,6 +187,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead.
         /// </summary>
         [Output("instanceChargeType")]
+        [Obsolete(@"Field `InstanceChargeType` has been deprecated from version 1.187.0. Use `PaymentType` instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -241,6 +243,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// The number of Master nodes. **NOTE:** Field `MasterNodeNum` has been deprecated from provider version 1.213.0.
         /// </summary>
         [Output("masterNodeNum")]
+        [Obsolete(@"Field `MasterNodeNum` has been deprecated from provider version 1.213.0.")]
         public Output<int> MasterNodeNum { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +282,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// The private ip address. **NOTE:** Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.
         /// </summary>
         [Output("privateIpAddress")]
+        [Obsolete(@"Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.")]
         public Output<string?> PrivateIpAddress { get; private set; } = null!;
 
         /// <summary>
@@ -303,6 +307,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `SecurityIpList` has been deprecated from provider version 1.187.0. New field `IpWhitelist` instead.
         /// </summary>
         [Output("securityIpLists")]
+        [Obsolete(@"Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.")]
         public Output<ImmutableArray<string>> SecurityIpLists { get; private set; } = null!;
 
         /// <summary>
@@ -459,6 +464,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -547,6 +553,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field `InstanceChargeType` has been deprecated from version 1.187.0. Use `PaymentType` instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -608,6 +615,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// The number of Master nodes. **NOTE:** Field `MasterNodeNum` has been deprecated from provider version 1.213.0.
         /// </summary>
         [Input("masterNodeNum")]
+        [Obsolete(@"Field `MasterNodeNum` has been deprecated from provider version 1.213.0.")]
         public Input<int>? MasterNodeNum { get; set; }
 
         /// <summary>
@@ -646,6 +654,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// The private ip address. **NOTE:** Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.
         /// </summary>
         [Input("privateIpAddress")]
+        [Obsolete(@"Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.")]
         public Input<string>? PrivateIpAddress { get; set; }
 
         /// <summary>
@@ -801,6 +810,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `AvailabilityZone` has been deprecated from provider version 1.187.0. New field `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -895,6 +905,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// Field `InstanceChargeType` has been deprecated from provider version 1.187.0. New field `PaymentType` instead.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field `InstanceChargeType` has been deprecated from version 1.187.0. Use `PaymentType` instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -956,6 +967,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// The number of Master nodes. **NOTE:** Field `MasterNodeNum` has been deprecated from provider version 1.213.0.
         /// </summary>
         [Input("masterNodeNum")]
+        [Obsolete(@"Field `MasterNodeNum` has been deprecated from provider version 1.213.0.")]
         public Input<int>? MasterNodeNum { get; set; }
 
         /// <summary>
@@ -1000,6 +1012,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// The private ip address. **NOTE:** Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.
         /// </summary>
         [Input("privateIpAddress")]
+        [Obsolete(@"Field `PrivateIpAddress` has been deprecated from provider version 1.213.0.")]
         public Input<string>? PrivateIpAddress { get; set; }
 
         /// <summary>

@@ -131,6 +131,7 @@ namespace Pulumi.AliCloud
         }
 
         private static readonly __Value<string?> _fc = new __Value<string?>(() => __config.Get("fc"));
+        [Obsolete(@"Field 'fc' has been deprecated from provider version 1.28.0. New field 'fc' which in nested endpoints instead.")]
         public static string? Fc
         {
             get => _fc.Get();
@@ -148,6 +149,7 @@ namespace Pulumi.AliCloud
         }
 
         private static readonly __Value<string?> _logEndpoint = new __Value<string?>(() => __config.Get("logEndpoint"));
+        [Obsolete(@"Field 'log_endpoint' has been deprecated from provider version 1.28.0. New field 'log' which in nested endpoints instead.")]
         public static string? LogEndpoint
         {
             get => _logEndpoint.Get();
@@ -165,6 +167,7 @@ namespace Pulumi.AliCloud
         }
 
         private static readonly __Value<string?> _mnsEndpoint = new __Value<string?>(() => __config.Get("mnsEndpoint"));
+        [Obsolete(@"Field 'mns_endpoint' has been deprecated from provider version 1.28.0. New field 'mns' which in nested endpoints instead.")]
         public static string? MnsEndpoint
         {
             get => _mnsEndpoint.Get();
@@ -172,6 +175,7 @@ namespace Pulumi.AliCloud
         }
 
         private static readonly __Value<string?> _otsInstanceName = new __Value<string?>(() => __config.Get("otsInstanceName"));
+        [Obsolete(@"Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.")]
         public static string? OtsInstanceName
         {
             get => _otsInstanceName.Get();

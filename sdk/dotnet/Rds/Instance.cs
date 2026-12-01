@@ -1188,6 +1188,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from 1.69.0 and use `SecurityGroupIds` instead.
         /// </summary>
         [Output("securityGroupId")]
+        [Obsolete(@"Attribute `SecurityGroupId` has been deprecated from 1.69.0 and use `SecurityGroupIds` instead.")]
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
@@ -1428,6 +1429,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE:** Activation Stage: Supports only during instance creation or when enabling write optimization features for existing  (high-availability/cluster series) instances.
         /// </summary>
         [Output("upgradeDbInstanceKernelVersion")]
+        [Obsolete(@"Attribute `UpgradeDbInstanceKernelVersion` has been deprecated from 1.198.0 and use `TargetMinorVersion` instead.")]
         public Output<bool?> UpgradeDbInstanceKernelVersion { get; private set; } = null!;
 
         /// <summary>
@@ -2046,6 +2048,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from 1.69.0 and use `SecurityGroupIds` instead.
         /// </summary>
         [Input("securityGroupId")]
+        [Obsolete(@"Attribute `SecurityGroupId` has been deprecated from 1.69.0 and use `SecurityGroupIds` instead.")]
         public Input<string>? SecurityGroupId { get; set; }
 
         [Input("securityGroupIds")]
@@ -2358,6 +2361,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE:** Activation Stage: Supports only during instance creation or when enabling write optimization features for existing  (high-availability/cluster series) instances.
         /// </summary>
         [Input("upgradeDbInstanceKernelVersion")]
+        [Obsolete(@"Attribute `UpgradeDbInstanceKernelVersion` has been deprecated from 1.198.0 and use `TargetMinorVersion` instead.")]
         public Input<bool>? UpgradeDbInstanceKernelVersion { get; set; }
 
         /// <summary>
@@ -2946,6 +2950,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from 1.69.0 and use `SecurityGroupIds` instead.
         /// </summary>
         [Input("securityGroupId")]
+        [Obsolete(@"Attribute `SecurityGroupId` has been deprecated from 1.69.0 and use `SecurityGroupIds` instead.")]
         public Input<string>? SecurityGroupId { get; set; }
 
         [Input("securityGroupIds")]
@@ -3282,6 +3287,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE:** Activation Stage: Supports only during instance creation or when enabling write optimization features for existing  (high-availability/cluster series) instances.
         /// </summary>
         [Input("upgradeDbInstanceKernelVersion")]
+        [Obsolete(@"Attribute `UpgradeDbInstanceKernelVersion` has been deprecated from 1.198.0 and use `TargetMinorVersion` instead.")]
         public Input<bool>? UpgradeDbInstanceKernelVersion { get; set; }
 
         /// <summary>

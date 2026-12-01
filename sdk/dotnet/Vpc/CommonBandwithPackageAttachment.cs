@@ -89,6 +89,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field `CancelCommonBandwidthPackageIpBandwidth` has been deprecated from provider version 1.261.0. Replace with `BandwidthPackageBandwidth` = `"Cancelled"`.
         /// </summary>
         [Output("cancelCommonBandwidthPackageIpBandwidth")]
+        [Obsolete(@"Field `CancelCommonBandwidthPackageIpBandwidth` has been deprecated from version 1.261.0. Replace with BandwidthPackageBandwidth = ""Cancelled""")]
         public Output<bool?> CancelCommonBandwidthPackageIpBandwidth { get; private set; } = null!;
 
         /// <summary>
@@ -176,6 +177,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field `CancelCommonBandwidthPackageIpBandwidth` has been deprecated from provider version 1.261.0. Replace with `BandwidthPackageBandwidth` = `"Cancelled"`.
         /// </summary>
         [Input("cancelCommonBandwidthPackageIpBandwidth")]
+        [Obsolete(@"Field `CancelCommonBandwidthPackageIpBandwidth` has been deprecated from version 1.261.0. Replace with BandwidthPackageBandwidth = ""Cancelled""")]
         public Input<bool>? CancelCommonBandwidthPackageIpBandwidth { get; set; }
 
         /// <summary>
@@ -219,6 +221,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field `CancelCommonBandwidthPackageIpBandwidth` has been deprecated from provider version 1.261.0. Replace with `BandwidthPackageBandwidth` = `"Cancelled"`.
         /// </summary>
         [Input("cancelCommonBandwidthPackageIpBandwidth")]
+        [Obsolete(@"Field `CancelCommonBandwidthPackageIpBandwidth` has been deprecated from version 1.261.0. Replace with BandwidthPackageBandwidth = ""Cancelled""")]
         public Input<bool>? CancelCommonBandwidthPackageIpBandwidth { get; set; }
 
         /// <summary>

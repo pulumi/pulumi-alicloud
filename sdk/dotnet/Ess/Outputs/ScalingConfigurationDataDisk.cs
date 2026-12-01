@@ -32,6 +32,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// <summary>
         /// The mount point of data disk N. Valid values of N: 1 to 16. If this parameter is not specified, the system automatically allocates a mount point to created ECS instances. The name of the mount point ranges from /dev/xvdb to /dev/xvdz in alphabetical order.
         /// </summary>
+        [Obsolete(@"Attribute device has been deprecated on disk attachment resource. Suggest to remove it from your template.")]
         public readonly string? Device;
         /// <summary>
         /// Specifies whether data disk N is to be encrypted. Valid values of N: 1 to 16. Valid values: `True`: encrypted, `False`: not encrypted. Default value: `False`.
@@ -92,7 +93,9 @@ namespace Pulumi.AliCloud.Ess.Outputs
             Category = category;
             DeleteWithInstance = deleteWithInstance;
             Description = description;
+#pragma warning disable CS0618
             Device = device;
+#pragma warning restore CS0618
             Encrypted = encrypted;
             KmsKeyId = kmsKeyId;
             Name = name;

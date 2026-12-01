@@ -168,6 +168,7 @@ namespace Pulumi.AliCloud.Vpc
         /// This argument has been deprecated. Please use other arguments to launch a custom route entry.
         /// </summary>
         [Output("routerId")]
+        [Obsolete(@"Attribute RouterId has been deprecated and suggest removing it from your template.")]
         public Output<string> RouterId { get; private set; } = null!;
 
 
@@ -324,6 +325,7 @@ namespace Pulumi.AliCloud.Vpc
         /// This argument has been deprecated. Please use other arguments to launch a custom route entry.
         /// </summary>
         [Input("routerId")]
+        [Obsolete(@"Attribute RouterId has been deprecated and suggest removing it from your template.")]
         public Input<string>? RouterId { get; set; }
 
         public RouteEntryState()

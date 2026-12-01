@@ -240,6 +240,7 @@ namespace Pulumi.AliCloud.Alb
         /// The configurations of the access control lists (ACLs). See `AclConfig` below for details. **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
         /// </summary>
         [Output("aclConfig")]
+        [Obsolete(@"Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.")]
         public Output<Outputs.ListenerAclConfig> AclConfig { get; private set; } = null!;
 
         /// <summary>
@@ -414,6 +415,7 @@ namespace Pulumi.AliCloud.Alb
         /// The configurations of the access control lists (ACLs). See `AclConfig` below for details. **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
         /// </summary>
         [Input("aclConfig")]
+        [Obsolete(@"Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.")]
         public Input<Inputs.ListenerAclConfigArgs>? AclConfig { get; set; }
 
         [Input("caCertificates")]
@@ -568,6 +570,7 @@ namespace Pulumi.AliCloud.Alb
         /// The configurations of the access control lists (ACLs). See `AclConfig` below for details. **NOTE:** Field `AclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
         /// </summary>
         [Input("aclConfig")]
+        [Obsolete(@"Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.")]
         public Input<Inputs.ListenerAclConfigGetArgs>? AclConfig { get; set; }
 
         [Input("caCertificates")]

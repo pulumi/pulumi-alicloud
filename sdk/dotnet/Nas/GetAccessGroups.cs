@@ -151,6 +151,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field `Type` has been deprecated from version 1.95.0. Use `AccessGroupType` instead.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.")]
         public string? Type { get; set; }
 
         /// <summary>
@@ -207,6 +208,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field `Type` has been deprecated from version 1.95.0. Use `AccessGroupType` instead.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
@@ -259,6 +261,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `AccessGroupType` after version 1.95.0.
         /// </summary>
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.")]
         public readonly string? Type;
         public readonly bool? UseutcDateTime;
 
@@ -298,7 +301,9 @@ namespace Pulumi.AliCloud.Nas
             NameRegex = nameRegex;
             Names = names;
             OutputFile = outputFile;
+#pragma warning disable CS0618
             Type = type;
+#pragma warning restore CS0618
             UseutcDateTime = useutcDateTime;
         }
     }

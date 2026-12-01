@@ -178,12 +178,14 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from 1.68.0.
         /// </summary>
         [Input("packageType")]
+        [Obsolete(@"The parameter 'package_type' has been deprecated from 1.68.0.")]
         public string? PackageType { get; set; }
 
         /// <summary>
         /// It has been deprecated from 1.68.0.
         /// </summary>
         [Input("performanceType")]
+        [Obsolete(@"The parameter 'performance_type' has been deprecated from 1.68.0.")]
         public string? PerformanceType { get; set; }
 
         /// <summary>
@@ -213,6 +215,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from 1.68.0.
         /// </summary>
         [Input("storageType")]
+        [Obsolete(@"The parameter 'storage_type' has been deprecated from 1.68.0.")]
         public string? StorageType { get; set; }
 
         /// <summary>
@@ -275,12 +278,14 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from 1.68.0.
         /// </summary>
         [Input("packageType")]
+        [Obsolete(@"The parameter 'package_type' has been deprecated from 1.68.0.")]
         public Input<string>? PackageType { get; set; }
 
         /// <summary>
         /// It has been deprecated from 1.68.0.
         /// </summary>
         [Input("performanceType")]
+        [Obsolete(@"The parameter 'performance_type' has been deprecated from 1.68.0.")]
         public Input<string>? PerformanceType { get; set; }
 
         /// <summary>
@@ -310,6 +315,7 @@ namespace Pulumi.AliCloud.KVStore
         /// It has been deprecated from 1.68.0.
         /// </summary>
         [Input("storageType")]
+        [Obsolete(@"The parameter 'storage_type' has been deprecated from 1.68.0.")]
         public Input<string>? StorageType { get; set; }
 
         /// <summary>
@@ -347,12 +353,15 @@ namespace Pulumi.AliCloud.KVStore
         public readonly ImmutableArray<string> InstanceClasses;
         public readonly string? NodeType;
         public readonly string? OutputFile;
+        [Obsolete(@"The parameter 'package_type' has been deprecated from 1.68.0.")]
         public readonly string? PackageType;
+        [Obsolete(@"The parameter 'performance_type' has been deprecated from 1.68.0.")]
         public readonly string? PerformanceType;
         public readonly string? ProductType;
         public readonly string? SeriesType;
         public readonly int? ShardNumber;
         public readonly string? SortedBy;
+        [Obsolete(@"The parameter 'storage_type' has been deprecated from 1.68.0.")]
         public readonly string? StorageType;
         public readonly string ZoneId;
 
@@ -404,13 +413,19 @@ namespace Pulumi.AliCloud.KVStore
             InstanceClasses = instanceClasses;
             NodeType = nodeType;
             OutputFile = outputFile;
+#pragma warning disable CS0618
             PackageType = packageType;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             PerformanceType = performanceType;
+#pragma warning restore CS0618
             ProductType = productType;
             SeriesType = seriesType;
             ShardNumber = shardNumber;
             SortedBy = sortedBy;
+#pragma warning disable CS0618
             StorageType = storageType;
+#pragma warning restore CS0618
             ZoneId = zoneId;
         }
     }

@@ -86,6 +86,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** If `KeyPairName` and `KeyNamePrefix` are not set, terraform will produce a specified ID to replace.
         /// </summary>
         [Output("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Output<string> KeyName { get; private set; } = null!;
 
         /// <summary>
@@ -176,6 +177,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** If `KeyPairName` and `KeyNamePrefix` are not set, terraform will produce a specified ID to replace.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         /// <summary>
@@ -246,6 +248,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** If `KeyPairName` and `KeyNamePrefix` are not set, terraform will produce a specified ID to replace.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         /// <summary>

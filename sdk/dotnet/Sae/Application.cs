@@ -165,6 +165,7 @@ namespace Pulumi.AliCloud.Sae
         /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.
         /// </summary>
         [Output("commandArgs")]
+        [Obsolete(@"Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.")]
         public Output<string> CommandArgs { get; private set; } = null!;
 
         /// <summary>
@@ -177,6 +178,7 @@ namespace Pulumi.AliCloud.Sae
         /// ConfigMap mount description. **NOTE:** Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.
         /// </summary>
         [Output("configMapMountDesc")]
+        [Obsolete(@"Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.")]
         public Output<string> ConfigMapMountDesc { get; private set; } = null!;
 
         /// <summary>
@@ -195,6 +197,7 @@ namespace Pulumi.AliCloud.Sae
         /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. **NOTE:** Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.
         /// </summary>
         [Output("customHostAlias")]
+        [Obsolete(@"Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.")]
         public Output<string> CustomHostAlias { get; private set; } = null!;
 
         /// <summary>
@@ -274,6 +277,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.
         /// </summary>
         [Output("liveness")]
+        [Obsolete(@"Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.")]
         public Output<string> Liveness { get; private set; } = null!;
 
         /// <summary>
@@ -336,6 +340,7 @@ namespace Pulumi.AliCloud.Sae
         /// OSS mount description information. **NOTE:** Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.
         /// </summary>
         [Output("ossMountDescs")]
+        [Obsolete(@"Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.")]
         public Output<string> OssMountDescs { get; private set; } = null!;
 
         /// <summary>
@@ -390,6 +395,7 @@ namespace Pulumi.AliCloud.Sae
         /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.
         /// </summary>
         [Output("postStart")]
+        [Obsolete(@"Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.")]
         public Output<string> PostStart { get; private set; } = null!;
 
         /// <summary>
@@ -402,6 +408,7 @@ namespace Pulumi.AliCloud.Sae
         /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.
         /// </summary>
         [Output("preStop")]
+        [Obsolete(@"Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.")]
         public Output<string> PreStop { get; private set; } = null!;
 
         /// <summary>
@@ -427,6 +434,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.
         /// </summary>
         [Output("readiness")]
+        [Obsolete(@"Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.")]
         public Output<string> Readiness { get; private set; } = null!;
 
         /// <summary>
@@ -493,6 +501,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.
         /// </summary>
         [Output("tomcatConfig")]
+        [Obsolete(@"Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.")]
         public Output<string> TomcatConfig { get; private set; } = null!;
 
         /// <summary>
@@ -505,6 +514,7 @@ namespace Pulumi.AliCloud.Sae
         /// The update strategy. **NOTE:** Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.
         /// </summary>
         [Output("updateStrategy")]
+        [Obsolete(@"Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.")]
         public Output<string> UpdateStrategy { get; private set; } = null!;
 
         /// <summary>
@@ -646,6 +656,7 @@ namespace Pulumi.AliCloud.Sae
         /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.
         /// </summary>
         [Input("commandArgs")]
+        [Obsolete(@"Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.")]
         public Input<string>? CommandArgs { get; set; }
 
         [Input("commandArgsV2s")]
@@ -664,6 +675,7 @@ namespace Pulumi.AliCloud.Sae
         /// ConfigMap mount description. **NOTE:** Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.
         /// </summary>
         [Input("configMapMountDesc")]
+        [Obsolete(@"Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.")]
         public Input<string>? ConfigMapMountDesc { get; set; }
 
         [Input("configMapMountDescV2s")]
@@ -688,6 +700,7 @@ namespace Pulumi.AliCloud.Sae
         /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. **NOTE:** Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.
         /// </summary>
         [Input("customHostAlias")]
+        [Obsolete(@"Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.")]
         public Input<string>? CustomHostAlias { get; set; }
 
         [Input("customHostAliasV2s")]
@@ -773,6 +786,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.
         /// </summary>
         [Input("liveness")]
+        [Obsolete(@"Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.")]
         public Input<string>? Liveness { get; set; }
 
         /// <summary>
@@ -861,6 +875,7 @@ namespace Pulumi.AliCloud.Sae
         /// OSS mount description information. **NOTE:** Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.
         /// </summary>
         [Input("ossMountDescs")]
+        [Obsolete(@"Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.")]
         public Input<string>? OssMountDescs { get; set; }
 
         [Input("ossMountDescsV2s")]
@@ -921,6 +936,7 @@ namespace Pulumi.AliCloud.Sae
         /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.
         /// </summary>
         [Input("postStart")]
+        [Obsolete(@"Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.")]
         public Input<string>? PostStart { get; set; }
 
         /// <summary>
@@ -933,6 +949,7 @@ namespace Pulumi.AliCloud.Sae
         /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.
         /// </summary>
         [Input("preStop")]
+        [Obsolete(@"Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.")]
         public Input<string>? PreStop { get; set; }
 
         /// <summary>
@@ -958,6 +975,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.
         /// </summary>
         [Input("readiness")]
+        [Obsolete(@"Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.")]
         public Input<string>? Readiness { get; set; }
 
         /// <summary>
@@ -1030,6 +1048,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.
         /// </summary>
         [Input("tomcatConfig")]
+        [Obsolete(@"Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.")]
         public Input<string>? TomcatConfig { get; set; }
 
         /// <summary>
@@ -1042,6 +1061,7 @@ namespace Pulumi.AliCloud.Sae
         /// The update strategy. **NOTE:** Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.
         /// </summary>
         [Input("updateStrategy")]
+        [Obsolete(@"Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.")]
         public Input<string>? UpdateStrategy { get; set; }
 
         /// <summary>
@@ -1140,6 +1160,7 @@ namespace Pulumi.AliCloud.Sae
         /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.
         /// </summary>
         [Input("commandArgs")]
+        [Obsolete(@"Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.")]
         public Input<string>? CommandArgs { get; set; }
 
         [Input("commandArgsV2s")]
@@ -1158,6 +1179,7 @@ namespace Pulumi.AliCloud.Sae
         /// ConfigMap mount description. **NOTE:** Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.
         /// </summary>
         [Input("configMapMountDesc")]
+        [Obsolete(@"Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.")]
         public Input<string>? ConfigMapMountDesc { get; set; }
 
         [Input("configMapMountDescV2s")]
@@ -1182,6 +1204,7 @@ namespace Pulumi.AliCloud.Sae
         /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. **NOTE:** Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.
         /// </summary>
         [Input("customHostAlias")]
+        [Obsolete(@"Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.")]
         public Input<string>? CustomHostAlias { get; set; }
 
         [Input("customHostAliasV2s")]
@@ -1267,6 +1290,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.
         /// </summary>
         [Input("liveness")]
+        [Obsolete(@"Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.")]
         public Input<string>? Liveness { get; set; }
 
         /// <summary>
@@ -1355,6 +1379,7 @@ namespace Pulumi.AliCloud.Sae
         /// OSS mount description information. **NOTE:** Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.
         /// </summary>
         [Input("ossMountDescs")]
+        [Obsolete(@"Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.")]
         public Input<string>? OssMountDescs { get; set; }
 
         [Input("ossMountDescsV2s")]
@@ -1415,6 +1440,7 @@ namespace Pulumi.AliCloud.Sae
         /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.
         /// </summary>
         [Input("postStart")]
+        [Obsolete(@"Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.")]
         public Input<string>? PostStart { get; set; }
 
         /// <summary>
@@ -1427,6 +1453,7 @@ namespace Pulumi.AliCloud.Sae
         /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.
         /// </summary>
         [Input("preStop")]
+        [Obsolete(@"Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.")]
         public Input<string>? PreStop { get; set; }
 
         /// <summary>
@@ -1452,6 +1479,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.
         /// </summary>
         [Input("readiness")]
+        [Obsolete(@"Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.")]
         public Input<string>? Readiness { get; set; }
 
         /// <summary>
@@ -1524,6 +1552,7 @@ namespace Pulumi.AliCloud.Sae
         /// **NOTE:** Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.
         /// </summary>
         [Input("tomcatConfig")]
+        [Obsolete(@"Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.")]
         public Input<string>? TomcatConfig { get; set; }
 
         /// <summary>
@@ -1536,6 +1565,7 @@ namespace Pulumi.AliCloud.Sae
         /// The update strategy. **NOTE:** Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.
         /// </summary>
         [Input("updateStrategy")]
+        [Obsolete(@"Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.")]
         public Input<string>? UpdateStrategy { get; set; }
 
         /// <summary>

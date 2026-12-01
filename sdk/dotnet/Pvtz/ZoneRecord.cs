@@ -84,6 +84,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// The resource record of the Private Zone Record.
         /// </summary>
         [Output("resourceRecord")]
+        [Obsolete(@"Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.")]
         public Output<string> ResourceRecord { get; private set; } = null!;
 
         /// <summary>
@@ -195,6 +196,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// The resource record of the Private Zone Record.
         /// </summary>
         [Input("resourceRecord")]
+        [Obsolete(@"Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.")]
         public Input<string>? ResourceRecord { get; set; }
 
         /// <summary>
@@ -274,6 +276,7 @@ namespace Pulumi.AliCloud.Pvtz
         /// The resource record of the Private Zone Record.
         /// </summary>
         [Input("resourceRecord")]
+        [Obsolete(@"Field 'resource_record' has been deprecated from version 1.109.0. Use 'rr' instead.")]
         public Input<string>? ResourceRecord { get; set; }
 
         /// <summary>

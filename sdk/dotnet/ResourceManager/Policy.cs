@@ -63,6 +63,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// The version of the policy. Default to v1.
         /// </summary>
         [Output("defaultVersion")]
+        [Obsolete(@"Field 'default_version' has been deprecated from provider version 1.90.0")]
         public Output<string> DefaultVersion { get; private set; } = null!;
 
         /// <summary>
@@ -139,6 +140,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// The version of the policy. Default to v1.
         /// </summary>
         [Input("defaultVersion")]
+        [Obsolete(@"Field 'default_version' has been deprecated from provider version 1.90.0")]
         public Input<string>? DefaultVersion { get; set; }
 
         /// <summary>
@@ -171,6 +173,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// The version of the policy. Default to v1.
         /// </summary>
         [Input("defaultVersion")]
+        [Obsolete(@"Field 'default_version' has been deprecated from provider version 1.90.0")]
         public Input<string>? DefaultVersion { get; set; }
 
         /// <summary>

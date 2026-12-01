@@ -76,6 +76,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The key pair's name. It is the only in one Alicloud account.
         /// </summary>
         [Output("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Output<string> KeyName { get; private set; } = null!;
 
         /// <summary>
@@ -162,6 +163,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The key pair's name. It is the only in one Alicloud account.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         /// <summary>
@@ -222,6 +224,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The key pair's name. It is the only in one Alicloud account.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         /// <summary>

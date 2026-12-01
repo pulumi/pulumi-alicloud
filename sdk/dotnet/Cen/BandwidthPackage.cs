@@ -84,6 +84,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead.
         /// </summary>
         [Output("chargeType")]
+        [Obsolete(@"Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.")]
         public Output<string> ChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -114,12 +115,14 @@ namespace Pulumi.AliCloud.Cen
         /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead.
         /// </summary>
         [Output("geographicRegionIds")]
+        [Obsolete(@"Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.")]
         public Output<ImmutableArray<string>> GeographicRegionIds { get; private set; } = null!;
 
         /// <summary>
         /// Field `Name` has been deprecated from version 1.97.0. Use `CenBandwidthPackageName` and instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.98.0. Use 'cen_bandwidth_package_name' and instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -213,6 +216,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead.
         /// </summary>
         [Input("chargeType")]
+        [Obsolete(@"Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
@@ -250,6 +254,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field `Name` has been deprecated from version 1.97.0. Use `CenBandwidthPackageName` and instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.98.0. Use 'cen_bandwidth_package_name' and instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -299,6 +304,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead.
         /// </summary>
         [Input("chargeType")]
+        [Obsolete(@"Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
@@ -342,6 +348,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field `Name` has been deprecated from version 1.97.0. Use `CenBandwidthPackageName` and instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.98.0. Use 'cen_bandwidth_package_name' and instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

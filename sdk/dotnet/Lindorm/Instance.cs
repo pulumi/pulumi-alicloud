@@ -369,6 +369,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.
         /// </summary>
         [Output("timeSeriresEngineSpecification")]
+        [Obsolete(@"Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.")]
         public Output<string> TimeSeriresEngineSpecification { get; private set; } = null!;
 
         /// <summary>
@@ -687,6 +688,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.
         /// </summary>
         [Input("timeSeriresEngineSpecification")]
+        [Obsolete(@"Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.")]
         public Input<string>? TimeSeriresEngineSpecification { get; set; }
 
         /// <summary>
@@ -1015,6 +1017,7 @@ namespace Pulumi.AliCloud.Lindorm
         /// Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.
         /// </summary>
         [Input("timeSeriresEngineSpecification")]
+        [Obsolete(@"Field `TimeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `TimeSeriesEngineSpecification` instead.")]
         public Input<string>? TimeSeriresEngineSpecification { get; set; }
 
         /// <summary>

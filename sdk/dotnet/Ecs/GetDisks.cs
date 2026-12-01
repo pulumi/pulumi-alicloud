@@ -120,6 +120,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Availability zone of the disk.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead")]
         public string? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -264,6 +265,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Disk type. Possible values: `System` and `Data`.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.")]
         public string? Type { get; set; }
 
         [Input("zoneId")]
@@ -292,6 +294,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Availability zone of the disk.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -436,6 +439,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Disk type. Possible values: `System` and `Data`.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.")]
         public Input<string>? Type { get; set; }
 
         [Input("zoneId")]
@@ -456,6 +460,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Availability zone of the disk.
         /// </summary>
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead")]
         public readonly string? AvailabilityZone;
         /// <summary>
         /// Disk category. Possible values: `Cloud` (basic cloud disk), `CloudEfficiency` (ultra cloud disk), `EphemeralSsd` (local SSD cloud disk), `CloudSsd` (SSD cloud disk), and `CloudEssd` (ESSD cloud disk).
@@ -515,6 +520,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// Disk type. Possible values: `System` and `Data`.
         /// </summary>
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.")]
         public readonly string? Type;
         public readonly string? ZoneId;
 
@@ -588,7 +594,9 @@ namespace Pulumi.AliCloud.Ecs
         {
             AdditionalAttributes = additionalAttributes;
             AutoSnapshotPolicyId = autoSnapshotPolicyId;
+#pragma warning disable CS0618
             AvailabilityZone = availabilityZone;
+#pragma warning restore CS0618
             Category = category;
             DeleteAutoSnapshot = deleteAutoSnapshot;
             DeleteWithInstance = deleteWithInstance;
@@ -617,7 +625,9 @@ namespace Pulumi.AliCloud.Ecs
             Status = status;
             Tags = tags;
             TotalCount = totalCount;
+#pragma warning disable CS0618
             Type = type;
+#pragma warning restore CS0618
             ZoneId = zoneId;
         }
     }

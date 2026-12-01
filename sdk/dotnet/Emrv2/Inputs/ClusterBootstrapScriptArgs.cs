@@ -34,6 +34,7 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         /// The bootstrap scripts priority.
         /// </summary>
         [Input("priority")]
+        [Obsolete(@"Field 'priority' has been deprecated from provider version 1.227.0.")]
         public Input<int>? Priority { get; set; }
 
         /// <summary>

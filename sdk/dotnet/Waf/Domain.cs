@@ -101,6 +101,7 @@ namespace Pulumi.AliCloud.Waf
         /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead.
         /// </summary>
         [Output("domain")]
+        [Obsolete(@"Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.")]
         public Output<string> DomainDeprecated { get; private set; } = null!;
 
         /// <summary>
@@ -252,6 +253,7 @@ namespace Pulumi.AliCloud.Waf
         /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead.
         /// </summary>
         [Input("domain")]
+        [Obsolete(@"Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.")]
         public Input<string>? DomainDeprecated { get; set; }
 
         /// <summary>
@@ -401,6 +403,7 @@ namespace Pulumi.AliCloud.Waf
         /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead.
         /// </summary>
         [Input("domain")]
+        [Obsolete(@"Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.")]
         public Input<string>? DomainDeprecated { get; set; }
 
         /// <summary>

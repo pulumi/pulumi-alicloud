@@ -732,8 +732,7 @@ namespace Pulumi.AliCloud.CS
     ///     }
     ///     var defaultManagedKubernetes = new AliCloud.CS.ManagedKubernetes("default", new()
     ///     {
-    ///         Addons = clusterAddons.Select((v, k) =&gt; new { Key = k, Value = v }).Select(entry =&gt; 
-    ///         {
+    ///         Addons = clusterAddons.Select((v, k) =&gt; new { Key = k, Value = v }).Select(entry =&gt; {
     ///             return new AliCloud.CS.Inputs.ManagedKubernetesAddonArgs
     ///             {
     ///                 Name = Output.Create(Std.Lookup.Invoke(new()
@@ -995,6 +994,7 @@ namespace Pulumi.AliCloud.CS
         /// Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.
         /// </summary>
         [Output("cisEnabled")]
+        [Obsolete(@"Field 'cis_enabled' has been deprecated from provider version 1.223.1. Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.")]
         public Output<bool?> CisEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -1198,12 +1198,14 @@ namespace Pulumi.AliCloud.CS
         /// . Field 'name' has been deprecated from provider version 1.219.0. New field 'node_pool_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.219.0. New field 'node_pool_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
         /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required.
         /// </summary>
         [Output("nodeCount")]
+        [Obsolete(@"Field 'node_count' has been deprecated from provider version 1.158.0. New field 'desired_size' instead.")]
         public Output<int> NodeCount { get; private set; } = null!;
 
         /// <summary>
@@ -1261,6 +1263,7 @@ namespace Pulumi.AliCloud.CS
         /// Operating system release, using `ImageType` instead.
         /// </summary>
         [Output("platform")]
+        [Obsolete(@"Field 'platform' has been deprecated from provider version 1.145.0. Operating system release, using `ImageType` instead.")]
         public Output<string> Platform { get; private set; } = null!;
 
         /// <summary>
@@ -1347,6 +1350,7 @@ namespace Pulumi.AliCloud.CS
         /// The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.
         /// </summary>
         [Output("securityGroupId")]
+        [Obsolete(@"Field 'security_group_id' has been deprecated from provider version 1.145.0. The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.")]
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
@@ -1597,6 +1601,7 @@ namespace Pulumi.AliCloud.CS
         /// Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.
         /// </summary>
         [Input("cisEnabled")]
+        [Obsolete(@"Field 'cis_enabled' has been deprecated from provider version 1.223.1. Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.")]
         public Input<bool>? CisEnabled { get; set; }
 
         /// <summary>
@@ -1846,12 +1851,14 @@ namespace Pulumi.AliCloud.CS
         /// . Field 'name' has been deprecated from provider version 1.219.0. New field 'node_pool_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.219.0. New field 'node_pool_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required.
         /// </summary>
         [Input("nodeCount")]
+        [Obsolete(@"Field 'node_count' has been deprecated from provider version 1.158.0. New field 'desired_size' instead.")]
         public Input<int>? NodeCount { get; set; }
 
         /// <summary>
@@ -1913,6 +1920,7 @@ namespace Pulumi.AliCloud.CS
         /// Operating system release, using `ImageType` instead.
         /// </summary>
         [Input("platform")]
+        [Obsolete(@"Field 'platform' has been deprecated from provider version 1.145.0. Operating system release, using `ImageType` instead.")]
         public Input<string>? Platform { get; set; }
 
         /// <summary>
@@ -1999,6 +2007,7 @@ namespace Pulumi.AliCloud.CS
         /// The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.
         /// </summary>
         [Input("securityGroupId")]
+        [Obsolete(@"Field 'security_group_id' has been deprecated from provider version 1.145.0. The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.")]
         public Input<string>? SecurityGroupId { get; set; }
 
         [Input("securityGroupIds")]
@@ -2242,6 +2251,7 @@ namespace Pulumi.AliCloud.CS
         /// Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.
         /// </summary>
         [Input("cisEnabled")]
+        [Obsolete(@"Field 'cis_enabled' has been deprecated from provider version 1.223.1. Whether enable worker node to support cis security reinforcement, its valid value `True` or `False`. Default to `False` and apply to AliyunLinux series. Use `SecurityHardeningOs` instead.")]
         public Input<bool>? CisEnabled { get; set; }
 
         /// <summary>
@@ -2491,12 +2501,14 @@ namespace Pulumi.AliCloud.CS
         /// . Field 'name' has been deprecated from provider version 1.219.0. New field 'node_pool_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.219.0. New field 'node_pool_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required.
         /// </summary>
         [Input("nodeCount")]
+        [Obsolete(@"Field 'node_count' has been deprecated from provider version 1.158.0. New field 'desired_size' instead.")]
         public Input<int>? NodeCount { get; set; }
 
         /// <summary>
@@ -2564,6 +2576,7 @@ namespace Pulumi.AliCloud.CS
         /// Operating system release, using `ImageType` instead.
         /// </summary>
         [Input("platform")]
+        [Obsolete(@"Field 'platform' has been deprecated from provider version 1.145.0. Operating system release, using `ImageType` instead.")]
         public Input<string>? Platform { get; set; }
 
         /// <summary>
@@ -2656,6 +2669,7 @@ namespace Pulumi.AliCloud.CS
         /// The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.
         /// </summary>
         [Input("securityGroupId")]
+        [Obsolete(@"Field 'security_group_id' has been deprecated from provider version 1.145.0. The security group ID of the node pool. This field has been replaced by `SecurityGroupIds`, please use the `SecurityGroupIds` field instead.")]
         public Input<string>? SecurityGroupId { get; set; }
 
         [Input("securityGroupIds")]

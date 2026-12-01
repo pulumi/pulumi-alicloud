@@ -77,6 +77,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// Field `AssociatedPhysicalConnections` has been deprecated from provider version 1.263.0. Please use the resource `alicloud.expressconnect.VbrPconnAssociation` instead.
         /// </summary>
         [Output("associatedPhysicalConnections")]
+        [Obsolete(@"Field `AssociatedPhysicalConnections` has been deprecated from provider version 1.263.0. Please use the resource `alicloud.expressconnect.VbrPconnAssociation` instead.")]
         public Output<string?> AssociatedPhysicalConnections { get; private set; } = null!;
 
         /// <summary>
@@ -280,6 +281,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// Field `AssociatedPhysicalConnections` has been deprecated from provider version 1.263.0. Please use the resource `alicloud.expressconnect.VbrPconnAssociation` instead.
         /// </summary>
         [Input("associatedPhysicalConnections")]
+        [Obsolete(@"Field `AssociatedPhysicalConnections` has been deprecated from provider version 1.263.0. Please use the resource `alicloud.expressconnect.VbrPconnAssociation` instead.")]
         public Input<string>? AssociatedPhysicalConnections { get; set; }
 
         /// <summary>
@@ -439,6 +441,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// Field `AssociatedPhysicalConnections` has been deprecated from provider version 1.263.0. Please use the resource `alicloud.expressconnect.VbrPconnAssociation` instead.
         /// </summary>
         [Input("associatedPhysicalConnections")]
+        [Obsolete(@"Field `AssociatedPhysicalConnections` has been deprecated from provider version 1.263.0. Please use the resource `alicloud.expressconnect.VbrPconnAssociation` instead.")]
         public Input<string>? AssociatedPhysicalConnections { get; set; }
 
         /// <summary>

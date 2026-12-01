@@ -130,6 +130,7 @@ namespace Pulumi.AliCloud.Slb
     public partial class Listener : global::Pulumi.CustomResource
     {
         [Output("aclId")]
+        [Obsolete(@"Field `AclId` has been deprecated from provider version 1.249.0. New field `AclIds` instead.")]
         public Output<string> AclId { get; private set; } = null!;
 
         [Output("aclIds")]
@@ -241,6 +242,7 @@ namespace Pulumi.AliCloud.Slb
         public Output<string?> ServerGroupId { get; private set; } = null!;
 
         [Output("sslCertificateId")]
+        [Obsolete(@"Field 'ssl_certificate_id' has been deprecated from 1.59.0 and using 'server_certificate_id' instead.")]
         public Output<string> SslCertificateId { get; private set; } = null!;
 
         [Output("stickySession")]
@@ -308,6 +310,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class ListenerArgs : global::Pulumi.ResourceArgs
     {
         [Input("aclId")]
+        [Obsolete(@"Field `AclId` has been deprecated from provider version 1.249.0. New field `AclIds` instead.")]
         public Input<string>? AclId { get; set; }
 
         [Input("aclIds")]
@@ -424,6 +427,7 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? ServerGroupId { get; set; }
 
         [Input("sslCertificateId")]
+        [Obsolete(@"Field 'ssl_certificate_id' has been deprecated from 1.59.0 and using 'server_certificate_id' instead.")]
         public Input<string>? SslCertificateId { get; set; }
 
         [Input("stickySession")]
@@ -453,6 +457,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class ListenerState : global::Pulumi.ResourceArgs
     {
         [Input("aclId")]
+        [Obsolete(@"Field `AclId` has been deprecated from provider version 1.249.0. New field `AclIds` instead.")]
         public Input<string>? AclId { get; set; }
 
         [Input("aclIds")]
@@ -569,6 +574,7 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? ServerGroupId { get; set; }
 
         [Input("sslCertificateId")]
+        [Obsolete(@"Field 'ssl_certificate_id' has been deprecated from 1.59.0 and using 'server_certificate_id' instead.")]
         public Input<string>? SslCertificateId { get; set; }
 
         [Input("stickySession")]

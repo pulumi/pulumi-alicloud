@@ -98,6 +98,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's client node quantity, between 2 and 25.
         /// </summary>
         [Output("clientNodeAmount")]
+        [Obsolete(@"Field 'client_node_amount' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.amount' instead.")]
         public Output<int> ClientNodeAmount { get; private set; } = null!;
 
         /// <summary>
@@ -110,6 +111,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The client node spec. If specified, client node will be created.
         /// </summary>
         [Output("clientNodeSpec")]
+        [Obsolete(@"Field 'client_node_spec' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.spec' instead.")]
         public Output<string> ClientNodeSpec { get; private set; } = null!;
 
         /// <summary>
@@ -122,6 +124,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's data node quantity, between 2 and 50.
         /// </summary>
         [Output("dataNodeAmount")]
+        [Obsolete(@"Field 'data_node_amount' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.amount' instead.")]
         public Output<int> DataNodeAmount { get; private set; } = null!;
 
         /// <summary>
@@ -134,30 +137,35 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// If encrypt the data node disk. Valid values are `True`, `False`. Default to `False`.
         /// </summary>
         [Output("dataNodeDiskEncrypted")]
+        [Obsolete(@"Field 'data_node_disk_encrypted' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_encrypted' instead.")]
         public Output<bool> DataNodeDiskEncrypted { get; private set; } = null!;
 
         /// <summary>
         /// Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `DataNodeDiskType` muse be `CloudEssd`.
         /// </summary>
         [Output("dataNodeDiskPerformanceLevel")]
+        [Obsolete(@"Field 'data_node_disk_performance_level' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.performance_level' instead.")]
         public Output<string> DataNodeDiskPerformanceLevel { get; private set; } = null!;
 
         /// <summary>
         /// The single data node storage space.
         /// </summary>
         [Output("dataNodeDiskSize")]
+        [Obsolete(@"Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.")]
         public Output<int> DataNodeDiskSize { get; private set; } = null!;
 
         /// <summary>
         /// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
         /// </summary>
         [Output("dataNodeDiskType")]
+        [Obsolete(@"Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.")]
         public Output<string> DataNodeDiskType { get; private set; } = null!;
 
         /// <summary>
         /// The data node specifications of the Elasticsearch instance.
         /// </summary>
         [Output("dataNodeSpec")]
+        [Obsolete(@"Field 'data_node_spec' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.spec' instead.")]
         public Output<string> DataNodeSpec { get; private set; } = null!;
 
         /// <summary>
@@ -218,6 +226,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your InstanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
         /// </summary>
         [Output("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -236,6 +245,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
         /// </summary>
         [Output("kibanaNodeSpec")]
+        [Obsolete(@"Field 'kibana_node_spec' has been deprecated since provider version 1.262.0. New field 'kibana_configuration.spec' instead.")]
         public Output<string> KibanaNodeSpec { get; private set; } = null!;
 
         /// <summary>
@@ -290,12 +300,14 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
         /// </summary>
         [Output("masterNodeDiskType")]
+        [Obsolete(@"Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.")]
         public Output<string> MasterNodeDiskType { get; private set; } = null!;
 
         /// <summary>
         /// The dedicated master node spec. If specified, dedicated master node will be created.
         /// </summary>
         [Output("masterNodeSpec")]
+        [Obsolete(@"Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.")]
         public Output<string> MasterNodeSpec { get; private set; } = null!;
 
         /// <summary>
@@ -444,6 +456,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's warm node quantity, between 3 and 50.
         /// </summary>
         [Output("warmNodeAmount")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.amount' instead.")]
         public Output<int> WarmNodeAmount { get; private set; } = null!;
 
         /// <summary>
@@ -456,24 +469,28 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// If encrypt the warm node disk. Valid values are `True`, `False`. Default to `False`.
         /// </summary>
         [Output("warmNodeDiskEncrypted")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_encrypted' instead.")]
         public Output<bool> WarmNodeDiskEncrypted { get; private set; } = null!;
 
         /// <summary>
         /// The single warm node storage space, should between 500 and 20480
         /// </summary>
         [Output("warmNodeDiskSize")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.")]
         public Output<int> WarmNodeDiskSize { get; private set; } = null!;
 
         /// <summary>
         /// The warm node disk type. Supported values:  cloud_efficiency.
         /// </summary>
         [Output("warmNodeDiskType")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.")]
         public Output<string> WarmNodeDiskType { get; private set; } = null!;
 
         /// <summary>
         /// The warm node specifications of the Elasticsearch instance.
         /// </summary>
         [Output("warmNodeSpec")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.")]
         public Output<string> WarmNodeSpec { get; private set; } = null!;
 
         /// <summary>
@@ -544,6 +561,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's client node quantity, between 2 and 25.
         /// </summary>
         [Input("clientNodeAmount")]
+        [Obsolete(@"Field 'client_node_amount' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.amount' instead.")]
         public Input<int>? ClientNodeAmount { get; set; }
 
         /// <summary>
@@ -556,12 +574,14 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The client node spec. If specified, client node will be created.
         /// </summary>
         [Input("clientNodeSpec")]
+        [Obsolete(@"Field 'client_node_spec' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.spec' instead.")]
         public Input<string>? ClientNodeSpec { get; set; }
 
         /// <summary>
         /// The Elasticsearch cluster's data node quantity, between 2 and 50.
         /// </summary>
         [Input("dataNodeAmount")]
+        [Obsolete(@"Field 'data_node_amount' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.amount' instead.")]
         public Input<int>? DataNodeAmount { get; set; }
 
         /// <summary>
@@ -574,30 +594,35 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// If encrypt the data node disk. Valid values are `True`, `False`. Default to `False`.
         /// </summary>
         [Input("dataNodeDiskEncrypted")]
+        [Obsolete(@"Field 'data_node_disk_encrypted' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_encrypted' instead.")]
         public Input<bool>? DataNodeDiskEncrypted { get; set; }
 
         /// <summary>
         /// Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `DataNodeDiskType` muse be `CloudEssd`.
         /// </summary>
         [Input("dataNodeDiskPerformanceLevel")]
+        [Obsolete(@"Field 'data_node_disk_performance_level' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.performance_level' instead.")]
         public Input<string>? DataNodeDiskPerformanceLevel { get; set; }
 
         /// <summary>
         /// The single data node storage space.
         /// </summary>
         [Input("dataNodeDiskSize")]
+        [Obsolete(@"Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.")]
         public Input<int>? DataNodeDiskSize { get; set; }
 
         /// <summary>
         /// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
         /// </summary>
         [Input("dataNodeDiskType")]
+        [Obsolete(@"Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.")]
         public Input<string>? DataNodeDiskType { get; set; }
 
         /// <summary>
         /// The data node specifications of the Elasticsearch instance.
         /// </summary>
         [Input("dataNodeSpec")]
+        [Obsolete(@"Field 'data_node_spec' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.spec' instead.")]
         public Input<string>? DataNodeSpec { get; set; }
 
         /// <summary>
@@ -652,6 +677,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your InstanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -664,6 +690,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
         /// </summary>
         [Input("kibanaNodeSpec")]
+        [Obsolete(@"Field 'kibana_node_spec' has been deprecated since provider version 1.262.0. New field 'kibana_configuration.spec' instead.")]
         public Input<string>? KibanaNodeSpec { get; set; }
 
         /// <summary>
@@ -724,12 +751,14 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
         /// </summary>
         [Input("masterNodeDiskType")]
+        [Obsolete(@"Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.")]
         public Input<string>? MasterNodeDiskType { get; set; }
 
         /// <summary>
         /// The dedicated master node spec. If specified, dedicated master node will be created.
         /// </summary>
         [Input("masterNodeSpec")]
+        [Obsolete(@"Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.")]
         public Input<string>? MasterNodeSpec { get; set; }
 
         /// <summary>
@@ -888,6 +917,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's warm node quantity, between 3 and 50.
         /// </summary>
         [Input("warmNodeAmount")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.amount' instead.")]
         public Input<int>? WarmNodeAmount { get; set; }
 
         /// <summary>
@@ -900,24 +930,28 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// If encrypt the warm node disk. Valid values are `True`, `False`. Default to `False`.
         /// </summary>
         [Input("warmNodeDiskEncrypted")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_encrypted' instead.")]
         public Input<bool>? WarmNodeDiskEncrypted { get; set; }
 
         /// <summary>
         /// The single warm node storage space, should between 500 and 20480
         /// </summary>
         [Input("warmNodeDiskSize")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.")]
         public Input<int>? WarmNodeDiskSize { get; set; }
 
         /// <summary>
         /// The warm node disk type. Supported values:  cloud_efficiency.
         /// </summary>
         [Input("warmNodeDiskType")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.")]
         public Input<string>? WarmNodeDiskType { get; set; }
 
         /// <summary>
         /// The warm node specifications of the Elasticsearch instance.
         /// </summary>
         [Input("warmNodeSpec")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.")]
         public Input<string>? WarmNodeSpec { get; set; }
 
         /// <summary>
@@ -952,6 +986,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's client node quantity, between 2 and 25.
         /// </summary>
         [Input("clientNodeAmount")]
+        [Obsolete(@"Field 'client_node_amount' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.amount' instead.")]
         public Input<int>? ClientNodeAmount { get; set; }
 
         /// <summary>
@@ -964,6 +999,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The client node spec. If specified, client node will be created.
         /// </summary>
         [Input("clientNodeSpec")]
+        [Obsolete(@"Field 'client_node_spec' has been deprecated since provider version 1.262.0. New field 'client_node_configuration.spec' instead.")]
         public Input<string>? ClientNodeSpec { get; set; }
 
         /// <summary>
@@ -976,6 +1012,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's data node quantity, between 2 and 50.
         /// </summary>
         [Input("dataNodeAmount")]
+        [Obsolete(@"Field 'data_node_amount' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.amount' instead.")]
         public Input<int>? DataNodeAmount { get; set; }
 
         /// <summary>
@@ -988,30 +1025,35 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// If encrypt the data node disk. Valid values are `True`, `False`. Default to `False`.
         /// </summary>
         [Input("dataNodeDiskEncrypted")]
+        [Obsolete(@"Field 'data_node_disk_encrypted' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_encrypted' instead.")]
         public Input<bool>? DataNodeDiskEncrypted { get; set; }
 
         /// <summary>
         /// Cloud disk performance level. Valid values are `PL0`, `PL1`, `PL2`, `PL3`. The `DataNodeDiskType` muse be `CloudEssd`.
         /// </summary>
         [Input("dataNodeDiskPerformanceLevel")]
+        [Obsolete(@"Field 'data_node_disk_performance_level' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.performance_level' instead.")]
         public Input<string>? DataNodeDiskPerformanceLevel { get; set; }
 
         /// <summary>
         /// The single data node storage space.
         /// </summary>
         [Input("dataNodeDiskSize")]
+        [Obsolete(@"Field 'data_node_disk_size' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk' instead.")]
         public Input<int>? DataNodeDiskSize { get; set; }
 
         /// <summary>
         /// The data node disk type. Supported values: cloud_ssd, cloud_efficiency.
         /// </summary>
         [Input("dataNodeDiskType")]
+        [Obsolete(@"Field 'data_node_disk_type' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.disk_type' instead.")]
         public Input<string>? DataNodeDiskType { get; set; }
 
         /// <summary>
         /// The data node specifications of the Elasticsearch instance.
         /// </summary>
         [Input("dataNodeSpec")]
+        [Obsolete(@"Field 'data_node_spec' has been deprecated since provider version 1.262.0. New field 'data_node_configuration.spec' instead.")]
         public Input<string>? DataNodeSpec { get; set; }
 
         /// <summary>
@@ -1072,6 +1114,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// Valid values are `PrePaid`, `PostPaid`. Default to `PostPaid`. From version 1.69.0, the Elasticsearch cluster allows you to update your InstanceChargeYpe from `PostPaid` to `PrePaid`, the following attributes are required: `Period`. Use `PaymentType` instead with values `PayAsYouGo` or `Subscription`.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.262.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -1090,6 +1133,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The kibana node specifications of the Elasticsearch instance. Default is `elasticsearch.n4.small`.
         /// </summary>
         [Input("kibanaNodeSpec")]
+        [Obsolete(@"Field 'kibana_node_spec' has been deprecated since provider version 1.262.0. New field 'kibana_configuration.spec' instead.")]
         public Input<string>? KibanaNodeSpec { get; set; }
 
         /// <summary>
@@ -1162,12 +1206,14 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The single master node storage space. Valid values are `PrePaid`, `PostPaid`.
         /// </summary>
         [Input("masterNodeDiskType")]
+        [Obsolete(@"Field 'master_node_disk_type' has been deprecated since provider version 1.262.0. New field 'master_configuration.disk_type' instead.")]
         public Input<string>? MasterNodeDiskType { get; set; }
 
         /// <summary>
         /// The dedicated master node spec. If specified, dedicated master node will be created.
         /// </summary>
         [Input("masterNodeSpec")]
+        [Obsolete(@"Field 'master_node_spec' has been deprecated since provider version 1.262.0. New field 'master_configuration.spec' instead.")]
         public Input<string>? MasterNodeSpec { get; set; }
 
         /// <summary>
@@ -1350,6 +1396,7 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// The Elasticsearch cluster's warm node quantity, between 3 and 50.
         /// </summary>
         [Input("warmNodeAmount")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.amount' instead.")]
         public Input<int>? WarmNodeAmount { get; set; }
 
         /// <summary>
@@ -1362,24 +1409,28 @@ namespace Pulumi.AliCloud.ElasticSearch
         /// If encrypt the warm node disk. Valid values are `True`, `False`. Default to `False`.
         /// </summary>
         [Input("warmNodeDiskEncrypted")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_encrypted' instead.")]
         public Input<bool>? WarmNodeDiskEncrypted { get; set; }
 
         /// <summary>
         /// The single warm node storage space, should between 500 and 20480
         /// </summary>
         [Input("warmNodeDiskSize")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk' instead.")]
         public Input<int>? WarmNodeDiskSize { get; set; }
 
         /// <summary>
         /// The warm node disk type. Supported values:  cloud_efficiency.
         /// </summary>
         [Input("warmNodeDiskType")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.disk_type' instead.")]
         public Input<string>? WarmNodeDiskType { get; set; }
 
         /// <summary>
         /// The warm node specifications of the Elasticsearch instance.
         /// </summary>
         [Input("warmNodeSpec")]
+        [Obsolete(@"Field 'warm_node_amount' has been deprecated since provider version 1.262.0. New field 'warm_node_configuration.spec' instead.")]
         public Input<string>? WarmNodeSpec { get; set; }
 
         /// <summary>

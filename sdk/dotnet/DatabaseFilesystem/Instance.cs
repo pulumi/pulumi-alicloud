@@ -87,6 +87,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         /// The collection of ECS instances mounted to the Database file system. See `EcsList` below.  **NOTE:** Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS. See `EcsList` below.
         /// </summary>
         [Output("ecsLists")]
+        [Obsolete(@"Field 'ecs_list' has been deprecated from provider version 1.156.0 and it will be removed in the future version. Please use the new resource 'alicloud_dbfs_instance_attachment' to attach ECS and DBFS.")]
         public Output<ImmutableArray<Outputs.InstanceEcsList>> EcsLists { get; private set; } = null!;
 
         /// <summary>
@@ -111,6 +112,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         /// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
         /// </summary>
         [Output("instanceName")]
+        [Obsolete(@"Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.")]
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
@@ -284,6 +286,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         /// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
@@ -425,6 +428,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem
         /// . Field 'instance_name' has been deprecated from provider version 1.212.0. New field 'fs_name' instead.
         /// </summary>
         [Input("instanceName")]
+        [Obsolete(@"Field 'instance_name' has been deprecated since provider version 1.212.0. New field 'fs_name' instead.")]
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>

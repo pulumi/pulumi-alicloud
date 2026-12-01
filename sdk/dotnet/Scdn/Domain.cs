@@ -68,6 +68,7 @@ namespace Pulumi.AliCloud.Scdn
         /// Attribute perm has been deprecated and suggest removing it from your template.
         /// </summary>
         [Output("bizName")]
+        [Obsolete(@"Attribute BizName has been deprecated and suggest removing it from your template.")]
         public Output<string?> BizName { get; private set; } = null!;
 
         /// <summary>
@@ -162,6 +163,7 @@ namespace Pulumi.AliCloud.Scdn
         /// Attribute perm has been deprecated and suggest removing it from your template.
         /// </summary>
         [Input("bizName")]
+        [Obsolete(@"Attribute BizName has been deprecated and suggest removing it from your template.")]
         public Input<string>? BizName { get; set; }
 
         [Input("certInfos")]
@@ -230,6 +232,7 @@ namespace Pulumi.AliCloud.Scdn
         /// Attribute perm has been deprecated and suggest removing it from your template.
         /// </summary>
         [Input("bizName")]
+        [Obsolete(@"Attribute BizName has been deprecated and suggest removing it from your template.")]
         public Input<string>? BizName { get; set; }
 
         [Input("certInfos")]

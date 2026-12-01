@@ -102,6 +102,7 @@ namespace Pulumi.AliCloud.Adb
         /// It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.
         /// </summary>
         [Output("dbClusterClass")]
+        [Obsolete(@"It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.")]
         public Output<string?> DbClusterClass { get; private set; } = null!;
 
         /// <summary>
@@ -201,6 +202,7 @@ namespace Pulumi.AliCloud.Adb
         /// Field `PayType` has been deprecated. New field `PaymentType` instead.
         /// </summary>
         [Output("payType")]
+        [Obsolete(@"Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.")]
         public Output<string> PayType { get; private set; } = null!;
 
         /// <summary>
@@ -348,6 +350,7 @@ namespace Pulumi.AliCloud.Adb
         /// It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.
         /// </summary>
         [Input("dbClusterClass")]
+        [Obsolete(@"It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.")]
         public Input<string>? DbClusterClass { get; set; }
 
         /// <summary>
@@ -447,6 +450,7 @@ namespace Pulumi.AliCloud.Adb
         /// Field `PayType` has been deprecated. New field `PaymentType` instead.
         /// </summary>
         [Input("payType")]
+        [Obsolete(@"Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.")]
         public Input<string>? PayType { get; set; }
 
         /// <summary>
@@ -562,6 +566,7 @@ namespace Pulumi.AliCloud.Adb
         /// It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.
         /// </summary>
         [Input("dbClusterClass")]
+        [Obsolete(@"It duplicates with attribute DbNodeClass and is deprecated from 1.121.2.")]
         public Input<string>? DbClusterClass { get; set; }
 
         /// <summary>
@@ -661,6 +666,7 @@ namespace Pulumi.AliCloud.Adb
         /// Field `PayType` has been deprecated. New field `PaymentType` instead.
         /// </summary>
         [Input("payType")]
+        [Obsolete(@"Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.")]
         public Input<string>? PayType { get; set; }
 
         /// <summary>

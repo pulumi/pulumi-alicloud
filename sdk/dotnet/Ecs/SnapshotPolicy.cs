@@ -84,6 +84,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The snapshot policy name.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("regionId")]
@@ -195,6 +196,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The snapshot policy name.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("repeatWeekdays", required: true)]
@@ -292,6 +294,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The snapshot policy name.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.236.0. New field `AutoSnapshotPolicyName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("regionId")]

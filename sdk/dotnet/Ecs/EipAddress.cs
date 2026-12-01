@@ -146,6 +146,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
         /// </summary>
         [Output("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -211,6 +212,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -400,6 +402,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -465,6 +468,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -628,6 +632,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -693,6 +698,7 @@ namespace Pulumi.AliCloud.Ecs
         /// . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

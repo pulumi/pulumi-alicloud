@@ -69,6 +69,7 @@ namespace Pulumi.AliCloud.Message
         /// . Field `LoggingEnabled` has been deprecated from provider version 1.241.0. New field `EnableLogging` instead.
         /// </summary>
         [Output("loggingEnabled")]
+        [Obsolete(@"Field `LoggingEnabled` has been deprecated from provider version 1.241.0. New field `EnableLogging` instead.")]
         public Output<bool> LoggingEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -151,6 +152,7 @@ namespace Pulumi.AliCloud.Message
         /// . Field `LoggingEnabled` has been deprecated from provider version 1.241.0. New field `EnableLogging` instead.
         /// </summary>
         [Input("loggingEnabled")]
+        [Obsolete(@"Field `LoggingEnabled` has been deprecated from provider version 1.241.0. New field `EnableLogging` instead.")]
         public Input<bool>? LoggingEnabled { get; set; }
 
         /// <summary>
@@ -207,6 +209,7 @@ namespace Pulumi.AliCloud.Message
         /// . Field `LoggingEnabled` has been deprecated from provider version 1.241.0. New field `EnableLogging` instead.
         /// </summary>
         [Input("loggingEnabled")]
+        [Obsolete(@"Field `LoggingEnabled` has been deprecated from provider version 1.241.0. New field `EnableLogging` instead.")]
         public Input<bool>? LoggingEnabled { get; set; }
 
         /// <summary>

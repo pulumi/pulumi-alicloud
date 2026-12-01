@@ -109,6 +109,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead.
         /// </summary>
         [Output("document")]
+        [Obsolete(@"Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.")]
         public Output<string> Document { get; private set; } = null!;
 
         /// <summary>
@@ -121,6 +122,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Name` has been deprecated from provider version 1.114.0. New field `PolicyName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -147,6 +149,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below.
         /// </summary>
         [Output("statements")]
+        [Obsolete(@"Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public Output<ImmutableArray<Outputs.PolicyStatement>> Statements { get; private set; } = null!;
 
         /// <summary>
@@ -165,6 +168,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Output("version")]
+        [Obsolete(@"Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public Output<string?> Version { get; private set; } = null!;
 
         /// <summary>
@@ -229,6 +233,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead.
         /// </summary>
         [Input("document")]
+        [Obsolete(@"Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
@@ -241,6 +246,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Name` has been deprecated from provider version 1.114.0. New field `PolicyName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -292,6 +298,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Input("version")]
+        [Obsolete(@"Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public Input<string>? Version { get; set; }
 
         public PolicyArgs()
@@ -330,6 +337,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead.
         /// </summary>
         [Input("document")]
+        [Obsolete(@"Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
@@ -342,6 +350,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Name` has been deprecated from provider version 1.114.0. New field `PolicyName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.114.0. New field 'policy_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -399,6 +408,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Input("version")]
+        [Obsolete(@"Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public Input<string>? Version { get; set; }
 
         /// <summary>

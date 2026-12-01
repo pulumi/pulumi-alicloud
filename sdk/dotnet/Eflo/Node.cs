@@ -186,6 +186,7 @@ namespace Pulumi.AliCloud.Eflo
         /// Node Model
         /// </summary>
         [Output("computingServer")]
+        [Obsolete(@"Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.")]
         public Output<string> ComputingServer { get; private set; } = null!;
 
         /// <summary>
@@ -445,6 +446,7 @@ namespace Pulumi.AliCloud.Eflo
         /// Node Model
         /// </summary>
         [Input("computingServer")]
+        [Obsolete(@"Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.")]
         public Input<string>? ComputingServer { get; set; }
 
         [Input("dataDisks")]
@@ -678,6 +680,7 @@ namespace Pulumi.AliCloud.Eflo
         /// Node Model
         /// </summary>
         [Input("computingServer")]
+        [Obsolete(@"Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.")]
         public Input<string>? ComputingServer { get; set; }
 
         /// <summary>

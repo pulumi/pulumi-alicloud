@@ -16,14 +16,17 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         /// </summary>
+        [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
         public readonly Outputs.V3FunctionCustomContainerConfigAccelerationInfo? AccelerationInfo;
         /// <summary>
         /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
         /// </summary>
+        [Obsolete(@"Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)")]
         public readonly string? AccelerationType;
         /// <summary>
         /// ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)
         /// </summary>
+        [Obsolete(@"Field 'acr_instance_id' has been deprecated from provider version 1.228.0. ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)")]
         public readonly string? AcrInstanceId;
         /// <summary>
         /// Container startup parameters.
@@ -76,9 +79,15 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string? resolvedImageUri)
         {
+#pragma warning disable CS0618
             AccelerationInfo = accelerationInfo;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             AccelerationType = accelerationType;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             AcrInstanceId = acrInstanceId;
+#pragma warning restore CS0618
             Commands = commands;
             Entrypoints = entrypoints;
             HealthCheckConfig = healthCheckConfig;

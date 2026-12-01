@@ -24,6 +24,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// <summary>
         /// VPC switch id.
         /// </summary>
+        [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.231.0. New field 'vswitches' instead.")]
         public readonly string? VswitchId;
         /// <summary>
         /// Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `Vswitches` below.
@@ -42,7 +43,9 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         {
             SecurityGroupIds = securityGroupIds;
             VpcId = vpcId;
+#pragma warning disable CS0618
             VswitchId = vswitchId;
+#pragma warning restore CS0618
             Vswitches = vswitches;
         }
     }

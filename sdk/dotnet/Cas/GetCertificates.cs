@@ -59,6 +59,7 @@ namespace Pulumi.AliCloud.Cas
         public string? Keyword { get; set; }
 
         [Input("lang")]
+        [Obsolete(@"Field `Lang` has been deprecated from provider version 1.232.0.")]
         public string? Lang { get; set; }
 
         /// <summary>
@@ -100,6 +101,7 @@ namespace Pulumi.AliCloud.Cas
         public Input<string>? Keyword { get; set; }
 
         [Input("lang")]
+        [Obsolete(@"Field `Lang` has been deprecated from provider version 1.232.0.")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
@@ -138,6 +140,7 @@ namespace Pulumi.AliCloud.Cas
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Keyword;
+        [Obsolete(@"Field `Lang` has been deprecated from provider version 1.232.0.")]
         public readonly string? Lang;
         public readonly string? NameRegex;
         /// <summary>
@@ -171,7 +174,9 @@ namespace Pulumi.AliCloud.Cas
             Id = id;
             Ids = ids;
             Keyword = keyword;
+#pragma warning disable CS0618
             Lang = lang;
+#pragma warning restore CS0618
             NameRegex = nameRegex;
             Names = names;
             OutputFile = outputFile;

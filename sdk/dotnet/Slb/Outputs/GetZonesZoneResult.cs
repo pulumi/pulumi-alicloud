@@ -29,6 +29,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// (Deprecated from 1.157.0) A list of slb slave zone ids in which the slb master zone.
         /// It has been deprecated from v1.157.0 and use `SlaveZoneId` instead.
         /// </summary>
+        [Obsolete(@"the attribute SlbSlaveZoneIds has been deprecated from version 1.157.0 and use SlaveZoneId instead.")]
         public readonly ImmutableArray<string> SlbSlaveZoneIds;
         /// <summary>
         /// (Available in 1.154.0+)A list of available resource which the slb master zone supported.
@@ -50,7 +51,9 @@ namespace Pulumi.AliCloud.Slb.Outputs
             Id = id;
             MasterZoneId = masterZoneId;
             SlaveZoneId = slaveZoneId;
+#pragma warning disable CS0618
             SlbSlaveZoneIds = slbSlaveZoneIds;
+#pragma warning restore CS0618
             SupportedResources = supportedResources;
         }
     }

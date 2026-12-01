@@ -88,6 +88,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead.
         /// </summary>
         [Output("availabilityZone")]
+        [Obsolete(@"Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         /// <summary>
@@ -142,6 +143,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `True` and `False`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
         /// </summary>
         [Output("enableAutoSnapshot")]
+        [Obsolete(@"This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.")]
         public Output<bool> EnableAutoSnapshot { get; private set; } = null!;
 
         /// <summary>
@@ -182,6 +184,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** Disk category `Cloud` has been outdated, and it only can be used none I/O Optimized ECS instances. Recommend `CloudEfficiency` and `CloudSsd` disk.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.122.0. New field `DiskName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -334,6 +337,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -382,6 +386,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `True` and `False`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
         /// </summary>
         [Input("enableAutoSnapshot")]
+        [Obsolete(@"This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.")]
         public Input<bool>? EnableAutoSnapshot { get; set; }
 
         /// <summary>
@@ -422,6 +427,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** Disk category `Cloud` has been outdated, and it only can be used none I/O Optimized ECS instances. Recommend `CloudEfficiency` and `CloudSsd` disk.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.122.0. New field `DiskName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -530,6 +536,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -584,6 +591,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Specifies whether the automatic snapshot policy feature is enabled for the cloud disk. Valid values: `True` and `False`. The default value is empty, which indicates that the current value is not changed. **NOTE:** This parameter is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.
         /// </summary>
         [Input("enableAutoSnapshot")]
+        [Obsolete(@"This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.")]
         public Input<bool>? EnableAutoSnapshot { get; set; }
 
         /// <summary>
@@ -624,6 +632,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **NOTE:** Disk category `Cloud` has been outdated, and it only can be used none I/O Optimized ECS instances. Recommend `CloudEfficiency` and `CloudSsd` disk.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.122.0. New field `DiskName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

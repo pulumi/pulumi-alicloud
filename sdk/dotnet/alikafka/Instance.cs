@@ -348,6 +348,7 @@ namespace Pulumi.AliCloud.alikafka
         /// Therefore, you can update it by updating the `PartitionNum`, and it is the only updating path.
         /// </summary>
         [Output("topicQuota")]
+        [Obsolete(@"Attribute `TopicQuota` has been deprecated since 1.194.0 and it will be removed in the next future. Using new attribute `PartitionNum` instead.")]
         public Output<int> TopicQuota { get; private set; } = null!;
 
         /// <summary>
@@ -607,6 +608,7 @@ namespace Pulumi.AliCloud.alikafka
         /// Therefore, you can update it by updating the `PartitionNum`, and it is the only updating path.
         /// </summary>
         [Input("topicQuota")]
+        [Obsolete(@"Attribute `TopicQuota` has been deprecated since 1.194.0 and it will be removed in the next future. Using new attribute `PartitionNum` instead.")]
         public Input<int>? TopicQuota { get; set; }
 
         /// <summary>
@@ -900,6 +902,7 @@ namespace Pulumi.AliCloud.alikafka
         /// Therefore, you can update it by updating the `PartitionNum`, and it is the only updating path.
         /// </summary>
         [Input("topicQuota")]
+        [Obsolete(@"Attribute `TopicQuota` has been deprecated since 1.194.0 and it will be removed in the next future. Using new attribute `PartitionNum` instead.")]
         public Input<int>? TopicQuota { get; set; }
 
         /// <summary>

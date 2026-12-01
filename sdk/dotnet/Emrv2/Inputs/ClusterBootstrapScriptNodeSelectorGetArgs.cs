@@ -13,6 +13,7 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
     public sealed class ClusterBootstrapScriptNodeSelectorGetArgs : global::Pulumi.ResourceArgs
     {
         [Input("nodeGroupId")]
+        [Obsolete(@"Field 'node_group_id' has been deprecated from provider version 1.227.0. New field 'node_group_ids' replaces it.")]
         public Input<string>? NodeGroupId { get; set; }
 
         [Input("nodeGroupIds")]
@@ -28,6 +29,7 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
         }
 
         [Input("nodeGroupName")]
+        [Obsolete(@"Field 'node_group_name' has been deprecated from provider version 1.227.0. New field 'node_group_names' replaces it.")]
         public Input<string>? NodeGroupName { get; set; }
 
         [Input("nodeGroupNames")]

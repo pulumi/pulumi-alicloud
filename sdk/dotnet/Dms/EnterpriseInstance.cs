@@ -220,6 +220,7 @@ namespace Pulumi.AliCloud.Dms
         /// Field `InstanceAlias` has been deprecated from version 1.100.0. Use `InstanceName` instead.
         /// </summary>
         [Output("instanceAlias")]
+        [Obsolete(@"Field 'instance_alias' has been deprecated from version 1.100.0. Use 'instance_name' instead.")]
         public Output<string> InstanceAlias { get; private set; } = null!;
 
         /// <summary>
@@ -300,6 +301,7 @@ namespace Pulumi.AliCloud.Dms
         /// It has been deprecated from provider version 1.100.0 and 'status' instead.
         /// </summary>
         [Output("state")]
+        [Obsolete(@"Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.")]
         public Output<string> State { get; private set; } = null!;
 
         /// <summary>
@@ -456,6 +458,7 @@ namespace Pulumi.AliCloud.Dms
         /// Field `InstanceAlias` has been deprecated from version 1.100.0. Use `InstanceName` instead.
         /// </summary>
         [Input("instanceAlias")]
+        [Obsolete(@"Field 'instance_alias' has been deprecated from version 1.100.0. Use 'instance_name' instead.")]
         public Input<string>? InstanceAlias { get; set; }
 
         /// <summary>
@@ -644,6 +647,7 @@ namespace Pulumi.AliCloud.Dms
         /// Field `InstanceAlias` has been deprecated from version 1.100.0. Use `InstanceName` instead.
         /// </summary>
         [Input("instanceAlias")]
+        [Obsolete(@"Field 'instance_alias' has been deprecated from version 1.100.0. Use 'instance_name' instead.")]
         public Input<string>? InstanceAlias { get; set; }
 
         /// <summary>
@@ -724,6 +728,7 @@ namespace Pulumi.AliCloud.Dms
         /// It has been deprecated from provider version 1.100.0 and 'status' instead.
         /// </summary>
         [Input("state")]
+        [Obsolete(@"Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.")]
         public Input<string>? State { get; set; }
 
         /// <summary>

@@ -16,6 +16,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         /// Image Acceleration Status (Deprecated)
         /// </summary>
         [Input("status")]
+        [Obsolete(@"Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)")]
         public Input<string>? Status { get; set; }
 
         public V3FunctionCustomContainerConfigAccelerationInfoGetArgs()

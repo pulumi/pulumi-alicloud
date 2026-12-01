@@ -81,9 +81,11 @@ namespace Pulumi.AliCloud.Slb
     public partial class ServerCertificate : global::Pulumi.CustomResource
     {
         [Output("alicloudCertifacteId")]
+        [Obsolete(@"Field 'alicloud_certifacte_id' has been deprecated from provider version 1.68.0. Use 'alicloud_certificate_id' replaces it.")]
         public Output<string?> AlicloudCertifacteId { get; private set; } = null!;
 
         [Output("alicloudCertifacteName")]
+        [Obsolete(@"Field 'alicloud_certifacte_name' has been deprecated from provider version 1.68.0. Use 'alicloud_certificate_name' replaces it.")]
         public Output<string?> AlicloudCertifacteName { get; private set; } = null!;
 
         /// <summary>
@@ -181,9 +183,11 @@ namespace Pulumi.AliCloud.Slb
     public sealed class ServerCertificateArgs : global::Pulumi.ResourceArgs
     {
         [Input("alicloudCertifacteId")]
+        [Obsolete(@"Field 'alicloud_certifacte_id' has been deprecated from provider version 1.68.0. Use 'alicloud_certificate_id' replaces it.")]
         public Input<string>? AlicloudCertifacteId { get; set; }
 
         [Input("alicloudCertifacteName")]
+        [Obsolete(@"Field 'alicloud_certifacte_name' has been deprecated from provider version 1.68.0. Use 'alicloud_certificate_name' replaces it.")]
         public Input<string>? AlicloudCertifacteName { get; set; }
 
         /// <summary>
@@ -249,9 +253,11 @@ namespace Pulumi.AliCloud.Slb
     public sealed class ServerCertificateState : global::Pulumi.ResourceArgs
     {
         [Input("alicloudCertifacteId")]
+        [Obsolete(@"Field 'alicloud_certifacte_id' has been deprecated from provider version 1.68.0. Use 'alicloud_certificate_id' replaces it.")]
         public Input<string>? AlicloudCertifacteId { get; set; }
 
         [Input("alicloudCertifacteName")]
+        [Obsolete(@"Field 'alicloud_certifacte_name' has been deprecated from provider version 1.68.0. Use 'alicloud_certificate_name' replaces it.")]
         public Input<string>? AlicloudCertifacteName { get; set; }
 
         /// <summary>

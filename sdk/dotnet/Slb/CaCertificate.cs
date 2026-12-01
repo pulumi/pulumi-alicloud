@@ -87,6 +87,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `CaCertificateName` instead
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -163,6 +164,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `CaCertificateName` instead
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -207,6 +209,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `CaCertificateName` instead
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'ca_certificate_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

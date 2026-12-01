@@ -77,7 +77,10 @@ namespace Pulumi.AliCloud.PolarDB
     ///             return node;
     ///         }, item =&gt; {
     ///             var config = item.Value;
-    ///             return JsonSerializer.Serialize(.ToDictionary(item =&gt; {
+    ///             return JsonSerializer.Serialize(.Where(item =&gt; {
+    ///                 var v = item.Value;
+    ///                 return v != null;
+    ///             }).ToDictionary(item =&gt; {
     ///                 var k = item.Key;
     ///                 return k;
     ///             }, item =&gt; {
