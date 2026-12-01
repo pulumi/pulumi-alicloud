@@ -191,18 +191,21 @@ namespace Pulumi.AliCloud.Edas
         /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Output("internetSlbId")]
+        [Obsolete(@"Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Output<string?> InternetSlbId { get; private set; } = null!;
 
         /// <summary>
         /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Output("internetSlbPort")]
+        [Obsolete(@"Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Output<int?> InternetSlbPort { get; private set; } = null!;
 
         /// <summary>
         /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Output("internetSlbProtocol")]
+        [Obsolete(@"Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Output<string?> InternetSlbProtocol { get; private set; } = null!;
 
         /// <summary>
@@ -210,6 +213,7 @@ namespace Pulumi.AliCloud.Edas
         /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Output("internetTargetPort")]
+        [Obsolete(@"Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Output<int?> InternetTargetPort { get; private set; } = null!;
 
         /// <summary>
@@ -437,18 +441,21 @@ namespace Pulumi.AliCloud.Edas
         /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetSlbId")]
+        [Obsolete(@"Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<string>? InternetSlbId { get; set; }
 
         /// <summary>
         /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetSlbPort")]
+        [Obsolete(@"Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<int>? InternetSlbPort { get; set; }
 
         /// <summary>
         /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetSlbProtocol")]
+        [Obsolete(@"Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<string>? InternetSlbProtocol { get; set; }
 
         /// <summary>
@@ -456,6 +463,7 @@ namespace Pulumi.AliCloud.Edas
         /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetTargetPort")]
+        [Obsolete(@"Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<int>? InternetTargetPort { get; set; }
 
         /// <summary>
@@ -645,18 +653,21 @@ namespace Pulumi.AliCloud.Edas
         /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetSlbId")]
+        [Obsolete(@"Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<string>? InternetSlbId { get; set; }
 
         /// <summary>
         /// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetSlbPort")]
+        [Obsolete(@"Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<int>? InternetSlbPort { get; set; }
 
         /// <summary>
         /// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetSlbProtocol")]
+        [Obsolete(@"Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<string>? InternetSlbProtocol { get; set; }
 
         /// <summary>
@@ -664,6 +675,7 @@ namespace Pulumi.AliCloud.Edas
         /// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
         /// </summary>
         [Input("internetTargetPort")]
+        [Obsolete(@"Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it")]
         public Input<int>? InternetTargetPort { get; set; }
 
         /// <summary>

@@ -403,12 +403,14 @@ namespace Pulumi.AliCloud.Log
         /// Conditional expression, such as: count&gt; 100, Deprecated from 1.161.0+.
         /// </summary>
         [Output("condition")]
+        [Obsolete(@"Deprecated from 1.161.0+, use EvalCondition in severity_configurations")]
         public Output<string?> Condition { get; private set; } = null!;
 
         /// <summary>
         /// The name of the dashboard associated with the alarm. The name of the instrument cluster associated with the alarm. If there is no such instrument cluster, terraform will help you create an empty instrument cluster, Deprecated from 1.161.0+.
         /// </summary>
         [Output("dashboard")]
+        [Obsolete(@"Deprecated from 1.161.0+, use dashboardId in query_list")]
         public Output<string?> Dashboard { get; private set; } = null!;
 
         /// <summary>
@@ -451,12 +453,14 @@ namespace Pulumi.AliCloud.Log
         /// Alarm information notification list, Deprecated from 1.161.0+.
         /// </summary>
         [Output("notificationLists")]
+        [Obsolete(@"Deprecated from 1.161.0+, use PolicyConfiguration for notification")]
         public Output<ImmutableArray<Outputs.AlertNotificationList>> NotificationLists { get; private set; } = null!;
 
         /// <summary>
         /// Notification threshold, which is not notified until the number of triggers is reached. The default is 1, Deprecated from 1.161.0+.
         /// </summary>
         [Output("notifyThreshold")]
+        [Obsolete(@"Deprecated from 1.161.0+, use threshold")]
         public Output<int?> NotifyThreshold { get; private set; } = null!;
 
         /// <summary>
@@ -487,12 +491,14 @@ namespace Pulumi.AliCloud.Log
         /// Execution interval. 60 seconds minimum, such as 60s, 1h. Deprecated from 1.176.0+. use interval in schedule.
         /// </summary>
         [Output("scheduleInterval")]
+        [Obsolete(@"Field 'schedule_interval' has been deprecated from provider version 1.176.0. New field 'schedule' instead.")]
         public Output<string> ScheduleInterval { get; private set; } = null!;
 
         /// <summary>
         /// Default FixedRate. No need to configure this parameter. Deprecated from 1.176.0+. use type in schedule.
         /// </summary>
         [Output("scheduleType")]
+        [Obsolete(@"Field 'schedule_type' has been deprecated from provider version 1.176.0. New field 'schedule' instead.")]
         public Output<string> ScheduleType { get; private set; } = null!;
 
         /// <summary>
@@ -523,6 +529,7 @@ namespace Pulumi.AliCloud.Log
         /// Notification interval, default is no interval. Support number + unit type, for example 60s, 1h, Deprecated from 1.161.0+.
         /// </summary>
         [Output("throttling")]
+        [Obsolete(@"Deprecated from 1.161.0+, use RepeatInterval in policy_configuration")]
         public Output<string?> Throttling { get; private set; } = null!;
 
         /// <summary>
@@ -623,12 +630,14 @@ namespace Pulumi.AliCloud.Log
         /// Conditional expression, such as: count&gt; 100, Deprecated from 1.161.0+.
         /// </summary>
         [Input("condition")]
+        [Obsolete(@"Deprecated from 1.161.0+, use EvalCondition in severity_configurations")]
         public Input<string>? Condition { get; set; }
 
         /// <summary>
         /// The name of the dashboard associated with the alarm. The name of the instrument cluster associated with the alarm. If there is no such instrument cluster, terraform will help you create an empty instrument cluster, Deprecated from 1.161.0+.
         /// </summary>
         [Input("dashboard")]
+        [Obsolete(@"Deprecated from 1.161.0+, use dashboardId in query_list")]
         public Input<string>? Dashboard { get; set; }
 
         /// <summary>
@@ -696,6 +705,7 @@ namespace Pulumi.AliCloud.Log
         /// Notification threshold, which is not notified until the number of triggers is reached. The default is 1, Deprecated from 1.161.0+.
         /// </summary>
         [Input("notifyThreshold")]
+        [Obsolete(@"Deprecated from 1.161.0+, use threshold")]
         public Input<int>? NotifyThreshold { get; set; }
 
         /// <summary>
@@ -732,12 +742,14 @@ namespace Pulumi.AliCloud.Log
         /// Execution interval. 60 seconds minimum, such as 60s, 1h. Deprecated from 1.176.0+. use interval in schedule.
         /// </summary>
         [Input("scheduleInterval")]
+        [Obsolete(@"Field 'schedule_interval' has been deprecated from provider version 1.176.0. New field 'schedule' instead.")]
         public Input<string>? ScheduleInterval { get; set; }
 
         /// <summary>
         /// Default FixedRate. No need to configure this parameter. Deprecated from 1.176.0+. use type in schedule.
         /// </summary>
         [Input("scheduleType")]
+        [Obsolete(@"Field 'schedule_type' has been deprecated from provider version 1.176.0. New field 'schedule' instead.")]
         public Input<string>? ScheduleType { get; set; }
 
         /// <summary>
@@ -774,6 +786,7 @@ namespace Pulumi.AliCloud.Log
         /// Notification interval, default is no interval. Support number + unit type, for example 60s, 1h, Deprecated from 1.161.0+.
         /// </summary>
         [Input("throttling")]
+        [Obsolete(@"Deprecated from 1.161.0+, use RepeatInterval in policy_configuration")]
         public Input<string>? Throttling { get; set; }
 
         /// <summary>
@@ -836,12 +849,14 @@ namespace Pulumi.AliCloud.Log
         /// Conditional expression, such as: count&gt; 100, Deprecated from 1.161.0+.
         /// </summary>
         [Input("condition")]
+        [Obsolete(@"Deprecated from 1.161.0+, use EvalCondition in severity_configurations")]
         public Input<string>? Condition { get; set; }
 
         /// <summary>
         /// The name of the dashboard associated with the alarm. The name of the instrument cluster associated with the alarm. If there is no such instrument cluster, terraform will help you create an empty instrument cluster, Deprecated from 1.161.0+.
         /// </summary>
         [Input("dashboard")]
+        [Obsolete(@"Deprecated from 1.161.0+, use dashboardId in query_list")]
         public Input<string>? Dashboard { get; set; }
 
         /// <summary>
@@ -909,6 +924,7 @@ namespace Pulumi.AliCloud.Log
         /// Notification threshold, which is not notified until the number of triggers is reached. The default is 1, Deprecated from 1.161.0+.
         /// </summary>
         [Input("notifyThreshold")]
+        [Obsolete(@"Deprecated from 1.161.0+, use threshold")]
         public Input<int>? NotifyThreshold { get; set; }
 
         /// <summary>
@@ -945,12 +961,14 @@ namespace Pulumi.AliCloud.Log
         /// Execution interval. 60 seconds minimum, such as 60s, 1h. Deprecated from 1.176.0+. use interval in schedule.
         /// </summary>
         [Input("scheduleInterval")]
+        [Obsolete(@"Field 'schedule_interval' has been deprecated from provider version 1.176.0. New field 'schedule' instead.")]
         public Input<string>? ScheduleInterval { get; set; }
 
         /// <summary>
         /// Default FixedRate. No need to configure this parameter. Deprecated from 1.176.0+. use type in schedule.
         /// </summary>
         [Input("scheduleType")]
+        [Obsolete(@"Field 'schedule_type' has been deprecated from provider version 1.176.0. New field 'schedule' instead.")]
         public Input<string>? ScheduleType { get; set; }
 
         /// <summary>
@@ -987,6 +1005,7 @@ namespace Pulumi.AliCloud.Log
         /// Notification interval, default is no interval. Support number + unit type, for example 60s, 1h, Deprecated from 1.161.0+.
         /// </summary>
         [Input("throttling")]
+        [Obsolete(@"Deprecated from 1.161.0+, use RepeatInterval in policy_configuration")]
         public Input<string>? Throttling { get; set; }
 
         /// <summary>

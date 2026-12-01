@@ -83,6 +83,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `InstanceName` after version 1.97.0.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.97.0. Use 'instance_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -167,6 +168,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `InstanceName` after version 1.97.0.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.97.0. Use 'instance_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -219,6 +221,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `InstanceName` after version 1.97.0.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from version 1.97.0. Use 'instance_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

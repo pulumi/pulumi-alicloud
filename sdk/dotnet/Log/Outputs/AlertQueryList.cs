@@ -28,6 +28,7 @@ namespace Pulumi.AliCloud.Log.Outputs
         /// <summary>
         /// Query logstore, use store for new alert, Deprecated from 1.161.0+.
         /// </summary>
+        [Obsolete(@"Deprecated from 1.161.0+, use store")]
         public readonly string? Logstore;
         /// <summary>
         /// default disable, whether to use power sql. support auto, enable, disable.
@@ -97,7 +98,9 @@ namespace Pulumi.AliCloud.Log.Outputs
             ChartTitle = chartTitle;
             DashboardId = dashboardId;
             End = end;
+#pragma warning disable CS0618
             Logstore = logstore;
+#pragma warning restore CS0618
             PowerSqlMode = powerSqlMode;
             Project = project;
             Query = query;

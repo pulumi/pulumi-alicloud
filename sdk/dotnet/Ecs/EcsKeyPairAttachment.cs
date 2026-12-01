@@ -141,6 +141,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **WARNING:**  If `Force` set to `True`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
         /// </summary>
         [Output("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Output<string> KeyName { get; private set; } = null!;
 
         /// <summary>
@@ -219,6 +220,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **WARNING:**  If `Force` set to `True`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         /// <summary>
@@ -259,6 +261,7 @@ namespace Pulumi.AliCloud.Ecs
         /// &gt; **WARNING:**  If `Force` set to `True`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
         /// </summary>
         [Input("keyName")]
+        [Obsolete(@"Field `KeyName` has been deprecated from provider version 1.121.0. New field `KeyPairName` instead.")]
         public Input<string>? KeyName { get; set; }
 
         /// <summary>

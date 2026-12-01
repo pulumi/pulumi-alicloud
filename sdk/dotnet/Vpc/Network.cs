@@ -76,6 +76,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         /// </summary>
         [Output("classicLinkEnabled")]
+        [Obsolete(@"Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.")]
         public Output<bool?> ClassicLinkEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -135,6 +136,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:**  When `EnableIpv6` is set to `True`, this parameter is required.
         /// </summary>
         [Output("ipv6CidrBlock")]
+        [Obsolete(@"Field 'ipv6_cidr_block' has been deprecated from provider version 1.280.0. Please use the new resource 'alicloud_vpc_ipv6_cidr_block'.")]
         public Output<string> Ipv6CidrBlock { get; private set; } = null!;
 
         /// <summary>
@@ -153,6 +155,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         /// </summary>
         [Output("ipv6Isp")]
+        [Obsolete(@"Field 'ipv6_isp' has been deprecated from provider version 1.280.0. Please use the new resource 'alicloud_vpc_ipv6_cidr_block'.")]
         public Output<string> Ipv6Isp { get; private set; } = null!;
 
         /// <summary>
@@ -165,6 +168,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -197,18 +201,21 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
         /// </summary>
         [Output("routerTableId")]
+        [Obsolete(@"Field 'router_table_id' has been deprecated since provider version 1.221.0. New field 'route_table_id' instead.")]
         public Output<string> RouterTableId { get; private set; } = null!;
 
         /// <summary>
         /// Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `SecondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.
         /// </summary>
         [Output("secondaryCidrBlocks")]
+        [Obsolete(@"Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.185.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `SecondaryCidrBlocks` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.")]
         public Output<ImmutableArray<string>> SecondaryCidrBlocks { get; private set; } = null!;
 
         /// <summary>
         /// Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
         /// </summary>
         [Output("secondaryCidrMask")]
+        [Obsolete(@"Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `SecondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.")]
         public Output<int?> SecondaryCidrMask { get; private set; } = null!;
 
         /// <summary>
@@ -317,6 +324,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         /// </summary>
         [Input("classicLinkEnabled")]
+        [Obsolete(@"Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.")]
         public Input<bool>? ClassicLinkEnabled { get; set; }
 
         /// <summary>
@@ -370,6 +378,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:**  When `EnableIpv6` is set to `True`, this parameter is required.
         /// </summary>
         [Input("ipv6CidrBlock")]
+        [Obsolete(@"Field 'ipv6_cidr_block' has been deprecated from provider version 1.280.0. Please use the new resource 'alicloud_vpc_ipv6_cidr_block'.")]
         public Input<string>? Ipv6CidrBlock { get; set; }
 
         /// <summary>
@@ -382,6 +391,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         /// </summary>
         [Input("ipv6Isp")]
+        [Obsolete(@"Field 'ipv6_isp' has been deprecated from provider version 1.280.0. Please use the new resource 'alicloud_vpc_ipv6_cidr_block'.")]
         public Input<string>? Ipv6Isp { get; set; }
 
         /// <summary>
@@ -394,6 +404,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -421,6 +432,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
         /// </summary>
         [Input("secondaryCidrMask")]
+        [Obsolete(@"Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `SecondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.")]
         public Input<int>? SecondaryCidrMask { get; set; }
 
         /// <summary>
@@ -497,6 +509,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The status of ClassicLink function. Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version. For more information, see the deprecated API references [EnableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-enablevpcclassiclink) and [DisableVpcClassicLink](https://www.alibabacloud.com/help/en/vpc/developer-reference/api-vpc-2016-04-28-disablevpcclassiclink).
         /// </summary>
         [Input("classicLinkEnabled")]
+        [Obsolete(@"Field 'classic_link_enabled' has been deprecated from provider version 1.286.0. The underlying ClassicLink feature has been deprecated by Alibaba Cloud and this field will be removed in a future version.")]
         public Input<bool>? ClassicLinkEnabled { get; set; }
 
         /// <summary>
@@ -556,6 +569,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:**  When `EnableIpv6` is set to `True`, this parameter is required.
         /// </summary>
         [Input("ipv6CidrBlock")]
+        [Obsolete(@"Field 'ipv6_cidr_block' has been deprecated from provider version 1.280.0. Please use the new resource 'alicloud_vpc_ipv6_cidr_block'.")]
         public Input<string>? Ipv6CidrBlock { get; set; }
 
         [Input("ipv6CidrBlocks")]
@@ -580,6 +594,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:**  If a single-line bandwidth whitelist is enabled, this field can be set to `ChinaTelecom` (China Telecom), `ChinaUnicom` (China Unicom), or `ChinaMobile` (China Mobile).
         /// </summary>
         [Input("ipv6Isp")]
+        [Obsolete(@"Field 'ipv6_isp' has been deprecated from provider version 1.280.0. Please use the new resource 'alicloud_vpc_ipv6_cidr_block'.")]
         public Input<string>? Ipv6Isp { get; set; }
 
         /// <summary>
@@ -592,6 +607,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'name' has been deprecated from provider version 1.119.0. New field 'vpc_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.119.0. New field 'vpc_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -624,6 +640,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'router_table_id' has been deprecated from provider version 1.227.1. New field 'route_table_id' instead.
         /// </summary>
         [Input("routerTableId")]
+        [Obsolete(@"Field 'router_table_id' has been deprecated since provider version 1.221.0. New field 'route_table_id' instead.")]
         public Input<string>? RouterTableId { get; set; }
 
         [Input("secondaryCidrBlocks")]
@@ -643,6 +660,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. New resource 'alicloud_vpc_ipv4_cidr_block' instead.
         /// </summary>
         [Input("secondaryCidrMask")]
+        [Obsolete(@"Field 'secondary_cidr_mask' has been deprecated from provider version 1.248.0. Field 'secondary_cidr_blocks' has been deprecated from provider version 1.248.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_ipv4_cidr_block'. `SecondaryCidrMask` attributes and `alicloud.vpc.Ipv4CidrBlock` resource cannot be used at the same time.")]
         public Input<int>? SecondaryCidrMask { get; set; }
 
         /// <summary>

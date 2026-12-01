@@ -16,6 +16,7 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// <summary>
         /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
         /// </summary>
+        [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
         public readonly int Bandwidth;
         /// <summary>
         /// Cloud Enterprise Network Instance Id.
@@ -72,6 +73,7 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// <summary>
         /// Whether the Open Internet Access Function.
         /// </summary>
+        [Obsolete(@"Field 'enable_internet_access' has been deprecated from provider version 1.142.0.")]
         public readonly bool EnableInternetAccess;
         /// <summary>
         /// NAS File System ID.
@@ -196,7 +198,9 @@ namespace Pulumi.AliCloud.Eds.Outputs
 
             ImmutableArray<string> vswitchIds)
         {
+#pragma warning disable CS0618
             Bandwidth = bandwidth;
+#pragma warning restore CS0618
             CenId = cenId;
             CidrBlock = cidrBlock;
             CreateTime = createTime;
@@ -210,7 +214,9 @@ namespace Pulumi.AliCloud.Eds.Outputs
             DomainUserName = domainUserName;
             EnableAdminAccess = enableAdminAccess;
             EnableCrossDesktopAccess = enableCrossDesktopAccess;
+#pragma warning disable CS0618
             EnableInternetAccess = enableInternetAccess;
+#pragma warning restore CS0618
             FileSystemIds = fileSystemIds;
             Id = id;
             MfaEnabled = mfaEnabled;

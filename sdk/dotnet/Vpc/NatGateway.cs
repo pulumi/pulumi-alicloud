@@ -187,6 +187,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
         /// </summary>
         [Output("instanceChargeType")]
+        [Obsolete(@"Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead.")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
@@ -199,6 +200,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.121.0. New field `NatGatewayName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.121.0. New field `NatGatewayName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -382,6 +384,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -394,6 +397,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.121.0. New field `NatGatewayName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.121.0. New field `NatGatewayName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -539,6 +543,7 @@ namespace Pulumi.AliCloud.Vpc
         /// &gt; **NOTE:** The `Normal` Nat Gateway has been offline and please using `Enhanced` Nat Gateway to get the better performance.
         /// </summary>
         [Input("instanceChargeType")]
+        [Obsolete(@"Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead.")]
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
@@ -551,6 +556,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.121.0. New field `NatGatewayName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.121.0. New field `NatGatewayName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

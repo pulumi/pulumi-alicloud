@@ -133,12 +133,14 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Output("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Output<bool?> RouteTableAssociationEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Output("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Output<bool?> RouteTablePropagationEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -272,12 +274,14 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Input("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
         /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Input("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         [Input("tags")]
@@ -379,12 +383,14 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Input("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
         /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Input("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.233.1. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         /// <summary>

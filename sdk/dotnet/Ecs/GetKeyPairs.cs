@@ -237,6 +237,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// A list of key pairs. Each element contains the following attributes:
         /// </summary>
+        [Obsolete(@"Field `KeyPairs` has been deprecated from provider version 1.121.0. New field `Pairs` instead.")]
         public readonly ImmutableArray<Outputs.GetKeyPairsKeyPairResult> KeyPairs;
         public readonly string? NameRegex;
         /// <summary>
@@ -279,7 +280,9 @@ namespace Pulumi.AliCloud.Ecs
             FingerPrint = fingerPrint;
             Id = id;
             Ids = ids;
+#pragma warning disable CS0618
             KeyPairs = keyPairs;
+#pragma warning restore CS0618
             NameRegex = nameRegex;
             Names = names;
             OutputFile = outputFile;

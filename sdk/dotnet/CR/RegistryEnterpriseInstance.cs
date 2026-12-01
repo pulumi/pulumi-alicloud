@@ -82,6 +82,7 @@ namespace Pulumi.AliCloud.CR
         /// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
         /// </summary>
         [Output("createdTime")]
+        [Obsolete(@"Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.")]
         public Output<string> CreatedTime { get; private set; } = null!;
 
         /// <summary>
@@ -466,6 +467,7 @@ namespace Pulumi.AliCloud.CR
         /// . Field 'created_time' has been deprecated from provider version 1.235.0. New field 'create_time' instead.
         /// </summary>
         [Input("createdTime")]
+        [Obsolete(@"Field 'created_time' has been deprecated since provider version 1.235.0. New field 'create_time' instead.")]
         public Input<string>? CreatedTime { get; set; }
 
         /// <summary>

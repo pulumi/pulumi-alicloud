@@ -48,10 +48,12 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// <summary>
         /// Number of additional nodes. You have to specify one of surge, surge_percentage.
         /// </summary>
+        [Obsolete(@"Field 'surge' has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.")]
         public readonly int? Surge;
         /// <summary>
         /// Proportion of additional nodes. You have to specify one of surge, surge_percentage.
         /// </summary>
+        [Obsolete(@"Field 'surge_percentage' has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.")]
         public readonly int? SurgePercentage;
 
         [OutputConstructor]
@@ -84,8 +86,12 @@ namespace Pulumi.AliCloud.CS.Outputs
             AutoVulFixPolicy = autoVulFixPolicy;
             Enable = enable;
             MaxUnavailable = maxUnavailable;
+#pragma warning disable CS0618
             Surge = surge;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SurgePercentage = surgePercentage;
+#pragma warning restore CS0618
         }
     }
 }

@@ -132,12 +132,14 @@ namespace Pulumi.AliCloud.ActionTrail
         /// Field `MnsTopicArn` has been deprecated from provider version 1.118.0.
         /// </summary>
         [Output("mnsTopicArn")]
+        [Obsolete(@"Field `MnsTopicArn` has been deprecated from version 1.118.0")]
         public Output<string?> MnsTopicArn { get; private set; } = null!;
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.95.0. New field `TrailName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.95.0. New field 'trail_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -168,6 +170,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// Field `RoleName` has been deprecated from provider version 1.118.0.
         /// </summary>
         [Output("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from version 1.118.0")]
         public Output<string?> RoleName { get; private set; } = null!;
 
         /// <summary>
@@ -286,12 +289,14 @@ namespace Pulumi.AliCloud.ActionTrail
         /// Field `MnsTopicArn` has been deprecated from provider version 1.118.0.
         /// </summary>
         [Input("mnsTopicArn")]
+        [Obsolete(@"Field `MnsTopicArn` has been deprecated from version 1.118.0")]
         public Input<string>? MnsTopicArn { get; set; }
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.95.0. New field `TrailName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.95.0. New field 'trail_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -316,6 +321,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// Field `RoleName` has been deprecated from provider version 1.118.0.
         /// </summary>
         [Input("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from version 1.118.0")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>
@@ -402,12 +408,14 @@ namespace Pulumi.AliCloud.ActionTrail
         /// Field `MnsTopicArn` has been deprecated from provider version 1.118.0.
         /// </summary>
         [Input("mnsTopicArn")]
+        [Obsolete(@"Field `MnsTopicArn` has been deprecated from version 1.118.0")]
         public Input<string>? MnsTopicArn { get; set; }
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.95.0. New field `TrailName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.95.0. New field 'trail_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -438,6 +446,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// Field `RoleName` has been deprecated from provider version 1.118.0.
         /// </summary>
         [Input("roleName")]
+        [Obsolete(@"Field `RoleName` has been deprecated from version 1.118.0")]
         public Input<string>? RoleName { get; set; }
 
         /// <summary>

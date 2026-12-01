@@ -182,6 +182,7 @@ namespace Pulumi.AliCloud.Ebs
         /// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
         /// </summary>
         [Output("pairName")]
+        [Obsolete(@"Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.")]
         public Output<string> PairName { get; private set; } = null!;
 
         /// <summary>
@@ -361,6 +362,7 @@ namespace Pulumi.AliCloud.Ebs
         /// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
         /// </summary>
         [Input("pairName")]
+        [Obsolete(@"Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.")]
         public Input<string>? PairName { get; set; }
 
         /// <summary>
@@ -502,6 +504,7 @@ namespace Pulumi.AliCloud.Ebs
         /// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
         /// </summary>
         [Input("pairName")]
+        [Obsolete(@"Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.")]
         public Input<string>? PairName { get; set; }
 
         /// <summary>

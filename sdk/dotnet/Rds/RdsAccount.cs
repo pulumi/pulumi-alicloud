@@ -177,12 +177,14 @@ namespace Pulumi.AliCloud.Rds
         /// The attribute has been deprecated from 1.120.0 and using `AccountDescription` instead.
         /// </summary>
         [Output("description")]
+        [Obsolete(@"Field 'description' has been deprecated from provider version 1.120.0. New field 'account_description' instead.")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
         /// The attribute has been deprecated from 1.120.0 and using `DbInstanceId` instead.
         /// </summary>
         [Output("instanceId")]
+        [Obsolete(@"Field 'instance_id' has been deprecated from provider version 1.120.0. New field 'db_instance_id' instead.")]
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
@@ -201,12 +203,14 @@ namespace Pulumi.AliCloud.Rds
         /// The attribute has been deprecated from 1.120.0 and using `AccountName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'account_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
         /// The attribute has been deprecated from 1.120.0 and using `AccountPassword` instead. It conflicts with `AccountPassword`, `KmsEncryptedPassword` and `AccountPasswordWo`, and one of the four password sources must be set.
         /// </summary>
         [Output("password")]
+        [Obsolete(@"Field 'password' has been deprecated from provider version 1.120.0. New field 'account_password' instead.")]
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
@@ -227,6 +231,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
         /// </summary>
         [Output("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
         public Output<string> Type { get; private set; } = null!;
 
 
@@ -376,12 +381,14 @@ namespace Pulumi.AliCloud.Rds
         /// The attribute has been deprecated from 1.120.0 and using `AccountDescription` instead.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"Field 'description' has been deprecated from provider version 1.120.0. New field 'account_description' instead.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
         /// The attribute has been deprecated from 1.120.0 and using `DbInstanceId` instead.
         /// </summary>
         [Input("instanceId")]
+        [Obsolete(@"Field 'instance_id' has been deprecated from provider version 1.120.0. New field 'db_instance_id' instead.")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
@@ -406,6 +413,7 @@ namespace Pulumi.AliCloud.Rds
         /// The attribute has been deprecated from 1.120.0 and using `AccountName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'account_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("password")]
@@ -443,6 +451,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
         public Input<string>? Type { get; set; }
 
         public RdsAccountArgs()
@@ -548,12 +557,14 @@ namespace Pulumi.AliCloud.Rds
         /// The attribute has been deprecated from 1.120.0 and using `AccountDescription` instead.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"Field 'description' has been deprecated from provider version 1.120.0. New field 'account_description' instead.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
         /// The attribute has been deprecated from 1.120.0 and using `DbInstanceId` instead.
         /// </summary>
         [Input("instanceId")]
+        [Obsolete(@"Field 'instance_id' has been deprecated from provider version 1.120.0. New field 'db_instance_id' instead.")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
@@ -578,6 +589,7 @@ namespace Pulumi.AliCloud.Rds
         /// The attribute has been deprecated from 1.120.0 and using `AccountName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'account_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("password")]
@@ -615,6 +627,7 @@ namespace Pulumi.AliCloud.Rds
         /// &gt; **NOTE**: Only MySQL engine is supported resets permissions of the privileged account.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
         public Input<string>? Type { get; set; }
 
         public RdsAccountState()

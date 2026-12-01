@@ -13,11 +13,13 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
     [OutputType]
     public sealed class ClusterBootstrapScriptNodeSelector
     {
+        [Obsolete(@"Field 'node_group_id' has been deprecated from provider version 1.227.0. New field 'node_group_ids' replaces it.")]
         public readonly string? NodeGroupId;
         /// <summary>
         /// The bootstrap scripts execution target node group ids.
         /// </summary>
         public readonly ImmutableArray<string> NodeGroupIds;
+        [Obsolete(@"Field 'node_group_name' has been deprecated from provider version 1.227.0. New field 'node_group_names' replaces it.")]
         public readonly string? NodeGroupName;
         /// <summary>
         /// The bootstrap scripts execution target node group names.
@@ -52,9 +54,13 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
 
             string nodeSelectType)
         {
+#pragma warning disable CS0618
             NodeGroupId = nodeGroupId;
+#pragma warning restore CS0618
             NodeGroupIds = nodeGroupIds;
+#pragma warning disable CS0618
             NodeGroupName = nodeGroupName;
+#pragma warning restore CS0618
             NodeGroupNames = nodeGroupNames;
             NodeGroupTypes = nodeGroupTypes;
             NodeNames = nodeNames;

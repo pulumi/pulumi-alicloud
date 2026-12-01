@@ -181,12 +181,14 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Output("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Output<bool?> RouteTableAssociationEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Output("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Output<bool?> RouteTablePropagationEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -218,6 +220,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
         /// </summary>
         [Output("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.")]
         public Output<string> TransitRouterAttachmentName { get; private set; } = null!;
 
         /// <summary>
@@ -364,12 +367,14 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Input("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
         /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Input("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         [Input("tags")]
@@ -395,6 +400,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.")]
         public Input<string>? TransitRouterAttachmentName { get; set; }
 
         /// <summary>
@@ -527,12 +533,14 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enabled route table association. **NOTE:** "Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         /// </summary>
         [Input("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
         /// Whether to enabled route table propagation. **NOTE:** "Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         /// </summary>
         [Input("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         /// <summary>
@@ -570,6 +578,7 @@ namespace Pulumi.AliCloud.Cen
         /// Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.")]
         public Input<string>? TransitRouterAttachmentName { get; set; }
 
         /// <summary>

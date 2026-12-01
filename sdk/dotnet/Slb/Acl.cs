@@ -77,6 +77,7 @@ namespace Pulumi.AliCloud.Slb
         /// A list of entry (CIDR blocks) to be added. It contains two sub-fields as `Entry Block` follows. **NOTE:** "Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.",
         /// </summary>
         [Output("entryLists")]
+        [Obsolete(@"Field 'entry_list' has been deprecated from provider version 1.162.0 and it will be removed in the future version. Please use the new resource 'alicloud_slb_acl_entry_attachment'.")]
         public Output<ImmutableArray<Outputs.AclEntryList>> EntryLists { get; private set; } = null!;
 
         /// <summary>

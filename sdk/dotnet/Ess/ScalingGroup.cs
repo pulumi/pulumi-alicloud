@@ -399,6 +399,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
         /// </summary>
         [Output("vswitchId")]
+        [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.")]
         public Output<string?> VswitchId { get; private set; } = null!;
 
         /// <summary>
@@ -760,6 +761,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
         /// </summary>
         [Input("vswitchId")]
+        [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.")]
         public Input<string>? VswitchId { get; set; }
 
         [Input("vswitchIds")]
@@ -1089,6 +1091,7 @@ namespace Pulumi.AliCloud.Ess
         /// It has been deprecated from version 1.7.1 and new field 'vswitch_ids' replaces it.
         /// </summary>
         [Input("vswitchId")]
+        [Obsolete(@"Field 'vswitch_id' has been deprecated from provider version 1.7.1, and new field 'vswitch_ids' can replace it.")]
         public Input<string>? VswitchId { get; set; }
 
         [Input("vswitchIds")]

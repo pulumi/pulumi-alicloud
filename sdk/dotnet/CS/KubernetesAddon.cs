@@ -130,6 +130,7 @@ namespace Pulumi.AliCloud.CS
         /// (Deprecated since v1.273.0) Is the addon ready for upgrade.
         /// </summary>
         [Output("canUpgrade")]
+        [Obsolete(@"Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
         public Output<bool> CanUpgrade { get; private set; } = null!;
 
         /// <summary>
@@ -160,6 +161,7 @@ namespace Pulumi.AliCloud.CS
         /// (Deprecated since v1.273.0) The version which addon can be upgraded to.
         /// </summary>
         [Output("nextVersion")]
+        [Obsolete(@"Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
         public Output<string> NextVersion { get; private set; } = null!;
 
         /// <summary>
@@ -262,6 +264,7 @@ namespace Pulumi.AliCloud.CS
         /// (Deprecated since v1.273.0) Is the addon ready for upgrade.
         /// </summary>
         [Input("canUpgrade")]
+        [Obsolete(@"Field 'can_upgrade' has been deprecated from provider version 1.273.0. Please compare 'next_version' and 'current_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
         public Input<bool>? CanUpgrade { get; set; }
 
         /// <summary>
@@ -292,6 +295,7 @@ namespace Pulumi.AliCloud.CS
         /// (Deprecated since v1.273.0) The version which addon can be upgraded to.
         /// </summary>
         [Input("nextVersion")]
+        [Obsolete(@"Field 'next_version' has been deprecated from provider version 1.273.0. Please use 'next_version' of DataSource 'alicloud_cs_kubernetes_addons' to replace it")]
         public Input<string>? NextVersion { get; set; }
 
         /// <summary>

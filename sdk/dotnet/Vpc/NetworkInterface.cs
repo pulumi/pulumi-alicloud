@@ -117,6 +117,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Name of the ENI. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-", ".", "_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("networkInterfaceName")]
@@ -132,6 +133,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The primary private IP of the ENI.
         /// </summary>
         [Output("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Output<string> PrivateIp { get; private set; } = null!;
 
         [Output("privateIpAddresses")]
@@ -141,12 +143,14 @@ namespace Pulumi.AliCloud.Vpc
         /// List of secondary private IPs to assign to the ENI. Don't use both PrivateIps and PrivateIpsCount in the same ENI resource block.
         /// </summary>
         [Output("privateIps")]
+        [Obsolete(@"Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead")]
         public Output<ImmutableArray<string>> PrivateIps { get; private set; } = null!;
 
         /// <summary>
         /// Number of secondary private IPs to assign to the ENI. Don't use both PrivateIps and PrivateIpsCount in the same ENI resource block.
         /// </summary>
         [Output("privateIpsCount")]
+        [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
         public Output<int> PrivateIpsCount { get; private set; } = null!;
 
         [Output("queueNumber")]
@@ -168,6 +172,7 @@ namespace Pulumi.AliCloud.Vpc
         /// A list of security group ids to associate with.
         /// </summary>
         [Output("securityGroups")]
+        [Obsolete(@"Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead")]
         public Output<ImmutableArray<string>> SecurityGroups { get; private set; } = null!;
 
         [Output("sourceDestCheck")]
@@ -272,6 +277,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Name of the ENI. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-", ".", "_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Input<string>? Name { get; set; }
 
         [Input("networkInterfaceName")]
@@ -287,6 +293,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The primary private IP of the ENI.
         /// </summary>
         [Input("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Input<string>? PrivateIp { get; set; }
 
         [Input("privateIpAddresses")]
@@ -314,6 +321,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Number of secondary private IPs to assign to the ENI. Don't use both PrivateIps and PrivateIpsCount in the same ENI resource block.
         /// </summary>
         [Input("privateIpsCount")]
+        [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
         public Input<int>? PrivateIpsCount { get; set; }
 
         [Input("queueNumber")]
@@ -422,6 +430,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Name of the ENI. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-", ".", "_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Input<string>? Name { get; set; }
 
         [Input("networkInterfaceName")]
@@ -437,6 +446,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The primary private IP of the ENI.
         /// </summary>
         [Input("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Input<string>? PrivateIp { get; set; }
 
         [Input("privateIpAddresses")]
@@ -464,6 +474,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Number of secondary private IPs to assign to the ENI. Don't use both PrivateIps and PrivateIpsCount in the same ENI resource block.
         /// </summary>
         [Input("privateIpsCount")]
+        [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
         public Input<int>? PrivateIpsCount { get; set; }
 
         [Input("queueNumber")]

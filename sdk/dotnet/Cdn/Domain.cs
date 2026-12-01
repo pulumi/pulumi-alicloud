@@ -13,57 +13,72 @@ namespace Pulumi.AliCloud.Cdn
     public partial class Domain : global::Pulumi.CustomResource
     {
         [Output("authConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<Outputs.DomainAuthConfig?> AuthConfig { get; private set; } = null!;
 
         [Output("blockIps")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<ImmutableArray<string>> BlockIps { get; private set; } = null!;
 
         [Output("cacheConfigs")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<ImmutableArray<Outputs.DomainCacheConfig>> CacheConfigs { get; private set; } = null!;
 
         [Output("cdnType")]
         public Output<string> CdnType { get; private set; } = null!;
 
         [Output("certificateConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<Outputs.DomainCertificateConfig?> CertificateConfig { get; private set; } = null!;
 
         [Output("domainName")]
         public Output<string> DomainName { get; private set; } = null!;
 
         [Output("httpHeaderConfigs")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<ImmutableArray<Outputs.DomainHttpHeaderConfig>> HttpHeaderConfigs { get; private set; } = null!;
 
         [Output("optimizeEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<string?> OptimizeEnable { get; private set; } = null!;
 
         [Output("page404Config")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<Outputs.DomainPage404Config?> Page404Config { get; private set; } = null!;
 
         [Output("pageCompressEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<string?> PageCompressEnable { get; private set; } = null!;
 
         [Output("parameterFilterConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<Outputs.DomainParameterFilterConfig?> ParameterFilterConfig { get; private set; } = null!;
 
         [Output("rangeEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<string?> RangeEnable { get; private set; } = null!;
 
         [Output("referConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<Outputs.DomainReferConfig?> ReferConfig { get; private set; } = null!;
 
         [Output("scope")]
         public Output<string> Scope { get; private set; } = null!;
 
         [Output("sourcePort")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` block `Port` argument instead.")]
         public Output<int?> SourcePort { get; private set; } = null!;
 
         [Output("sourceType")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` block `Type` argument instead.")]
         public Output<string?> SourceType { get; private set; } = null!;
 
         [Output("sources")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` argument instead.")]
         public Output<ImmutableArray<string>> Sources { get; private set; } = null!;
 
         [Output("videoSeekEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Output<string?> VideoSeekEnable { get; private set; } = null!;
 
 
@@ -113,6 +128,7 @@ namespace Pulumi.AliCloud.Cdn
     public sealed class DomainArgs : global::Pulumi.ResourceArgs
     {
         [Input("authConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainAuthConfigArgs>? AuthConfig { get; set; }
 
         [Input("blockIps")]
@@ -137,6 +153,7 @@ namespace Pulumi.AliCloud.Cdn
         public Input<string> CdnType { get; set; } = null!;
 
         [Input("certificateConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainCertificateConfigArgs>? CertificateConfig { get; set; }
 
         [Input("domainName", required: true)]
@@ -152,30 +169,38 @@ namespace Pulumi.AliCloud.Cdn
         }
 
         [Input("optimizeEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? OptimizeEnable { get; set; }
 
         [Input("page404Config")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainPage404ConfigArgs>? Page404Config { get; set; }
 
         [Input("pageCompressEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? PageCompressEnable { get; set; }
 
         [Input("parameterFilterConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainParameterFilterConfigArgs>? ParameterFilterConfig { get; set; }
 
         [Input("rangeEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? RangeEnable { get; set; }
 
         [Input("referConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainReferConfigArgs>? ReferConfig { get; set; }
 
         [Input("scope")]
         public Input<string>? Scope { get; set; }
 
         [Input("sourcePort")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` block `Port` argument instead.")]
         public Input<int>? SourcePort { get; set; }
 
         [Input("sourceType")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` block `Type` argument instead.")]
         public Input<string>? SourceType { get; set; }
 
         [Input("sources")]
@@ -188,6 +213,7 @@ namespace Pulumi.AliCloud.Cdn
         }
 
         [Input("videoSeekEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? VideoSeekEnable { get; set; }
 
         public DomainArgs()
@@ -199,6 +225,7 @@ namespace Pulumi.AliCloud.Cdn
     public sealed class DomainState : global::Pulumi.ResourceArgs
     {
         [Input("authConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainAuthConfigGetArgs>? AuthConfig { get; set; }
 
         [Input("blockIps")]
@@ -223,6 +250,7 @@ namespace Pulumi.AliCloud.Cdn
         public Input<string>? CdnType { get; set; }
 
         [Input("certificateConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainCertificateConfigGetArgs>? CertificateConfig { get; set; }
 
         [Input("domainName")]
@@ -238,30 +266,38 @@ namespace Pulumi.AliCloud.Cdn
         }
 
         [Input("optimizeEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? OptimizeEnable { get; set; }
 
         [Input("page404Config")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainPage404ConfigGetArgs>? Page404Config { get; set; }
 
         [Input("pageCompressEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? PageCompressEnable { get; set; }
 
         [Input("parameterFilterConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainParameterFilterConfigGetArgs>? ParameterFilterConfig { get; set; }
 
         [Input("rangeEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? RangeEnable { get; set; }
 
         [Input("referConfig")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<Inputs.DomainReferConfigGetArgs>? ReferConfig { get; set; }
 
         [Input("scope")]
         public Input<string>? Scope { get; set; }
 
         [Input("sourcePort")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` block `Port` argument instead.")]
         public Input<int>? SourcePort { get; set; }
 
         [Input("sourceType")]
+        [Obsolete(@"Use `alicloud.cdn.DomainNew` configuration `Sources` block `Type` argument instead.")]
         public Input<string>? SourceType { get; set; }
 
         [Input("sources")]
@@ -274,6 +310,7 @@ namespace Pulumi.AliCloud.Cdn
         }
 
         [Input("videoSeekEnable")]
+        [Obsolete(@"Use `alicloud.cdn.DomainConfig` configuration `FunctionName` and `FunctionArgs` arguments instead.")]
         public Input<string>? VideoSeekEnable { get; set; }
 
         public DomainState()

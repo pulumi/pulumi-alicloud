@@ -157,12 +157,14 @@ namespace Pulumi.AliCloud.Cas
         /// Field `Lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
         /// </summary>
         [Output("lang")]
+        [Obsolete(@"Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.")]
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute `CertificateName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -319,12 +321,14 @@ namespace Pulumi.AliCloud.Cas
         /// Field `Lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
         /// </summary>
         [Input("lang")]
+        [Obsolete(@"Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute `CertificateName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -452,12 +456,14 @@ namespace Pulumi.AliCloud.Cas
         /// Field `Lang` has been deprecated from provider version 1.260.1 and it will be removed in the future version.
         /// </summary>
         [Input("lang")]
+        [Obsolete(@"Field 'lang' has been deprecated from provider version 1.260.1 and it will be removed in the future version.")]
         public Input<string>? Lang { get; set; }
 
         /// <summary>
         /// Field `Name` has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute `CertificateName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.129.0 and it will be removed in the future version. Please use the new attribute 'certificate_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

@@ -70,6 +70,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `GroupName` after version 1.98.0.
         /// </summary>
         [Output("groupId")]
+        [Obsolete(@"Field 'group_id' has been deprecated from version 1.98.0. Use 'group_name' instead.")]
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
@@ -160,6 +161,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `GroupName` after version 1.98.0.
         /// </summary>
         [Input("groupId")]
+        [Obsolete(@"Field 'group_id' has been deprecated from version 1.98.0. Use 'group_name' instead.")]
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
@@ -218,6 +220,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// Replaced by `GroupName` after version 1.98.0.
         /// </summary>
         [Input("groupId")]
+        [Obsolete(@"Field 'group_id' has been deprecated from version 1.98.0. Use 'group_name' instead.")]
         public Input<string>? GroupId { get; set; }
 
         /// <summary>

@@ -157,6 +157,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string?> KmsKeyId { get; private set; } = null!;
 
         [Output("name")]
+        [Obsolete(@"Attribute 'name' has been deprecated from version 1.69.0. Use `ImageName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -259,6 +260,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? KmsKeyId { get; set; }
 
         [Input("name")]
+        [Obsolete(@"Attribute 'name' has been deprecated from version 1.69.0. Use `ImageName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -329,6 +331,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? KmsKeyId { get; set; }
 
         [Input("name")]
+        [Obsolete(@"Attribute 'name' has been deprecated from version 1.69.0. Use `ImageName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

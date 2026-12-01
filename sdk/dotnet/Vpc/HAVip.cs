@@ -121,6 +121,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The name of the HaVip instance.
         /// </summary>
         [Output("havipName")]
+        [Obsolete(@"Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.")]
         public Output<string> HavipName { get; private set; } = null!;
 
         /// <summary>
@@ -227,6 +228,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The name of the HaVip instance.
         /// </summary>
         [Input("havipName")]
+        [Obsolete(@"Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.")]
         public Input<string>? HavipName { get; set; }
 
         /// <summary>
@@ -327,6 +329,7 @@ namespace Pulumi.AliCloud.Vpc
         /// The name of the HaVip instance.
         /// </summary>
         [Input("havipName")]
+        [Obsolete(@"Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.")]
         public Input<string>? HavipName { get; set; }
 
         /// <summary>

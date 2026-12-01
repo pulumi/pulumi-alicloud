@@ -92,6 +92,7 @@ namespace Pulumi.AliCloud.Hbr
         /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Output("createTime")]
+        [Obsolete(@"Field 'create_time' has been deprecated from provider version 1.153.0.")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
@@ -219,6 +220,7 @@ namespace Pulumi.AliCloud.Hbr
         /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("createTime")]
+        [Obsolete(@"Field 'create_time' has been deprecated from provider version 1.153.0.")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
@@ -314,6 +316,7 @@ namespace Pulumi.AliCloud.Hbr
         /// This field has been deprecated from provider version 1.153.0+. The creation time of NAS file system. **Note** The time format of the API adopts the ISO 8601, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("createTime")]
+        [Obsolete(@"Field 'create_time' has been deprecated from provider version 1.153.0.")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>

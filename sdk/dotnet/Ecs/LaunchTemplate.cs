@@ -232,6 +232,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'launch_template_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -312,24 +313,28 @@ namespace Pulumi.AliCloud.Ecs
         /// - cloud_essd: ESSD cloud Disks.
         /// </summary>
         [Output("systemDiskCategory")]
+        [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskCategory { get; private set; } = null!;
 
         /// <summary>
         /// System disk description. It cannot begin with http:// or https://.
         /// </summary>
         [Output("systemDiskDescription")]
+        [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskDescription { get; private set; } = null!;
 
         /// <summary>
         /// System disk name. The name is a string of 2 to 128 characters. It must begin with an English or a Chinese character. It can contain A-Z, a-z, Chinese characters, numbers, periods (.), colons (:), underscores (_), and hyphens (-).
         /// </summary>
         [Output("systemDiskName")]
+        [Obsolete(@"Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<string> SystemDiskName { get; private set; } = null!;
 
         /// <summary>
         /// Size of the system disk, measured in GB. Value range: [20, 500].
         /// </summary>
         [Output("systemDiskSize")]
+        [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Output<int> SystemDiskSize { get; private set; } = null!;
 
         /// <summary>
@@ -356,6 +361,7 @@ namespace Pulumi.AliCloud.Ecs
         /// User data of the instance, which is Base64-encoded. Size of the raw data cannot exceed 16 KB.
         /// </summary>
         [Output("userdata")]
+        [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
         public Output<string> Userdata { get; private set; } = null!;
 
         [Output("versionDescription")]
@@ -551,6 +557,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'launch_template_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -636,24 +643,28 @@ namespace Pulumi.AliCloud.Ecs
         /// - cloud_essd: ESSD cloud Disks.
         /// </summary>
         [Input("systemDiskCategory")]
+        [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
         /// System disk description. It cannot begin with http:// or https://.
         /// </summary>
         [Input("systemDiskDescription")]
+        [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskDescription { get; set; }
 
         /// <summary>
         /// System disk name. The name is a string of 2 to 128 characters. It must begin with an English or a Chinese character. It can contain A-Z, a-z, Chinese characters, numbers, periods (.), colons (:), underscores (_), and hyphens (-).
         /// </summary>
         [Input("systemDiskName")]
+        [Obsolete(@"Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskName { get; set; }
 
         /// <summary>
         /// Size of the system disk, measured in GB. Value range: [20, 500].
         /// </summary>
         [Input("systemDiskSize")]
+        [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<int>? SystemDiskSize { get; set; }
 
         [Input("tags")]
@@ -691,6 +702,7 @@ namespace Pulumi.AliCloud.Ecs
         /// User data of the instance, which is Base64-encoded. Size of the raw data cannot exceed 16 KB.
         /// </summary>
         [Input("userdata")]
+        [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
         public Input<string>? Userdata { get; set; }
 
         [Input("versionDescription")]
@@ -851,6 +863,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'launch_template_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -936,24 +949,28 @@ namespace Pulumi.AliCloud.Ecs
         /// - cloud_essd: ESSD cloud Disks.
         /// </summary>
         [Input("systemDiskCategory")]
+        [Obsolete(@"Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
         /// System disk description. It cannot begin with http:// or https://.
         /// </summary>
         [Input("systemDiskDescription")]
+        [Obsolete(@"Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskDescription { get; set; }
 
         /// <summary>
         /// System disk name. The name is a string of 2 to 128 characters. It must begin with an English or a Chinese character. It can contain A-Z, a-z, Chinese characters, numbers, periods (.), colons (:), underscores (_), and hyphens (-).
         /// </summary>
         [Input("systemDiskName")]
+        [Obsolete(@"Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<string>? SystemDiskName { get; set; }
 
         /// <summary>
         /// Size of the system disk, measured in GB. Value range: [20, 500].
         /// </summary>
         [Input("systemDiskSize")]
+        [Obsolete(@"Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.")]
         public Input<int>? SystemDiskSize { get; set; }
 
         [Input("tags")]
@@ -991,6 +1008,7 @@ namespace Pulumi.AliCloud.Ecs
         /// User data of the instance, which is Base64-encoded. Size of the raw data cannot exceed 16 KB.
         /// </summary>
         [Input("userdata")]
+        [Obsolete(@"Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.")]
         public Input<string>? Userdata { get; set; }
 
         [Input("versionDescription")]

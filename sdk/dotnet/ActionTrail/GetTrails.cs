@@ -210,6 +210,7 @@ namespace Pulumi.AliCloud.ActionTrail
         /// <summary>
         /// Field `Actiontrails` has been deprecated from version 1.95.0. Use `Trails` instead."
         /// </summary>
+        [Obsolete(@"Field 'actiontrails' has been deprecated from version 1.95.0. Use 'trails' instead.")]
         public readonly ImmutableArray<Outputs.GetTrailsActiontrailResult> Actiontrails;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -258,7 +259,9 @@ namespace Pulumi.AliCloud.ActionTrail
 
             ImmutableArray<Outputs.GetTrailsTrailResult> trails)
         {
+#pragma warning disable CS0618
             Actiontrails = actiontrails;
+#pragma warning restore CS0618
             Id = id;
             Ids = ids;
             IncludeOrganizationTrail = includeOrganizationTrail;

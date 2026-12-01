@@ -119,12 +119,14 @@ namespace Pulumi.AliCloud.Cms
         /// Field `AlertIds` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Output("alertIds")]
+        [Obsolete(@"Field `AlertIds` has been deprecated from provider version 1.262.0.")]
         public Output<ImmutableArray<string>> AlertIds { get; private set; } = null!;
 
         /// <summary>
         /// (Deprecated since v1.262.0) Field `CreateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Output("createTime")]
+        [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.262.0.")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
@@ -155,6 +157,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `OptionsJson` has been deprecated from provider version 1.262.0. New field `OptionJson` instead.
         /// </summary>
         [Output("optionsJson")]
+        [Obsolete(@"Field `OptionsJson` has been deprecated from provider version 1.262.0. New field `OptionJson` instead")]
         public Output<string> OptionsJson { get; private set; } = null!;
 
         /// <summary>
@@ -173,6 +176,7 @@ namespace Pulumi.AliCloud.Cms
         /// (Deprecated since v1.262.0) Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.
         /// </summary>
         [Output("taskState")]
+        [Obsolete(@"Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.")]
         public Output<string> TaskState { get; private set; } = null!;
 
         /// <summary>
@@ -185,6 +189,7 @@ namespace Pulumi.AliCloud.Cms
         /// (Deprecated since v1.262.0) Field `UpdateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Output("updateTime")]
+        [Obsolete(@"Field `UpdateTime` has been deprecated from provider version 1.262.0.")]
         public Output<string> UpdateTime { get; private set; } = null!;
 
 
@@ -292,6 +297,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `OptionsJson` has been deprecated from provider version 1.262.0. New field `OptionJson` instead.
         /// </summary>
         [Input("optionsJson")]
+        [Obsolete(@"Field `OptionsJson` has been deprecated from provider version 1.262.0. New field `OptionJson` instead")]
         public Input<string>? OptionsJson { get; set; }
 
         /// <summary>
@@ -349,6 +355,7 @@ namespace Pulumi.AliCloud.Cms
         /// (Deprecated since v1.262.0) Field `CreateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Input("createTime")]
+        [Obsolete(@"Field `CreateTime` has been deprecated from provider version 1.262.0.")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
@@ -385,6 +392,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `OptionsJson` has been deprecated from provider version 1.262.0. New field `OptionJson` instead.
         /// </summary>
         [Input("optionsJson")]
+        [Obsolete(@"Field `OptionsJson` has been deprecated from provider version 1.262.0. New field `OptionJson` instead")]
         public Input<string>? OptionsJson { get; set; }
 
         /// <summary>
@@ -403,6 +411,7 @@ namespace Pulumi.AliCloud.Cms
         /// (Deprecated since v1.262.0) Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.
         /// </summary>
         [Input("taskState")]
+        [Obsolete(@"Field `TaskState` has been deprecated from provider version 1.262.0. New field `Status` instead.")]
         public Input<string>? TaskState { get; set; }
 
         /// <summary>
@@ -415,6 +424,7 @@ namespace Pulumi.AliCloud.Cms
         /// (Deprecated since v1.262.0) Field `UpdateTime` has been deprecated from provider version 1.262.0.
         /// </summary>
         [Input("updateTime")]
+        [Obsolete(@"Field `UpdateTime` has been deprecated from provider version 1.262.0.")]
         public Input<string>? UpdateTime { get; set; }
 
         public SiteMonitorState()

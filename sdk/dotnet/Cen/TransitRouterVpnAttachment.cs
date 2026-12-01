@@ -214,6 +214,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
         /// </summary>
         [Output("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.")]
         public Output<string> TransitRouterAttachmentName { get; private set; } = null!;
 
         /// <summary>
@@ -351,6 +352,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.")]
         public Input<string>? TransitRouterAttachmentName { get; set; }
 
         /// <summary>
@@ -474,6 +476,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.")]
         public Input<string>? TransitRouterAttachmentName { get; set; }
 
         /// <summary>

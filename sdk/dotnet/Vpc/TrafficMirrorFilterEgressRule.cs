@@ -101,6 +101,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
         /// </summary>
         [Output("ruleAction")]
+        [Obsolete(@"Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.")]
         public Output<string> RuleAction { get; private set; } = null!;
 
         /// <summary>
@@ -223,6 +224,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
         /// </summary>
         [Input("ruleAction")]
+        [Obsolete(@"Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.")]
         public Input<string>? RuleAction { get; set; }
 
         /// <summary>
@@ -295,6 +297,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
         /// </summary>
         [Input("ruleAction")]
+        [Obsolete(@"Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.")]
         public Input<string>? RuleAction { get; set; }
 
         /// <summary>

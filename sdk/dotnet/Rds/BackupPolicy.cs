@@ -120,6 +120,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `PreferredBackupPeriod` instead.
         /// </summary>
         [Output("backupPeriods")]
+        [Obsolete(@"Attribute 'backup_period' has been deprecated from version 1.69.0. Use `PreferredBackupPeriod` instead")]
         public Output<ImmutableArray<string>> BackupPeriods { get; private set; } = null!;
 
         /// <summary>
@@ -138,6 +139,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `PreferredBackupTime` instead.
         /// </summary>
         [Output("backupTime")]
+        [Obsolete(@"Attribute 'backup_time' has been deprecated from version 1.69.0. Use `PreferredBackupTime` instead")]
         public Output<string> BackupTime { get; private set; } = null!;
 
         /// <summary>
@@ -206,6 +208,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.68.0, and use field `EnableBackupLog` instead.
         /// </summary>
         [Output("logBackup")]
+        [Obsolete(@"Attribute 'log_backup' has been deprecated from version 1.68.0. Use `EnableBackupLog` instead")]
         public Output<bool> LogBackup { get; private set; } = null!;
 
         /// <summary>
@@ -234,6 +237,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `LogBackupRetentionPeriod` instead.
         /// </summary>
         [Output("logRetentionPeriod")]
+        [Obsolete(@"Attribute 'log_retention_period' has been deprecated from version 1.69.0. Use `LogBackupRetentionPeriod` instead")]
         public Output<int> LogRetentionPeriod { get; private set; } = null!;
 
         /// <summary>
@@ -261,6 +265,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `BackupRetentionPeriod` instead.
         /// </summary>
         [Output("retentionPeriod")]
+        [Obsolete(@"Attribute 'retention_period' has been deprecated from version 1.69.0. Use `BackupRetentionPeriod` instead")]
         public Output<int> RetentionPeriod { get; private set; } = null!;
 
 
@@ -375,6 +380,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `PreferredBackupTime` instead.
         /// </summary>
         [Input("backupTime")]
+        [Obsolete(@"Attribute 'backup_time' has been deprecated from version 1.69.0. Use `PreferredBackupTime` instead")]
         public Input<string>? BackupTime { get; set; }
 
         /// <summary>
@@ -443,6 +449,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.68.0, and use field `EnableBackupLog` instead.
         /// </summary>
         [Input("logBackup")]
+        [Obsolete(@"Attribute 'log_backup' has been deprecated from version 1.68.0. Use `EnableBackupLog` instead")]
         public Input<bool>? LogBackup { get; set; }
 
         /// <summary>
@@ -471,6 +478,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `LogBackupRetentionPeriod` instead.
         /// </summary>
         [Input("logRetentionPeriod")]
+        [Obsolete(@"Attribute 'log_retention_period' has been deprecated from version 1.69.0. Use `LogBackupRetentionPeriod` instead")]
         public Input<int>? LogRetentionPeriod { get; set; }
 
         [Input("preferredBackupPeriods")]
@@ -504,6 +512,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `BackupRetentionPeriod` instead.
         /// </summary>
         [Input("retentionPeriod")]
+        [Obsolete(@"Attribute 'retention_period' has been deprecated from version 1.69.0. Use `BackupRetentionPeriod` instead")]
         public Input<int>? RetentionPeriod { get; set; }
 
         public BackupPolicyArgs()
@@ -580,6 +589,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `PreferredBackupTime` instead.
         /// </summary>
         [Input("backupTime")]
+        [Obsolete(@"Attribute 'backup_time' has been deprecated from version 1.69.0. Use `PreferredBackupTime` instead")]
         public Input<string>? BackupTime { get; set; }
 
         /// <summary>
@@ -648,6 +658,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.68.0, and use field `EnableBackupLog` instead.
         /// </summary>
         [Input("logBackup")]
+        [Obsolete(@"Attribute 'log_backup' has been deprecated from version 1.68.0. Use `EnableBackupLog` instead")]
         public Input<bool>? LogBackup { get; set; }
 
         /// <summary>
@@ -676,6 +687,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `LogBackupRetentionPeriod` instead.
         /// </summary>
         [Input("logRetentionPeriod")]
+        [Obsolete(@"Attribute 'log_retention_period' has been deprecated from version 1.69.0. Use `LogBackupRetentionPeriod` instead")]
         public Input<int>? LogRetentionPeriod { get; set; }
 
         [Input("preferredBackupPeriods")]
@@ -709,6 +721,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.69.0, and use field `BackupRetentionPeriod` instead.
         /// </summary>
         [Input("retentionPeriod")]
+        [Obsolete(@"Attribute 'retention_period' has been deprecated from version 1.69.0. Use `BackupRetentionPeriod` instead")]
         public Input<int>? RetentionPeriod { get; set; }
 
         public BackupPolicyState()

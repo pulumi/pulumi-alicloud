@@ -232,12 +232,14 @@ namespace Pulumi.AliCloud.Log
         /// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
         /// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
         /// </summary>
         [Output("project")]
+        [Obsolete(@"Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.")]
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
@@ -382,12 +384,14 @@ namespace Pulumi.AliCloud.Log
         /// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
         /// </summary>
         [Input("project")]
+        [Obsolete(@"Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.")]
         public Input<string>? Project { get; set; }
 
         /// <summary>
@@ -494,12 +498,14 @@ namespace Pulumi.AliCloud.Log
         /// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
         /// </summary>
         [Input("project")]
+        [Obsolete(@"Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.")]
         public Input<string>? Project { get; set; }
 
         /// <summary>

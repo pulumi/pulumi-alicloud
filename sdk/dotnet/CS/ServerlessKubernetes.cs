@@ -114,18 +114,21 @@ namespace Pulumi.AliCloud.CS
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Output("clientCert")]
+        [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Output<string?> ClientCert { get; private set; } = null!;
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Output("clientKey")]
+        [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Output<string?> ClientKey { get; private set; } = null!;
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         /// </summary>
         [Output("clusterCaCert")]
+        [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
         public Output<string?> ClusterCaCert { get; private set; } = null!;
 
         /// <summary>
@@ -187,18 +190,21 @@ namespace Pulumi.AliCloud.CS
         /// The path of kube config, like ~/.kube/config. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Output("kubeConfig")]
+        [Obsolete(@"Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Output<string?> KubeConfig { get; private set; } = null!;
 
         /// <summary>
         /// The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
         /// </summary>
         [Output("loadBalancerSpec")]
+        [Obsolete(@"Field 'load_balancer_spec' has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.")]
         public Output<string> LoadBalancerSpec { get; private set; } = null!;
 
         /// <summary>
         /// Enable log service, Valid value `SLS`. Only works for **Create** Operation.
         /// </summary>
         [Output("loggingType")]
+        [Obsolete(@"Field 'logging_type' has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.")]
         public Output<string?> LoggingType { get; private set; } = null!;
 
         /// <summary>
@@ -237,6 +243,7 @@ namespace Pulumi.AliCloud.CS
         /// Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `ServiceDiscoveryTypes`.
         /// </summary>
         [Output("privateZone")]
+        [Obsolete(@"Field 'private_zone' has been deprecated from provider version 1.123.1. New field 'service_discovery_types' replace it.")]
         public Output<bool?> PrivateZone { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +286,7 @@ namespace Pulumi.AliCloud.CS
         /// If you use an existing SLS project, you must specify `SlsProjectName`. Only works for **Create** Operation.
         /// </summary>
         [Output("slsProjectName")]
+        [Obsolete(@"Field 'sls_project_name' has been deprecated from provider version 1.229.1. Please use the field `Config` of addons `alibaba-log-controller` to specify log project name.")]
         public Output<string> SlsProjectName { get; private set; } = null!;
 
         /// <summary>
@@ -379,18 +387,21 @@ namespace Pulumi.AliCloud.CS
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Input("clientCert")]
+        [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Input<string>? ClientCert { get; set; }
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Input("clientKey")]
+        [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Input<string>? ClientKey { get; set; }
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         /// </summary>
         [Input("clusterCaCert")]
+        [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
         public Input<string>? ClusterCaCert { get; set; }
 
         /// <summary>
@@ -458,18 +469,21 @@ namespace Pulumi.AliCloud.CS
         /// The path of kube config, like ~/.kube/config. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Input("kubeConfig")]
+        [Obsolete(@"Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Input<string>? KubeConfig { get; set; }
 
         /// <summary>
         /// The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
         /// </summary>
         [Input("loadBalancerSpec")]
+        [Obsolete(@"Field 'load_balancer_spec' has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.")]
         public Input<string>? LoadBalancerSpec { get; set; }
 
         /// <summary>
         /// Enable log service, Valid value `SLS`. Only works for **Create** Operation.
         /// </summary>
         [Input("loggingType")]
+        [Obsolete(@"Field 'logging_type' has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.")]
         public Input<string>? LoggingType { get; set; }
 
         /// <summary>
@@ -508,6 +522,7 @@ namespace Pulumi.AliCloud.CS
         /// Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `ServiceDiscoveryTypes`.
         /// </summary>
         [Input("privateZone")]
+        [Obsolete(@"Field 'private_zone' has been deprecated from provider version 1.123.1. New field 'service_discovery_types' replace it.")]
         public Input<bool>? PrivateZone { get; set; }
 
         /// <summary>
@@ -556,6 +571,7 @@ namespace Pulumi.AliCloud.CS
         /// If you use an existing SLS project, you must specify `SlsProjectName`. Only works for **Create** Operation.
         /// </summary>
         [Input("slsProjectName")]
+        [Obsolete(@"Field 'sls_project_name' has been deprecated from provider version 1.229.1. Please use the field `Config` of addons `alibaba-log-controller` to specify log project name.")]
         public Input<string>? SlsProjectName { get; set; }
 
         [Input("tags")]
@@ -630,18 +646,21 @@ namespace Pulumi.AliCloud.CS
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Input("clientCert")]
+        [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Input<string>? ClientCert { get; set; }
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Input("clientKey")]
+        [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Input<string>? ClientKey { get; set; }
 
         /// <summary>
         /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         /// </summary>
         [Input("clusterCaCert")]
+        [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
         public Input<string>? ClusterCaCert { get; set; }
 
         /// <summary>
@@ -709,18 +728,21 @@ namespace Pulumi.AliCloud.CS
         /// The path of kube config, like ~/.kube/config. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Input("kubeConfig")]
+        [Obsolete(@"Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Input<string>? KubeConfig { get; set; }
 
         /// <summary>
         /// The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
         /// </summary>
         [Input("loadBalancerSpec")]
+        [Obsolete(@"Field 'load_balancer_spec' has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.")]
         public Input<string>? LoadBalancerSpec { get; set; }
 
         /// <summary>
         /// Enable log service, Valid value `SLS`. Only works for **Create** Operation.
         /// </summary>
         [Input("loggingType")]
+        [Obsolete(@"Field 'logging_type' has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.")]
         public Input<string>? LoggingType { get; set; }
 
         /// <summary>
@@ -759,6 +781,7 @@ namespace Pulumi.AliCloud.CS
         /// Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `ServiceDiscoveryTypes`.
         /// </summary>
         [Input("privateZone")]
+        [Obsolete(@"Field 'private_zone' has been deprecated from provider version 1.123.1. New field 'service_discovery_types' replace it.")]
         public Input<bool>? PrivateZone { get; set; }
 
         /// <summary>
@@ -813,6 +836,7 @@ namespace Pulumi.AliCloud.CS
         /// If you use an existing SLS project, you must specify `SlsProjectName`. Only works for **Create** Operation.
         /// </summary>
         [Input("slsProjectName")]
+        [Obsolete(@"Field 'sls_project_name' has been deprecated from provider version 1.229.1. Please use the field `Config` of addons `alibaba-log-controller` to specify log project name.")]
         public Input<string>? SlsProjectName { get; set; }
 
         [Input("tags")]

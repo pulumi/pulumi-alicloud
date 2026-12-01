@@ -178,12 +178,14 @@ namespace Pulumi.AliCloud.Cen
         /// Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.230.0.
         /// </summary>
         [Output("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.230.0.")]
         public Output<bool?> RouteTableAssociationEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.230.0.
         /// </summary>
         [Output("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.230.0.")]
         public Output<bool?> RouteTablePropagationEnabled { get; private set; } = null!;
 
         /// <summary>
@@ -215,6 +217,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
         /// </summary>
         [Output("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.")]
         public Output<string> TransitRouterAttachmentName { get; private set; } = null!;
 
         /// <summary>
@@ -352,12 +355,14 @@ namespace Pulumi.AliCloud.Cen
         /// Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.230.0.
         /// </summary>
         [Input("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.230.0.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
         /// Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.230.0.
         /// </summary>
         [Input("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.230.0.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         [Input("tags")]
@@ -383,6 +388,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.")]
         public Input<string>? TransitRouterAttachmentName { get; set; }
 
         /// <summary>
@@ -494,12 +500,14 @@ namespace Pulumi.AliCloud.Cen
         /// Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.230.0.
         /// </summary>
         [Input("routeTableAssociationEnabled")]
+        [Obsolete(@"Field `RouteTableAssociationEnabled` has been deprecated from provider version 1.230.0.")]
         public Input<bool>? RouteTableAssociationEnabled { get; set; }
 
         /// <summary>
         /// Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.230.0.
         /// </summary>
         [Input("routeTablePropagationEnabled")]
+        [Obsolete(@"Field `RouteTablePropagationEnabled` has been deprecated from provider version 1.230.0.")]
         public Input<bool>? RouteTablePropagationEnabled { get; set; }
 
         /// <summary>
@@ -537,6 +545,7 @@ namespace Pulumi.AliCloud.Cen
         /// . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
         /// </summary>
         [Input("transitRouterAttachmentName")]
+        [Obsolete(@"Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.")]
         public Input<string>? TransitRouterAttachmentName { get; set; }
 
         /// <summary>

@@ -72,6 +72,7 @@ namespace Pulumi.AliCloud.alikafka
         /// Field `Description` has been deprecated from provider version 1.268.0. New field `Remark` instead.
         /// </summary>
         [Output("description")]
+        [Obsolete(@"Field `Description` has been deprecated from provider version 1.268.0. New field `Remark` instead.")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
@@ -154,6 +155,7 @@ namespace Pulumi.AliCloud.alikafka
         /// Field `Description` has been deprecated from provider version 1.268.0. New field `Remark` instead.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"Field `Description` has been deprecated from provider version 1.268.0. New field `Remark` instead.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
@@ -204,6 +206,7 @@ namespace Pulumi.AliCloud.alikafka
         /// Field `Description` has been deprecated from provider version 1.268.0. New field `Remark` instead.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"Field `Description` has been deprecated from provider version 1.268.0. New field `Remark` instead.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>

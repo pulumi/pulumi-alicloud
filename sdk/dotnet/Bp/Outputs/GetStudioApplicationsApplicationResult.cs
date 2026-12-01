@@ -44,6 +44,7 @@ namespace Pulumi.AliCloud.Bp.Outputs
         /// <summary>
         /// (Deprecated) The topo url of the Application.
         /// </summary>
+        [Obsolete(@"Field 'topo_url' has been deprecated and it is no longer returned by the server.")]
         public readonly string TopoUrl;
 
         [OutputConstructor]
@@ -71,7 +72,9 @@ namespace Pulumi.AliCloud.Bp.Outputs
             ImageUrl = imageUrl;
             ResourceGroupId = resourceGroupId;
             Status = status;
+#pragma warning disable CS0618
             TopoUrl = topoUrl;
+#pragma warning restore CS0618
         }
     }
 }

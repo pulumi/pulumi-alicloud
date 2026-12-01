@@ -16,18 +16,21 @@ namespace Pulumi.AliCloud.FC.Inputs
         /// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         /// </summary>
         [Input("accelerationInfo")]
+        [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
         public Input<Inputs.V3FunctionCustomContainerConfigAccelerationInfoArgs>? AccelerationInfo { get; set; }
 
         /// <summary>
         /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
         /// </summary>
         [Input("accelerationType")]
+        [Obsolete(@"Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)")]
         public Input<string>? AccelerationType { get; set; }
 
         /// <summary>
         /// ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)
         /// </summary>
         [Input("acrInstanceId")]
+        [Obsolete(@"Field 'acr_instance_id' has been deprecated from provider version 1.228.0. ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete)")]
         public Input<string>? AcrInstanceId { get; set; }
 
         [Input("commands")]

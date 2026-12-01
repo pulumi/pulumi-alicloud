@@ -823,6 +823,7 @@ namespace Pulumi.AliCloud.Oss
         /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
         /// </summary>
         [Output("acl")]
+        [Obsolete(@"Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.")]
         public Output<string> Acl { get; private set; } = null!;
 
         /// <summary>
@@ -889,6 +890,7 @@ namespace Pulumi.AliCloud.Oss
         /// The flag of using logging enable container. Defaults true.
         /// </summary>
         [Output("loggingIsenable")]
+        [Obsolete(@"Deprecated from 1.37.0. When `Logging` is set, the bucket logging will be able.")]
         public Output<bool?> LoggingIsenable { get; private set; } = null!;
 
         /// <summary>
@@ -1013,6 +1015,7 @@ namespace Pulumi.AliCloud.Oss
         /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
         /// </summary>
         [Input("acl")]
+        [Obsolete(@"Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
@@ -1067,6 +1070,7 @@ namespace Pulumi.AliCloud.Oss
         /// The flag of using logging enable container. Defaults true.
         /// </summary>
         [Input("loggingIsenable")]
+        [Obsolete(@"Deprecated from 1.37.0. When `Logging` is set, the bucket logging will be able.")]
         public Input<bool>? LoggingIsenable { get; set; }
 
         /// <summary>
@@ -1153,6 +1157,7 @@ namespace Pulumi.AliCloud.Oss
         /// The [canned ACL](https://www.alibabacloud.com/help/doc-detail/31898.htm) to apply. Can be "private", "public-read" and "public-read-write". This property has been deprecated since 1.220.0, please use the resource `alicloud.oss.BucketAcl` instead.
         /// </summary>
         [Input("acl")]
+        [Obsolete(@"Field 'acl' has been deprecated since provider version 1.220.0. New resource 'alicloud_oss_bucket_acl' instead.")]
         public Input<string>? Acl { get; set; }
 
         /// <summary>
@@ -1231,6 +1236,7 @@ namespace Pulumi.AliCloud.Oss
         /// The flag of using logging enable container. Defaults true.
         /// </summary>
         [Input("loggingIsenable")]
+        [Obsolete(@"Deprecated from 1.37.0. When `Logging` is set, the bucket logging will be able.")]
         public Input<bool>? LoggingIsenable { get; set; }
 
         /// <summary>

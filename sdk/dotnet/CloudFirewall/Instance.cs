@@ -175,6 +175,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// Automatic renewal period. Attribute `RenewPeriod` has been deprecated since 1.209.1. Using `RenewalDuration` instead.
         /// </summary>
         [Output("renewPeriod")]
+        [Obsolete(@"Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.")]
         public Output<int> RenewPeriod { get; private set; } = null!;
 
         /// <summary>
@@ -346,6 +347,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// Automatic renewal period. Attribute `RenewPeriod` has been deprecated since 1.209.1. Using `RenewalDuration` instead.
         /// </summary>
         [Input("renewPeriod")]
+        [Obsolete(@"Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
@@ -485,6 +487,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// Automatic renewal period. Attribute `RenewPeriod` has been deprecated since 1.209.1. Using `RenewalDuration` instead.
         /// </summary>
         [Input("renewPeriod")]
+        [Obsolete(@"Attribute 'renew_period' has been deprecated since 1.209.1. Using 'renewal_duration' instead.")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>

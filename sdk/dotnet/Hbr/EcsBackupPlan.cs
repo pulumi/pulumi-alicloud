@@ -245,6 +245,7 @@ namespace Pulumi.AliCloud.Hbr
         /// Attribute UpdatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
         /// </summary>
         [Output("updatePaths")]
+        [Obsolete(@"Attribute UpdatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.")]
         public Output<bool?> UpdatePaths { get; private set; } = null!;
 
         /// <summary>
@@ -400,6 +401,7 @@ namespace Pulumi.AliCloud.Hbr
         /// Attribute UpdatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
         /// </summary>
         [Input("updatePaths")]
+        [Obsolete(@"Attribute UpdatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.")]
         public Input<bool>? UpdatePaths { get; set; }
 
         /// <summary>
@@ -517,6 +519,7 @@ namespace Pulumi.AliCloud.Hbr
         /// Attribute UpdatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
         /// </summary>
         [Input("updatePaths")]
+        [Obsolete(@"Attribute UpdatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.")]
         public Input<bool>? UpdatePaths { get; set; }
 
         /// <summary>

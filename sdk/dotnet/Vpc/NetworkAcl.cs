@@ -136,6 +136,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -257,6 +258,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -352,6 +354,7 @@ namespace Pulumi.AliCloud.Vpc
         /// . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

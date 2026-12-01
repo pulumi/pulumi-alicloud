@@ -72,6 +72,7 @@ namespace Pulumi.AliCloud.ApiGateway
         /// **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
         /// </summary>
         [Output("aclEntrys")]
+        [Obsolete(@"Field 'acl_entrys' has been deprecated from provider version v1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.")]
         public Output<ImmutableArray<Outputs.AccessControlListAclEntry>> AclEntrys { get; private set; } = null!;
 
         /// <summary>

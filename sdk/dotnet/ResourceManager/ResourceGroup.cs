@@ -68,6 +68,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -150,6 +151,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -194,6 +196,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.114.0. New field `ResourceGroupName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("regionStatuses")]

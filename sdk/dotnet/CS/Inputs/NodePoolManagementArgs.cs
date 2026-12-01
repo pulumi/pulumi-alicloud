@@ -64,12 +64,14 @@ namespace Pulumi.AliCloud.CS.Inputs
         /// Number of additional nodes. You have to specify one of surge, surge_percentage.
         /// </summary>
         [Input("surge")]
+        [Obsolete(@"Field 'surge' has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.")]
         public Input<int>? Surge { get; set; }
 
         /// <summary>
         /// Proportion of additional nodes. You have to specify one of surge, surge_percentage.
         /// </summary>
         [Input("surgePercentage")]
+        [Obsolete(@"Field 'surge_percentage' has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.")]
         public Input<int>? SurgePercentage { get; set; }
 
         public NodePoolManagementArgs()

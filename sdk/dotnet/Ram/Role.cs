@@ -103,6 +103,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead.
         /// </summary>
         [Output("document")]
+        [Obsolete(@"Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.")]
         public Output<string> Document { get; private set; } = null!;
 
         /// <summary>
@@ -121,12 +122,14 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Name` has been deprecated from provider version 1.252.0. New field `RoleName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
         /// Field `RamUsers` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Output("ramUsers")]
+        [Obsolete(@"Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public Output<ImmutableArray<string>> RamUsers { get; private set; } = null!;
 
         /// <summary>
@@ -145,6 +148,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Services` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Output("services")]
+        [Obsolete(@"Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public Output<ImmutableArray<string>> Services { get; private set; } = null!;
 
         /// <summary>
@@ -157,6 +161,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Output("version")]
+        [Obsolete(@"Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public Output<string?> Version { get; private set; } = null!;
 
 
@@ -221,6 +226,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead.
         /// </summary>
         [Input("document")]
+        [Obsolete(@"Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
@@ -239,6 +245,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Name` has been deprecated from provider version 1.252.0. New field `RoleName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("ramUsers")]
@@ -289,6 +296,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Input("version")]
+        [Obsolete(@"Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public Input<string>? Version { get; set; }
 
         public RoleArgs()
@@ -327,6 +335,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Document` has been deprecated from provider version 1.252.0. New field `AssumeRolePolicyDocument` instead.
         /// </summary>
         [Input("document")]
+        [Obsolete(@"Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
@@ -345,6 +354,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Name` has been deprecated from provider version 1.252.0. New field `RoleName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("ramUsers")]
@@ -401,6 +411,7 @@ namespace Pulumi.AliCloud.Ram
         /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
         /// </summary>
         [Input("version")]
+        [Obsolete(@"Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.")]
         public Input<string>? Version { get; set; }
 
         public RoleState()

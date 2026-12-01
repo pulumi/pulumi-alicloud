@@ -168,6 +168,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1 New field `LoadBalancerName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'load_balancer_name' instead")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -206,6 +207,7 @@ namespace Pulumi.AliCloud.Slb
         /// &gt; **NOTE:** This parameter `InstanceChargeType` is only valid for China sites and only if the `PaymentType` value is `PayAsYouGo`.
         /// </summary>
         [Output("specification")]
+        [Obsolete(@"Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead")]
         public Output<string> Specification { get; private set; } = null!;
 
         /// <summary>
@@ -354,6 +356,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1 New field `LoadBalancerName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'load_balancer_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -392,6 +395,7 @@ namespace Pulumi.AliCloud.Slb
         /// &gt; **NOTE:** This parameter `InstanceChargeType` is only valid for China sites and only if the `PaymentType` value is `PayAsYouGo`.
         /// </summary>
         [Input("specification")]
+        [Obsolete(@"Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead")]
         public Input<string>? Specification { get; set; }
 
         /// <summary>
@@ -508,6 +512,7 @@ namespace Pulumi.AliCloud.Slb
         /// Field `Name` has been deprecated from provider version 1.123.1 New field `LoadBalancerName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'load_balancer_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -546,6 +551,7 @@ namespace Pulumi.AliCloud.Slb
         /// &gt; **NOTE:** This parameter `InstanceChargeType` is only valid for China sites and only if the `PaymentType` value is `PayAsYouGo`.
         /// </summary>
         [Input("specification")]
+        [Obsolete(@"Field 'specification' has been deprecated from provider version 1.123.1. New field 'load_balancer_spec' instead")]
         public Input<string>? Specification { get; set; }
 
         /// <summary>

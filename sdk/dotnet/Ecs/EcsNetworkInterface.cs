@@ -148,6 +148,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `NetworkInterfaceName` instead
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -172,6 +173,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
         /// </summary>
         [Output("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Output<string> PrivateIp { get; private set; } = null!;
 
         /// <summary>
@@ -184,12 +186,14 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIps` has been deprecated from provider version 1.123.1. New field `PrivateIpAddresses` instead
         /// </summary>
         [Output("privateIps")]
+        [Obsolete(@"Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead")]
         public Output<ImmutableArray<string>> PrivateIps { get; private set; } = null!;
 
         /// <summary>
         /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead
         /// </summary>
         [Output("privateIpsCount")]
+        [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
         public Output<int> PrivateIpsCount { get; private set; } = null!;
 
         /// <summary>
@@ -220,6 +224,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `SecurityGroups` has been deprecated from provider version 1.123.1. New field `SecurityGroupIds` instead. **NOTE:** Either `SecurityGroupIds` or `SecurityGroups` must be set with valid security group IDs.
         /// </summary>
         [Output("securityGroups")]
+        [Obsolete(@"Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead")]
         public Output<ImmutableArray<string>> SecurityGroups { get; private set; } = null!;
 
         /// <summary>
@@ -350,6 +355,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `NetworkInterfaceName` instead
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -374,6 +380,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
         /// </summary>
         [Input("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Input<string>? PrivateIp { get; set; }
 
         [Input("privateIpAddresses")]
@@ -405,6 +412,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead
         /// </summary>
         [Input("privateIpsCount")]
+        [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
         public Input<int>? PrivateIpsCount { get; set; }
 
         /// <summary>
@@ -546,6 +554,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `Name` has been deprecated from provider version 1.123.1. New field `NetworkInterfaceName` instead
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -570,6 +579,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIp` has been deprecated from provider version 1.123.1. New field `PrimaryIpAddress` instead
         /// </summary>
         [Input("privateIp")]
+        [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Input<string>? PrivateIp { get; set; }
 
         [Input("privateIpAddresses")]
@@ -601,6 +611,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Field `PrivateIpsCount` has been deprecated from provider version 1.123.1. New field `SecondaryPrivateIpAddressCount` instead
         /// </summary>
         [Input("privateIpsCount")]
+        [Obsolete(@"Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead")]
         public Input<int>? PrivateIpsCount { get; set; }
 
         /// <summary>

@@ -93,6 +93,7 @@ namespace Pulumi.AliCloud.Ddos
         /// Field `ResourceGroupId` has been deprecated from provider version 1.259.0.
         /// </summary>
         [Output("resourceGroupId")]
+        [Obsolete(@"Field `ResourceGroupId` has been deprecated from provider version 1.259.0.")]
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
@@ -169,6 +170,7 @@ namespace Pulumi.AliCloud.Ddos
         /// Field `ResourceGroupId` has been deprecated from provider version 1.259.0.
         /// </summary>
         [Input("resourceGroupId")]
+        [Obsolete(@"Field `ResourceGroupId` has been deprecated from provider version 1.259.0.")]
         public Input<string>? ResourceGroupId { get; set; }
 
         public BgpIpArgs()
@@ -201,6 +203,7 @@ namespace Pulumi.AliCloud.Ddos
         /// Field `ResourceGroupId` has been deprecated from provider version 1.259.0.
         /// </summary>
         [Input("resourceGroupId")]
+        [Obsolete(@"Field `ResourceGroupId` has been deprecated from provider version 1.259.0.")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>

@@ -139,6 +139,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.137.0 and using `MultiZone` instead.
         /// </summary>
         [Input("multi")]
+        [Obsolete(@"It has been deprecated from version 1.137.0 and using `MultiZone` instead.")]
         public bool? Multi { get; set; }
 
         /// <summary>
@@ -195,6 +196,7 @@ namespace Pulumi.AliCloud.Rds
         /// It has been deprecated from version 1.137.0 and using `MultiZone` instead.
         /// </summary>
         [Input("multi")]
+        [Obsolete(@"It has been deprecated from version 1.137.0 and using `MultiZone` instead.")]
         public Input<bool>? Multi { get; set; }
 
         /// <summary>
@@ -232,6 +234,7 @@ namespace Pulumi.AliCloud.Rds
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;
+        [Obsolete(@"It has been deprecated from version 1.137.0 and using `MultiZone` instead.")]
         public readonly bool? Multi;
         public readonly bool? MultiZone;
         public readonly string? OutputFile;
@@ -271,7 +274,9 @@ namespace Pulumi.AliCloud.Rds
             Id = id;
             Ids = ids;
             InstanceChargeType = instanceChargeType;
+#pragma warning disable CS0618
             Multi = multi;
+#pragma warning restore CS0618
             MultiZone = multiZone;
             OutputFile = outputFile;
             Zones = zones;

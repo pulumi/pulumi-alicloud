@@ -103,6 +103,7 @@ namespace Pulumi.AliCloud.Ebs
         /// . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
         /// </summary>
         [Output("groupName")]
+        [Obsolete(@"Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.")]
         public Output<string> GroupName { get; private set; } = null!;
 
         /// <summary>
@@ -263,6 +264,7 @@ namespace Pulumi.AliCloud.Ebs
         /// . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
         /// </summary>
         [Input("groupName")]
+        [Obsolete(@"Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.")]
         public Input<string>? GroupName { get; set; }
 
         /// <summary>
@@ -397,6 +399,7 @@ namespace Pulumi.AliCloud.Ebs
         /// . Field 'group_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_group_name' instead.
         /// </summary>
         [Input("groupName")]
+        [Obsolete(@"Field 'group_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_group_name' instead.")]
         public Input<string>? GroupName { get; set; }
 
         /// <summary>

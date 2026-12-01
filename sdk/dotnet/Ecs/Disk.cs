@@ -65,6 +65,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The Zone to create the disk in.
         /// </summary>
         [Output("availabilityZone")]
+        [Obsolete(@"Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         [Output("burstingEnabled")]
@@ -107,6 +108,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Indicates whether to apply a created automatic snapshot policy to the disk. Default value: false.
         /// </summary>
         [Output("enableAutoSnapshot")]
+        [Obsolete(@"This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.")]
         public Output<bool> EnableAutoSnapshot { get; private set; } = null!;
 
         [Output("encryptAlgorithm")]
@@ -134,6 +136,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Name of the ECS disk. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.122.0. New field `DiskName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         [Output("paymentType")]
@@ -250,6 +253,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The Zone to create the disk in.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead")]
         public Input<string>? AvailabilityZone { get; set; }
 
         [Input("burstingEnabled")]
@@ -289,6 +293,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Indicates whether to apply a created automatic snapshot policy to the disk. Default value: false.
         /// </summary>
         [Input("enableAutoSnapshot")]
+        [Obsolete(@"This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.")]
         public Input<bool>? EnableAutoSnapshot { get; set; }
 
         [Input("encryptAlgorithm")]
@@ -316,6 +321,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Name of the ECS disk. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.122.0. New field `DiskName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("paymentType")]
@@ -391,6 +397,7 @@ namespace Pulumi.AliCloud.Ecs
         /// The Zone to create the disk in.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field `AvailabilityZone` has been deprecated from provider version 1.122.0. New field `ZoneId` instead")]
         public Input<string>? AvailabilityZone { get; set; }
 
         [Input("burstingEnabled")]
@@ -433,6 +440,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Indicates whether to apply a created automatic snapshot policy to the disk. Default value: false.
         /// </summary>
         [Input("enableAutoSnapshot")]
+        [Obsolete(@"This field is deprecated. The automatic snapshot policy feature is enabled by default for a cloud disk after it is created. To use the automatic snapshot policy, apply one to the cloud disk.")]
         public Input<bool>? EnableAutoSnapshot { get; set; }
 
         [Input("encryptAlgorithm")]
@@ -460,6 +468,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Name of the ECS disk. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.122.0. New field `DiskName` instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("paymentType")]

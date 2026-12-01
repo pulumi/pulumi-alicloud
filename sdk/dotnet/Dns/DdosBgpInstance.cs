@@ -98,6 +98,7 @@ namespace Pulumi.AliCloud.Dns
         /// Field `Name` has been deprecated from provider version 1.259.0. New field `InstanceName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.259.0. New field `InstanceName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -218,6 +219,7 @@ namespace Pulumi.AliCloud.Dns
         /// Field `Name` has been deprecated from provider version 1.259.0. New field `InstanceName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.259.0. New field `InstanceName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -300,6 +302,7 @@ namespace Pulumi.AliCloud.Dns
         /// Field `Name` has been deprecated from provider version 1.259.0. New field `InstanceName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.259.0. New field `InstanceName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

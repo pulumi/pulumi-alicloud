@@ -392,6 +392,7 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string? AssociatedInstanceId;
         public readonly string? AssociatedInstanceType;
         public readonly bool? DryRun;
+        [Obsolete(@"Field 'eips' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'addresses' instead.")]
         public readonly ImmutableArray<Outputs.GetEipAddressesEipResult> Eips;
         public readonly bool? EnableDetails;
         /// <summary>
@@ -401,6 +402,7 @@ namespace Pulumi.AliCloud.Ecs
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IncludeReservationData;
         public readonly string? IpAddress;
+        [Obsolete(@"Field 'ip_addresses' has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute 'ip_address' instead.")]
         public readonly ImmutableArray<string> IpAddresses;
         public readonly string? Isp;
         public readonly string? LockReason;
@@ -464,13 +466,17 @@ namespace Pulumi.AliCloud.Ecs
             AssociatedInstanceId = associatedInstanceId;
             AssociatedInstanceType = associatedInstanceType;
             DryRun = dryRun;
+#pragma warning disable CS0618
             Eips = eips;
+#pragma warning restore CS0618
             EnableDetails = enableDetails;
             Id = id;
             Ids = ids;
             IncludeReservationData = includeReservationData;
             IpAddress = ipAddress;
+#pragma warning disable CS0618
             IpAddresses = ipAddresses;
+#pragma warning restore CS0618
             Isp = isp;
             LockReason = lockReason;
             NameRegex = nameRegex;

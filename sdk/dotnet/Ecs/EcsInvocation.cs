@@ -176,6 +176,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Specifies whether to periodically run the command. Default value: `False`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `RepeatMode` to `Period` and specify `Frequency` instead. Existing configurations in which `Timed` is set to `True` together with `Frequency` are not affected because the command runs periodically as long as `Frequency` is specified.
         /// </summary>
         [Output("timed")]
+        [Obsolete(@"Field `Timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `RepeatMode` to `Period` and specify `Frequency`.")]
         public Output<bool> Timed { get; private set; } = null!;
 
         /// <summary>
@@ -288,6 +289,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Specifies whether to periodically run the command. Default value: `False`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `RepeatMode` to `Period` and specify `Frequency` instead. Existing configurations in which `Timed` is set to `True` together with `Frequency` are not affected because the command runs periodically as long as `Frequency` is specified.
         /// </summary>
         [Input("timed")]
+        [Obsolete(@"Field `Timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `RepeatMode` to `Period` and specify `Frequency`.")]
         public Input<bool>? Timed { get; set; }
 
         /// <summary>
@@ -368,6 +370,7 @@ namespace Pulumi.AliCloud.Ecs
         /// Specifies whether to periodically run the command. Default value: `False`. **NOTE:** This parameter has been deprecated by the ECS API and no longer takes effect. To run a command periodically, set `RepeatMode` to `Period` and specify `Frequency` instead. Existing configurations in which `Timed` is set to `True` together with `Frequency` are not affected because the command runs periodically as long as `Frequency` is specified.
         /// </summary>
         [Input("timed")]
+        [Obsolete(@"Field `Timed` has been deprecated because it is deprecated in the ECS API and takes no effect. To run a command periodically, set `RepeatMode` to `Period` and specify `Frequency`.")]
         public Input<bool>? Timed { get; set; }
 
         /// <summary>

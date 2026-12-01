@@ -101,6 +101,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -113,6 +114,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
         /// </summary>
         [Output("type")]
+        [Obsolete(@"Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.")]
         public Output<string> Type { get; private set; } = null!;
 
 
@@ -195,12 +197,14 @@ namespace Pulumi.AliCloud.Nas
         /// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.")]
         public Input<string>? Type { get; set; }
 
         public AccessGroupArgs()
@@ -251,6 +255,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -263,6 +268,7 @@ namespace Pulumi.AliCloud.Nas
         /// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.")]
         public Input<string>? Type { get; set; }
 
         public AccessGroupState()

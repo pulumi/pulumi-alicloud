@@ -115,6 +115,7 @@ namespace Pulumi.AliCloud.Slb
         /// Default to false and only output `Id` in the `Zones` block. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
+        [Obsolete(@"The parameter EnableDetails has been deprecated from version v1.154.0+")]
         public bool? EnableDetails { get; set; }
 
         /// <summary>
@@ -162,6 +163,7 @@ namespace Pulumi.AliCloud.Slb
         /// Default to false and only output `Id` in the `Zones` block. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
+        [Obsolete(@"The parameter EnableDetails has been deprecated from version v1.154.0+")]
         public Input<bool>? EnableDetails { get; set; }
 
         /// <summary>
@@ -194,6 +196,7 @@ namespace Pulumi.AliCloud.Slb
     {
         public readonly string? AvailableSlbAddressIpVersion;
         public readonly string? AvailableSlbAddressType;
+        [Obsolete(@"The parameter EnableDetails has been deprecated from version v1.154.0+")]
         public readonly bool? EnableDetails;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -239,7 +242,9 @@ namespace Pulumi.AliCloud.Slb
         {
             AvailableSlbAddressIpVersion = availableSlbAddressIpVersion;
             AvailableSlbAddressType = availableSlbAddressType;
+#pragma warning disable CS0618
             EnableDetails = enableDetails;
+#pragma warning restore CS0618
             Id = id;
             Ids = ids;
             MasterZoneId = masterZoneId;

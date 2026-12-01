@@ -415,6 +415,7 @@ namespace Pulumi.AliCloud.Alb
         /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
         /// </summary>
         [Input("loadBalancerBussinessStatus")]
+        [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.")]
         public string? LoadBalancerBussinessStatus { get; set; }
 
         [Input("loadBalancerIds")]
@@ -537,6 +538,7 @@ namespace Pulumi.AliCloud.Alb
         /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
         /// </summary>
         [Input("loadBalancerBussinessStatus")]
+        [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.")]
         public Input<string>? LoadBalancerBussinessStatus { get; set; }
 
         [Input("loadBalancerIds")]
@@ -648,6 +650,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// (Deprecated since v1.142.0) Load Balancing of the Service Status. **NOTE:** Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
         /// </summary>
+        [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.")]
         public readonly string? LoadBalancerBussinessStatus;
         public readonly ImmutableArray<string> LoadBalancerIds;
         /// <summary>
@@ -726,7 +729,9 @@ namespace Pulumi.AliCloud.Alb
             Id = id;
             Ids = ids;
             LoadBalancerBusinessStatus = loadBalancerBusinessStatus;
+#pragma warning disable CS0618
             LoadBalancerBussinessStatus = loadBalancerBussinessStatus;
+#pragma warning restore CS0618
             LoadBalancerIds = loadBalancerIds;
             LoadBalancerName = loadBalancerName;
             NameRegex = nameRegex;

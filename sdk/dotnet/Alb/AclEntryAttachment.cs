@@ -122,6 +122,7 @@ namespace Pulumi.AliCloud.Alb
         /// The CIDR block of the ACL entry. Exactly one of `Entry` and `Entries` must be specified. Field `Entry` has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field `Entries`.
         /// </summary>
         [Output("entry")]
+        [Obsolete(@"Field 'entry' has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field 'entries'.")]
         public Output<string?> Entry { get; private set; } = null!;
 
         /// <summary>
@@ -204,6 +205,7 @@ namespace Pulumi.AliCloud.Alb
         /// The CIDR block of the ACL entry. Exactly one of `Entry` and `Entries` must be specified. Field `Entry` has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field `Entries`.
         /// </summary>
         [Input("entry")]
+        [Obsolete(@"Field 'entry' has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field 'entries'.")]
         public Input<string>? Entry { get; set; }
 
         public AclEntryAttachmentArgs()
@@ -242,6 +244,7 @@ namespace Pulumi.AliCloud.Alb
         /// The CIDR block of the ACL entry. Exactly one of `Entry` and `Entries` must be specified. Field `Entry` has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field `Entries`.
         /// </summary>
         [Input("entry")]
+        [Obsolete(@"Field 'entry' has been deprecated from provider version 1.292.0 and it will be removed in the future version. Please use the new field 'entries'.")]
         public Input<string>? Entry { get; set; }
 
         /// <summary>

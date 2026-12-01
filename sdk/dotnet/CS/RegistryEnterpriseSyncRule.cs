@@ -143,6 +143,7 @@ namespace Pulumi.AliCloud.CS
         /// Field `Name` has been deprecated from provider version 1.240.0. New field `SyncRuleName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.240.0. New field `SyncRuleName` instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -173,6 +174,7 @@ namespace Pulumi.AliCloud.CS
         /// (Deprecated since v1.240.0) Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.
         /// </summary>
         [Output("ruleId")]
+        [Obsolete(@"Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.")]
         public Output<string> RuleId { get; private set; } = null!;
 
         /// <summary>
@@ -296,6 +298,7 @@ namespace Pulumi.AliCloud.CS
         /// Field `Name` has been deprecated from provider version 1.240.0. New field `SyncRuleName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.240.0. New field `SyncRuleName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -393,6 +396,7 @@ namespace Pulumi.AliCloud.CS
         /// Field `Name` has been deprecated from provider version 1.240.0. New field `SyncRuleName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field `Name` has been deprecated from provider version 1.240.0. New field `SyncRuleName` instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
@@ -423,6 +427,7 @@ namespace Pulumi.AliCloud.CS
         /// (Deprecated since v1.240.0) Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.
         /// </summary>
         [Input("ruleId")]
+        [Obsolete(@"Field `RuleId` has been deprecated from provider version 1.240.0. New field `RepoSyncRuleId` instead.")]
         public Input<string>? RuleId { get; set; }
 
         /// <summary>

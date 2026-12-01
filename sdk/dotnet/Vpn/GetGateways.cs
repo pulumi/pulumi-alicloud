@@ -322,6 +322,7 @@ namespace Pulumi.AliCloud.Vpn
         /// Indicates whether the IPsec-VPN feature is enabled.
         /// </summary>
         [Input("enableIpsec")]
+        [Obsolete(@"Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.")]
         public bool? EnableIpsec { get; set; }
 
         /// <summary>
@@ -396,6 +397,7 @@ namespace Pulumi.AliCloud.Vpn
         /// Indicates whether the IPsec-VPN feature is enabled.
         /// </summary>
         [Input("enableIpsec")]
+        [Obsolete(@"Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.")]
         public Input<bool>? EnableIpsec { get; set; }
 
         /// <summary>
@@ -469,6 +471,7 @@ namespace Pulumi.AliCloud.Vpn
         /// <summary>
         /// Whether the ipsec function is enabled.
         /// </summary>
+        [Obsolete(@"Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.")]
         public readonly bool? EnableIpsec;
         public readonly string? GatewayType;
         /// <summary>
@@ -532,7 +535,9 @@ namespace Pulumi.AliCloud.Vpn
             string? vpcId)
         {
             BusinessStatus = businessStatus;
+#pragma warning disable CS0618
             EnableIpsec = enableIpsec;
+#pragma warning restore CS0618
             GatewayType = gatewayType;
             Gateways = gateways;
             Id = id;

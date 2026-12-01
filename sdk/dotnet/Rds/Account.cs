@@ -110,12 +110,14 @@ namespace Pulumi.AliCloud.Rds
         /// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         /// </summary>
         [Output("description")]
+        [Obsolete(@"Field 'description' has been deprecated from provider version 1.120.0. New field 'account_description' instead.")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
         /// The Id of instance in which account belongs.
         /// </summary>
         [Output("instanceId")]
+        [Obsolete(@"Field 'instance_id' has been deprecated from provider version 1.120.0. New field 'db_instance_id' instead.")]
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
@@ -134,12 +136,14 @@ namespace Pulumi.AliCloud.Rds
         /// Operation account requiring a uniqueness check. It may consist of lower case letters, numbers, and underlines, and must start with a letter and have no more than 16 characters.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'account_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
         /// Operation password. It may consist of letters, digits, or underlines, with a length of 6 to 32 characters. You have to specify one of `Password` and `KmsEncryptedPassword` fields.
         /// </summary>
         [Output("password")]
+        [Obsolete(@"Field 'password' has been deprecated from provider version 1.120.0. New field 'account_password' instead.")]
         public Output<string?> Password { get; private set; } = null!;
 
         [Output("resetPermissionFlag")]
@@ -156,6 +160,7 @@ namespace Pulumi.AliCloud.Rds
         /// Default to Normal.
         /// </summary>
         [Output("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
         public Output<string> Type { get; private set; } = null!;
 
 
@@ -260,12 +265,14 @@ namespace Pulumi.AliCloud.Rds
         /// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"Field 'description' has been deprecated from provider version 1.120.0. New field 'account_description' instead.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
         /// The Id of instance in which account belongs.
         /// </summary>
         [Input("instanceId")]
+        [Obsolete(@"Field 'instance_id' has been deprecated from provider version 1.120.0. New field 'db_instance_id' instead.")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
@@ -290,6 +297,7 @@ namespace Pulumi.AliCloud.Rds
         /// Operation account requiring a uniqueness check. It may consist of lower case letters, numbers, and underlines, and must start with a letter and have no more than 16 characters.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'account_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("password")]
@@ -323,6 +331,7 @@ namespace Pulumi.AliCloud.Rds
         /// Default to Normal.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
         public Input<string>? Type { get; set; }
 
         public AccountArgs()
@@ -383,12 +392,14 @@ namespace Pulumi.AliCloud.Rds
         /// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
         /// </summary>
         [Input("description")]
+        [Obsolete(@"Field 'description' has been deprecated from provider version 1.120.0. New field 'account_description' instead.")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
         /// The Id of instance in which account belongs.
         /// </summary>
         [Input("instanceId")]
+        [Obsolete(@"Field 'instance_id' has been deprecated from provider version 1.120.0. New field 'db_instance_id' instead.")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
@@ -413,6 +424,7 @@ namespace Pulumi.AliCloud.Rds
         /// Operation account requiring a uniqueness check. It may consist of lower case letters, numbers, and underlines, and must start with a letter and have no more than 16 characters.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.120.0. New field 'account_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("password")]
@@ -446,6 +458,7 @@ namespace Pulumi.AliCloud.Rds
         /// Default to Normal.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"Field 'type' has been deprecated from provider version 1.120.0. New field 'account_type' instead.")]
         public Input<string>? Type { get; set; }
 
         public AccountState()

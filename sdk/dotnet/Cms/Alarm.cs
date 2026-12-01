@@ -145,6 +145,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.
         /// </summary>
         [Output("dimensions")]
+        [Obsolete(@"Field `Dimensions` has been deprecated from provider version 1.173.0. New field `MetricDimensions` instead.")]
         public Output<ImmutableDictionary<string, string>> Dimensions { get; private set; } = null!;
 
         /// <summary>
@@ -165,6 +166,7 @@ namespace Pulumi.AliCloud.Cms
         /// &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
         /// </summary>
         [Output("endTime")]
+        [Obsolete(@"Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Output<int?> EndTime { get; private set; } = null!;
 
         /// <summary>
@@ -232,6 +234,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
         /// </summary>
         [Output("startTime")]
+        [Obsolete(@"Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Output<int?> StartTime { get; private set; } = null!;
 
         /// <summary>
@@ -353,6 +356,7 @@ namespace Pulumi.AliCloud.Cms
         /// &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
         /// </summary>
         [Input("endTime")]
+        [Obsolete(@"Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Input<int>? EndTime { get; set; }
 
         /// <summary>
@@ -426,6 +430,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
         /// </summary>
         [Input("startTime")]
+        [Obsolete(@"Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Input<int>? StartTime { get; set; }
 
         [Input("tags")]
@@ -515,6 +520,7 @@ namespace Pulumi.AliCloud.Cms
         /// &gt; **NOTE:** Each resource supports the creation of one of the following three levels.
         /// </summary>
         [Input("endTime")]
+        [Obsolete(@"Field `EndTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Input<int>? EndTime { get; set; }
 
         /// <summary>
@@ -588,6 +594,7 @@ namespace Pulumi.AliCloud.Cms
         /// Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.
         /// </summary>
         [Input("startTime")]
+        [Obsolete(@"Field `StartTime` has been deprecated from provider version 1.50.0. New field `EffectiveInterval` instead.")]
         public Input<int>? StartTime { get; set; }
 
         /// <summary>

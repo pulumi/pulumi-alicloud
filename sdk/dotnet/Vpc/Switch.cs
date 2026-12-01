@@ -149,6 +149,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `AvailabilityZone` has been deprecated from provider version 1.119.0. New field `ZoneId` instead.
         /// </summary>
         [Output("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.")]
         public Output<string> AvailabilityZone { get; private set; } = null!;
 
         /// <summary>
@@ -200,6 +201,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.119.0. New field `VswitchName` instead.
         /// </summary>
         [Output("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
@@ -290,6 +292,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `AvailabilityZone` has been deprecated from provider version 1.119.0. New field `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -329,6 +332,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.119.0. New field `VswitchName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.")]
         public Input<string>? Name { get; set; }
 
         [Input("tags")]
@@ -381,6 +385,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `AvailabilityZone` has been deprecated from provider version 1.119.0. New field `ZoneId` instead.
         /// </summary>
         [Input("availabilityZone")]
+        [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.")]
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
@@ -432,6 +437,7 @@ namespace Pulumi.AliCloud.Vpc
         /// Field `Name` has been deprecated from provider version 1.119.0. New field `VswitchName` instead.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Field 'name' has been deprecated from provider version 1.119.0. New field 'vswitch_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>

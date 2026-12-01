@@ -52,15 +52,19 @@ namespace Pulumi.AliCloud
         public Output<string?> EcsRoleName { get; private set; } = null!;
 
         [Output("fc")]
+        [Obsolete(@"Field 'fc' has been deprecated from provider version 1.28.0. New field 'fc' which in nested endpoints instead.")]
         public Output<string?> Fc { get; private set; } = null!;
 
         [Output("logEndpoint")]
+        [Obsolete(@"Field 'log_endpoint' has been deprecated from provider version 1.28.0. New field 'log' which in nested endpoints instead.")]
         public Output<string?> LogEndpoint { get; private set; } = null!;
 
         [Output("mnsEndpoint")]
+        [Obsolete(@"Field 'mns_endpoint' has been deprecated from provider version 1.28.0. New field 'mns' which in nested endpoints instead.")]
         public Output<string?> MnsEndpoint { get; private set; } = null!;
 
         [Output("otsInstanceName")]
+        [Obsolete(@"Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.")]
         public Output<string?> OtsInstanceName { get; private set; } = null!;
 
         /// <summary>
@@ -205,6 +209,7 @@ namespace Pulumi.AliCloud
         }
 
         [Input("fc")]
+        [Obsolete(@"Field 'fc' has been deprecated from provider version 1.28.0. New field 'fc' which in nested endpoints instead.")]
         public Input<string>? Fc { get; set; }
 
         /// <summary>
@@ -214,6 +219,7 @@ namespace Pulumi.AliCloud
         public Input<Inputs.ProviderFeaturesArgs>? Features { get; set; }
 
         [Input("logEndpoint")]
+        [Obsolete(@"Field 'log_endpoint' has been deprecated from provider version 1.28.0. New field 'log' which in nested endpoints instead.")]
         public Input<string>? LogEndpoint { get; set; }
 
         /// <summary>
@@ -223,9 +229,11 @@ namespace Pulumi.AliCloud
         public Input<int>? MaxRetryTimeout { get; set; }
 
         [Input("mnsEndpoint")]
+        [Obsolete(@"Field 'mns_endpoint' has been deprecated from provider version 1.28.0. New field 'mns' which in nested endpoints instead.")]
         public Input<string>? MnsEndpoint { get; set; }
 
         [Input("otsInstanceName")]
+        [Obsolete(@"Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.")]
         public Input<string>? OtsInstanceName { get; set; }
 
         /// <summary>

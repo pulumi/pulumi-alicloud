@@ -105,6 +105,7 @@ namespace Pulumi.AliCloud.Nlb
         /// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
         /// </summary>
         [Output("connectionDrain")]
+        [Obsolete(@"Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.")]
         public Output<bool> ConnectionDrain { get; private set; } = null!;
 
         /// <summary>
@@ -277,6 +278,7 @@ namespace Pulumi.AliCloud.Nlb
         /// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
         /// </summary>
         [Input("connectionDrain")]
+        [Obsolete(@"Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.")]
         public Input<bool>? ConnectionDrain { get; set; }
 
         /// <summary>
@@ -405,6 +407,7 @@ namespace Pulumi.AliCloud.Nlb
         /// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
         /// </summary>
         [Input("connectionDrain")]
+        [Obsolete(@"Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.")]
         public Input<bool>? ConnectionDrain { get; set; }
 
         /// <summary>

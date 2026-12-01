@@ -84,6 +84,7 @@ namespace Pulumi.AliCloud.Dms
         /// It has been deprecated from 1.100.0 and use `UserName` instead.
         /// </summary>
         [Output("nickName")]
+        [Obsolete(@"Field 'nick_name' has been deprecated from version 1.100.0. Use 'user_name' instead.")]
         public Output<string> NickName { get; private set; } = null!;
 
         /// <summary>
@@ -184,6 +185,7 @@ namespace Pulumi.AliCloud.Dms
         /// It has been deprecated from 1.100.0 and use `UserName` instead.
         /// </summary>
         [Input("nickName")]
+        [Obsolete(@"Field 'nick_name' has been deprecated from version 1.100.0. Use 'user_name' instead.")]
         public Input<string>? NickName { get; set; }
 
         [Input("roleNames")]
@@ -252,6 +254,7 @@ namespace Pulumi.AliCloud.Dms
         /// It has been deprecated from 1.100.0 and use `UserName` instead.
         /// </summary>
         [Input("nickName")]
+        [Obsolete(@"Field 'nick_name' has been deprecated from version 1.100.0. Use 'user_name' instead.")]
         public Input<string>? NickName { get; set; }
 
         [Input("roleNames")]

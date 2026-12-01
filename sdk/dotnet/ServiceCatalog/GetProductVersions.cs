@@ -212,6 +212,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// A list of Product Version Entries. Each element contains the following attributes:
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductVersionsProductVersionResult> ProductVersions;
+        [Obsolete(@"Field 'versions' has been deprecated from provider version 1.197.0.")]
         public readonly ImmutableArray<Outputs.GetProductVersionsVersionResult> Versions;
 
         [OutputConstructor]
@@ -242,7 +243,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
             OutputFile = outputFile;
             ProductId = productId;
             ProductVersions = productVersions;
+#pragma warning disable CS0618
             Versions = versions;
+#pragma warning restore CS0618
         }
     }
 }

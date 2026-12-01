@@ -260,6 +260,7 @@ namespace Pulumi.AliCloud.SelectDB
         /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.
         /// </summary>
         [Output("upgradedEngineMinorVersion")]
+        [Obsolete(@"Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.")]
         public Output<string> UpgradedEngineMinorVersion { get; private set; } = null!;
 
         /// <summary>
@@ -424,6 +425,7 @@ namespace Pulumi.AliCloud.SelectDB
         /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.
         /// </summary>
         [Input("upgradedEngineMinorVersion")]
+        [Obsolete(@"Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.")]
         public Input<string>? UpgradedEngineMinorVersion { get; set; }
 
         /// <summary>
@@ -672,6 +674,7 @@ namespace Pulumi.AliCloud.SelectDB
         /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.
         /// </summary>
         [Input("upgradedEngineMinorVersion")]
+        [Obsolete(@"Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.")]
         public Input<string>? UpgradedEngineMinorVersion { get; set; }
 
         /// <summary>

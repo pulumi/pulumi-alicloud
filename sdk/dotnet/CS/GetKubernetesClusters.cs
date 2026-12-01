@@ -148,6 +148,7 @@ namespace Pulumi.AliCloud.CS
         /// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/k8s`, then it will be named with `~/.kube/k8s-clusterID-kubeconfig`. From version 1.243.0, KubeConfig will not export KubeConfig if this field is not set. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Input("kubeConfigFilePrefix")]
+        [Obsolete(@"Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public string? KubeConfigFilePrefix { get; set; }
 
         /// <summary>
@@ -192,6 +193,7 @@ namespace Pulumi.AliCloud.CS
         /// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/k8s`, then it will be named with `~/.kube/k8s-clusterID-kubeconfig`. From version 1.243.0, KubeConfig will not export KubeConfig if this field is not set. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Input("kubeConfigFilePrefix")]
+        [Obsolete(@"Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Input<string>? KubeConfigFilePrefix { get; set; }
 
         /// <summary>
@@ -229,6 +231,7 @@ namespace Pulumi.AliCloud.CS
         /// A list of matched Kubernetes clusters' ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
+        [Obsolete(@"Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public readonly string? KubeConfigFilePrefix;
         public readonly string? NameRegex;
         /// <summary>
@@ -259,7 +262,9 @@ namespace Pulumi.AliCloud.CS
             EnableDetails = enableDetails;
             Id = id;
             Ids = ids;
+#pragma warning disable CS0618
             KubeConfigFilePrefix = kubeConfigFilePrefix;
+#pragma warning restore CS0618
             NameRegex = nameRegex;
             Names = names;
             OutputFile = outputFile;

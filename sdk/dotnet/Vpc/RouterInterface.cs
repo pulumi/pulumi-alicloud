@@ -65,6 +65,7 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0.
         /// </summary>
         [Output("accessPointId")]
+        [Obsolete(@"Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.")]
         public Output<string> AccessPointId { get; private set; } = null!;
 
         /// <summary>
@@ -102,18 +103,21 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0.
         /// </summary>
         [Output("oppositeAccessPointId")]
+        [Obsolete(@"Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.")]
         public Output<string?> OppositeAccessPointId { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
         /// </summary>
         [Output("oppositeInterfaceId")]
+        [Obsolete(@"Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.")]
         public Output<string> OppositeInterfaceId { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
         /// </summary>
         [Output("oppositeInterfaceOwnerId")]
+        [Obsolete(@"Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.")]
         public Output<string> OppositeInterfaceOwnerId { get; private set; } = null!;
 
         /// <summary>
@@ -126,12 +130,14 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
         /// </summary>
         [Output("oppositeRouterId")]
+        [Obsolete(@"Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.")]
         public Output<string> OppositeRouterId { get; private set; } = null!;
 
         /// <summary>
         /// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
         /// </summary>
         [Output("oppositeRouterType")]
+        [Obsolete(@"Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.")]
         public Output<string> OppositeRouterType { get; private set; } = null!;
 
         /// <summary>
@@ -246,6 +252,7 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0.
         /// </summary>
         [Input("oppositeAccessPointId")]
+        [Obsolete(@"Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.")]
         public Input<string>? OppositeAccessPointId { get; set; }
 
         /// <summary>
@@ -297,6 +304,7 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0.
         /// </summary>
         [Input("accessPointId")]
+        [Obsolete(@"Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.")]
         public Input<string>? AccessPointId { get; set; }
 
         /// <summary>
@@ -334,18 +342,21 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0.
         /// </summary>
         [Input("oppositeAccessPointId")]
+        [Obsolete(@"Attribute 'opposite_access_point_id' has been deprecated from version 1.11.0.")]
         public Input<string>? OppositeAccessPointId { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
         /// </summary>
         [Input("oppositeInterfaceId")]
+        [Obsolete(@"Attribute 'opposite_interface_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.")]
         public Input<string>? OppositeInterfaceId { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_id' instead.
         /// </summary>
         [Input("oppositeInterfaceOwnerId")]
+        [Obsolete(@"Attribute 'opposite_interface_owner_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_interface_owner_id' instead.")]
         public Input<string>? OppositeInterfaceOwnerId { get; set; }
 
         /// <summary>
@@ -358,12 +369,14 @@ namespace Pulumi.AliCloud.Vpc
         /// It has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.
         /// </summary>
         [Input("oppositeRouterId")]
+        [Obsolete(@"Attribute 'opposite_router_id' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_id' instead.")]
         public Input<string>? OppositeRouterId { get; set; }
 
         /// <summary>
         /// It has been deprecated from version 1.11.0. resource alicloud_router_interface_connection's 'opposite_router_type' instead.
         /// </summary>
         [Input("oppositeRouterType")]
+        [Obsolete(@"Attribute 'opposite_router_type' has been deprecated from version 1.11.0. Use resource alicloud_router_interface_connection's 'opposite_router_type' instead.")]
         public Input<string>? OppositeRouterType { get; set; }
 
         /// <summary>
