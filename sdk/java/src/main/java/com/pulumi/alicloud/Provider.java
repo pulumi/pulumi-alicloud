@@ -10,6 +10,7 @@ import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
 
@@ -141,6 +142,48 @@ public class Provider extends com.pulumi.resources.ProviderResource {
 
     public Output<Optional<String>> otsInstanceName() {
         return Codegen.optional(this.otsInstanceName);
+    }
+    /**
+     * PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+     *
+     */
+    @Export(name="polardbxEndpoint", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> polardbxEndpoint;
+
+    /**
+     * @return PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+     *
+     */
+    public Output<Optional<String>> polardbxEndpoint() {
+        return Codegen.optional(this.polardbxEndpoint);
+    }
+    /**
+     * Password of the database user.
+     *
+     */
+    @Export(name="polardbxPassword", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> polardbxPassword;
+
+    /**
+     * @return Password of the database user.
+     *
+     */
+    public Output<Optional<String>> polardbxPassword() {
+        return Codegen.optional(this.polardbxPassword);
+    }
+    /**
+     * PolarDB-X database user.
+     *
+     */
+    @Export(name="polardbxUsername", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> polardbxUsername;
+
+    /**
+     * @return PolarDB-X database user.
+     *
+     */
+    public Output<Optional<String>> polardbxUsername() {
+        return Codegen.optional(this.polardbxUsername);
     }
     /**
      * The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
@@ -288,6 +331,9 @@ public class Provider extends com.pulumi.resources.ProviderResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "polardbxPassword"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

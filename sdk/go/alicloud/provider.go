@@ -37,6 +37,12 @@ type Provider struct {
 	MnsEndpoint pulumi.StringPtrOutput `pulumi:"mnsEndpoint"`
 	// Deprecated: Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.
 	OtsInstanceName pulumi.StringPtrOutput `pulumi:"otsInstanceName"`
+	// PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+	PolardbxEndpoint pulumi.StringPtrOutput `pulumi:"polardbxEndpoint"`
+	// Password of the database user.
+	PolardbxPassword pulumi.StringPtrOutput `pulumi:"polardbxPassword"`
+	// PolarDB-X database user.
+	PolardbxUsername pulumi.StringPtrOutput `pulumi:"polardbxUsername"`
 	// The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
 	Profile  pulumi.StringPtrOutput `pulumi:"profile"`
 	Protocol pulumi.StringPtrOutput `pulumi:"protocol"`
@@ -77,6 +83,13 @@ func NewProvider(ctx *pulumi.Context,
 			args.Region = pulumi.StringPtr(d.(string))
 		}
 	}
+	if args.PolardbxPassword != nil {
+		args.PolardbxPassword = pulumi.ToSecret(args.PolardbxPassword).(pulumi.StringPtrInput)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"polardbxPassword",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Provider
 	err := ctx.RegisterResource("pulumi:providers:alicloud", name, args, &resource, opts...)
@@ -117,6 +130,14 @@ type providerArgs struct {
 	MnsEndpoint *string `pulumi:"mnsEndpoint"`
 	// Deprecated: Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.
 	OtsInstanceName *string `pulumi:"otsInstanceName"`
+	// PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+	PolardbxEndpoint *string `pulumi:"polardbxEndpoint"`
+	// Password of the database user.
+	PolardbxPassword *string `pulumi:"polardbxPassword"`
+	// Verify the server certificate using TLS (default true).
+	PolardbxTls *bool `pulumi:"polardbxTls"`
+	// PolarDB-X database user.
+	PolardbxUsername *string `pulumi:"polardbxUsername"`
 	// The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
 	Profile  *string `pulumi:"profile"`
 	Protocol *string `pulumi:"protocol"`
@@ -170,6 +191,14 @@ type ProviderArgs struct {
 	MnsEndpoint pulumi.StringPtrInput
 	// Deprecated: Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.
 	OtsInstanceName pulumi.StringPtrInput
+	// PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+	PolardbxEndpoint pulumi.StringPtrInput
+	// Password of the database user.
+	PolardbxPassword pulumi.StringPtrInput
+	// Verify the server certificate using TLS (default true).
+	PolardbxTls pulumi.BoolPtrInput
+	// PolarDB-X database user.
+	PolardbxUsername pulumi.StringPtrInput
 	// The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
 	Profile  pulumi.StringPtrInput
 	Protocol pulumi.StringPtrInput
@@ -298,6 +327,21 @@ func (o ProviderOutput) MnsEndpoint() pulumi.StringPtrOutput {
 // Deprecated: Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.
 func (o ProviderOutput) OtsInstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.OtsInstanceName }).(pulumi.StringPtrOutput)
+}
+
+// PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+func (o ProviderOutput) PolardbxEndpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.PolardbxEndpoint }).(pulumi.StringPtrOutput)
+}
+
+// Password of the database user.
+func (o ProviderOutput) PolardbxPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.PolardbxPassword }).(pulumi.StringPtrOutput)
+}
+
+// PolarDB-X database user.
+func (o ProviderOutput) PolardbxUsername() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.PolardbxUsername }).(pulumi.StringPtrOutput)
 }
 
 // The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.

@@ -3536,6 +3536,14 @@ _utilities.register(
  },
  {
   "pkg": "alicloud",
+  "mod": "drds/polardbxBranch",
+  "fqn": "pulumi_alicloud.drds",
+  "classes": {
+   "alicloud:drds/polardbxBranch:PolardbxBranch": "PolardbxBranch"
+  }
+ },
+ {
+  "pkg": "alicloud",
   "mod": "drds/polardbxInstance",
   "fqn": "pulumi_alicloud.drds",
   "classes": {

@@ -20,6 +20,11 @@ export type Instance = import("./instance").Instance;
 export const Instance: typeof import("./instance").Instance = null as any;
 utilities.lazyLoad(exports, ["Instance"], () => require("./instance"));
 
+export { PolardbxBranchArgs } from "./polardbxBranch";
+export type PolardbxBranch = import("./polardbxBranch").PolardbxBranch;
+export const PolardbxBranch: typeof import("./polardbxBranch").PolardbxBranch = null as any;
+utilities.lazyLoad(exports, ["PolardbxBranch"], () => require("./polardbxBranch"));
+
 export { PolardbxInstanceArgs, PolardbxInstanceState } from "./polardbxInstance";
 export type PolardbxInstance = import("./polardbxInstance").PolardbxInstance;
 export const PolardbxInstance: typeof import("./polardbxInstance").PolardbxInstance = null as any;
@@ -32,6 +37,8 @@ const _module = {
         switch (type) {
             case "alicloud:drds/instance:Instance":
                 return new Instance(name, <any>undefined, { urn })
+            case "alicloud:drds/polardbxBranch:PolardbxBranch":
+                return new PolardbxBranch(name, <any>undefined, { urn })
             case "alicloud:drds/polardbxInstance:PolardbxInstance":
                 return new PolardbxInstance(name, <any>undefined, { urn })
             default:
@@ -40,4 +47,5 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "drds/instance", _module)
+pulumi.runtime.registerResourceModule("alicloud", "drds/polardbxBranch", _module)
 pulumi.runtime.registerResourceModule("alicloud", "drds/polardbxInstance", _module)

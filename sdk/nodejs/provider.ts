@@ -65,6 +65,18 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly otsInstanceName: pulumi.Output<string | undefined>;
     /**
+     * PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+     */
+    declare public readonly polardbxEndpoint: pulumi.Output<string | undefined>;
+    /**
+     * Password of the database user.
+     */
+    declare public readonly polardbxPassword: pulumi.Output<string | undefined>;
+    /**
+     * PolarDB-X database user.
+     */
+    declare public readonly polardbxUsername: pulumi.Output<string | undefined>;
+    /**
      * The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
      */
     declare public readonly profile: pulumi.Output<string | undefined>;
@@ -123,6 +135,10 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["maxRetryTimeout"] = pulumi.output(args?.maxRetryTimeout).apply(JSON.stringify);
             resourceInputs["mnsEndpoint"] = args?.mnsEndpoint;
             resourceInputs["otsInstanceName"] = args?.otsInstanceName;
+            resourceInputs["polardbxEndpoint"] = args?.polardbxEndpoint;
+            resourceInputs["polardbxPassword"] = args?.polardbxPassword ? pulumi.secret(args.polardbxPassword) : undefined;
+            resourceInputs["polardbxTls"] = pulumi.output(args?.polardbxTls).apply(JSON.stringify);
+            resourceInputs["polardbxUsername"] = args?.polardbxUsername;
             resourceInputs["profile"] = (args?.profile) ?? utilities.getEnv("ALICLOUD_PROFILE");
             resourceInputs["protocol"] = args?.protocol;
             resourceInputs["region"] = (args?.region) ?? utilities.getEnv("ALICLOUD_REGION");
@@ -136,6 +152,8 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["sourceIp"] = args?.sourceIp;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["polardbxPassword"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(Provider.__pulumiType, name, resourceInputs, opts);
     }
 
@@ -209,6 +227,22 @@ export interface ProviderArgs {
      * @deprecated Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.
      */
     otsInstanceName?: pulumi.Input<string | undefined>;
+    /**
+     * PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+     */
+    polardbxEndpoint?: pulumi.Input<string | undefined>;
+    /**
+     * Password of the database user.
+     */
+    polardbxPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Verify the server certificate using TLS (default true).
+     */
+    polardbxTls?: pulumi.Input<boolean | undefined>;
+    /**
+     * PolarDB-X database user.
+     */
+    polardbxUsername?: pulumi.Input<string | undefined>;
     /**
      * The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
      */
