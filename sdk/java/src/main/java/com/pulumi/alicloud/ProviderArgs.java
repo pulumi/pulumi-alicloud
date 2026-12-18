@@ -256,6 +256,66 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+     *
+     */
+    @Import(name="polardbxEndpoint")
+    private @Nullable Output<String> polardbxEndpoint;
+
+    /**
+     * @return PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+     *
+     */
+    public Optional<Output<String>> polardbxEndpoint() {
+        return Optional.ofNullable(this.polardbxEndpoint);
+    }
+
+    /**
+     * Password of the database user.
+     *
+     */
+    @Import(name="polardbxPassword")
+    private @Nullable Output<String> polardbxPassword;
+
+    /**
+     * @return Password of the database user.
+     *
+     */
+    public Optional<Output<String>> polardbxPassword() {
+        return Optional.ofNullable(this.polardbxPassword);
+    }
+
+    /**
+     * Verify the server certificate using TLS (default true).
+     *
+     */
+    @Import(name="polardbxTls", json=true)
+    private @Nullable Output<Boolean> polardbxTls;
+
+    /**
+     * @return Verify the server certificate using TLS (default true).
+     *
+     */
+    public Optional<Output<Boolean>> polardbxTls() {
+        return Optional.ofNullable(this.polardbxTls);
+    }
+
+    /**
+     * PolarDB-X database user.
+     *
+     */
+    @Import(name="polardbxUsername")
+    private @Nullable Output<String> polardbxUsername;
+
+    /**
+     * @return PolarDB-X database user.
+     *
+     */
+    public Optional<Output<String>> polardbxUsername() {
+        return Optional.ofNullable(this.polardbxUsername);
+    }
+
+    /**
      * The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
      * 
      */
@@ -416,6 +476,10 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         this.maxRetryTimeout = $.maxRetryTimeout;
         this.mnsEndpoint = $.mnsEndpoint;
         this.otsInstanceName = $.otsInstanceName;
+        this.polardbxEndpoint = $.polardbxEndpoint;
+        this.polardbxPassword = $.polardbxPassword;
+        this.polardbxTls = $.polardbxTls;
+        this.polardbxUsername = $.polardbxUsername;
         this.profile = $.profile;
         this.protocol = $.protocol;
         this.region = $.region;
@@ -766,6 +830,90 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         @Deprecated
         public Builder otsInstanceName(String otsInstanceName) {
             return otsInstanceName(Output.of(otsInstanceName));
+        }
+
+        /**
+         * @param polardbxEndpoint PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxEndpoint(@Nullable Output<String> polardbxEndpoint) {
+            $.polardbxEndpoint = polardbxEndpoint;
+            return this;
+        }
+
+        /**
+         * @param polardbxEndpoint PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxEndpoint(String polardbxEndpoint) {
+            return polardbxEndpoint(Output.of(polardbxEndpoint));
+        }
+
+        /**
+         * @param polardbxPassword Password of the database user.
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxPassword(@Nullable Output<String> polardbxPassword) {
+            $.polardbxPassword = polardbxPassword;
+            return this;
+        }
+
+        /**
+         * @param polardbxPassword Password of the database user.
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxPassword(String polardbxPassword) {
+            return polardbxPassword(Output.of(polardbxPassword));
+        }
+
+        /**
+         * @param polardbxTls Verify the server certificate using TLS (default true).
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxTls(@Nullable Output<Boolean> polardbxTls) {
+            $.polardbxTls = polardbxTls;
+            return this;
+        }
+
+        /**
+         * @param polardbxTls Verify the server certificate using TLS (default true).
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxTls(Boolean polardbxTls) {
+            return polardbxTls(Output.of(polardbxTls));
+        }
+
+        /**
+         * @param polardbxUsername PolarDB-X database user.
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxUsername(@Nullable Output<String> polardbxUsername) {
+            $.polardbxUsername = polardbxUsername;
+            return this;
+        }
+
+        /**
+         * @param polardbxUsername PolarDB-X database user.
+         *
+         * @return builder
+         *
+         */
+        public Builder polardbxUsername(String polardbxUsername) {
+            return polardbxUsername(Output.of(polardbxUsername));
         }
 
         /**

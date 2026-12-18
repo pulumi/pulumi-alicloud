@@ -68,6 +68,24 @@ namespace Pulumi.AliCloud
         public Output<string?> OtsInstanceName { get; private set; } = null!;
 
         /// <summary>
+        /// PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+        /// </summary>
+        [Output("polardbxEndpoint")]
+        public Output<string?> PolardbxEndpoint { get; private set; } = null!;
+
+        /// <summary>
+        /// Password of the database user.
+        /// </summary>
+        [Output("polardbxPassword")]
+        public Output<string?> PolardbxPassword { get; private set; } = null!;
+
+        /// <summary>
+        /// PolarDB-X database user.
+        /// </summary>
+        [Output("polardbxUsername")]
+        public Output<string?> PolardbxUsername { get; private set; } = null!;
+
+        /// <summary>
         /// The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
         /// </summary>
         [Output("profile")]
@@ -133,6 +151,10 @@ namespace Pulumi.AliCloud
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "polardbxPassword",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -235,6 +257,40 @@ namespace Pulumi.AliCloud
         [Input("otsInstanceName")]
         [Obsolete(@"Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.")]
         public Input<string>? OtsInstanceName { get; set; }
+
+        /// <summary>
+        /// PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+        /// </summary>
+        [Input("polardbxEndpoint")]
+        public Input<string>? PolardbxEndpoint { get; set; }
+
+        [Input("polardbxPassword")]
+        private Input<string>? _polardbxPassword;
+
+        /// <summary>
+        /// Password of the database user.
+        /// </summary>
+        public Input<string>? PolardbxPassword
+        {
+            get => _polardbxPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _polardbxPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Verify the server certificate using TLS (default true).
+        /// </summary>
+        [Input("polardbxTls", json: true)]
+        public Input<bool>? PolardbxTls { get; set; }
+
+        /// <summary>
+        /// PolarDB-X database user.
+        /// </summary>
+        [Input("polardbxUsername")]
+        public Input<string>? PolardbxUsername { get; set; }
 
         /// <summary>
         /// The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.

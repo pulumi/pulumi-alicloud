@@ -1,0 +1,7 @@
+name: pxnative
+runtime: nodejs
+plugins:
+  providers:
+    - name: alicloud
+      version: 4.0.1-branch.0
+      path: ../bin

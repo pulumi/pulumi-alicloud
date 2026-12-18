@@ -113011,6 +113011,23 @@
                 "type": "string",
                 "deprecationMessage": "Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead."
             },
+            "polardbxEndpoint": {
+                "type": "string",
+                "description": "PolarDB-X CN host:port. Use a dedicated provider instance for database branches."
+            },
+            "polardbxPassword": {
+                "type": "string",
+                "description": "Password of the database user.",
+                "secret": true
+            },
+            "polardbxTls": {
+                "type": "boolean",
+                "description": "Verify the server certificate using TLS (default true)."
+            },
+            "polardbxUsername": {
+                "type": "string",
+                "description": "PolarDB-X database user."
+            },
             "profile": {
                 "type": "string",
                 "description": "The profile for API operations. If not set, the default profile created with `aliyun configure` will be used."
@@ -113125,6 +113142,23 @@
             "otsInstanceName": {
                 "type": "string",
                 "deprecationMessage": "Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead."
+            },
+            "polardbxEndpoint": {
+                "type": "string",
+                "description": "PolarDB-X CN host:port. Use a dedicated provider instance for database branches."
+            },
+            "polardbxPassword": {
+                "type": "string",
+                "description": "Password of the database user.",
+                "secret": true
+            },
+            "polardbxTls": {
+                "type": "boolean",
+                "description": "Verify the server certificate using TLS (default true)."
+            },
+            "polardbxUsername": {
+                "type": "string",
+                "description": "PolarDB-X database user."
             },
             "profile": {
                 "type": "string",
@@ -170674,6 +170708,108 @@
                 },
                 "type": "object"
             }
+        },
+        "alicloud:drds/polardbxBranch:PolardbxBranch": {
+            "description": "Creates a PolarDB-X database branch using an explicit database provider.",
+            "properties": {
+                "branchDbName": {
+                    "type": "string"
+                },
+                "branchName": {
+                    "type": "string",
+                    "description": "Unique branch name. A name is generated when omitted.",
+                    "replaceOnChanges": true
+                },
+                "createMillis": {
+                    "type": "number"
+                },
+                "createTime": {
+                    "type": "string"
+                },
+                "excludeTables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Exclude these tables.",
+                    "replaceOnChanges": true
+                },
+                "forkTso": {
+                    "type": "string"
+                },
+                "forkedFrom": {
+                    "type": "string"
+                },
+                "includeTables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Only include these tables.",
+                    "replaceOnChanges": true
+                },
+                "sourceDatabase": {
+                    "type": "string",
+                    "description": "Database to branch on the connected instance.",
+                    "replaceOnChanges": true
+                },
+                "status": {
+                    "type": "string"
+                },
+                "withData": {
+                    "type": "boolean",
+                    "description": "Copy data by default. Set to false for schema only.",
+                    "default": true,
+                    "replaceOnChanges": true
+                }
+            },
+            "required": [
+                "sourceDatabase",
+                "withData",
+                "branchDbName",
+                "forkTso",
+                "status",
+                "createTime",
+                "createMillis",
+                "forkedFrom"
+            ],
+            "inputProperties": {
+                "branchName": {
+                    "type": "string",
+                    "description": "Unique branch name. A name is generated when omitted.",
+                    "replaceOnChanges": true
+                },
+                "excludeTables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Exclude these tables.",
+                    "replaceOnChanges": true
+                },
+                "includeTables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Only include these tables.",
+                    "replaceOnChanges": true
+                },
+                "sourceDatabase": {
+                    "type": "string",
+                    "description": "Database to branch on the connected instance.",
+                    "replaceOnChanges": true
+                },
+                "withData": {
+                    "type": "boolean",
+                    "description": "Copy data by default. Set to false for schema only.",
+                    "default": true,
+                    "replaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "sourceDatabase"
+            ]
         },
         "alicloud:drds/polardbxInstance:PolardbxInstance": {
             "description": "Provides a Distributed Relational Database Service (DRDS) Polardbx Instance resource.\n\nPolarDB-X Database Instance.\n\nFor information about Distributed Relational Database Service (DRDS) Polardbx Instance and how to use it, see [What is Polardbx Instance](https://www.alibabacloud.com/help/en/polardb/polardb-for-xscale/api-createdbinstance-1).\n\n\u003e **NOTE:** Available since v1.211.0.\n\n## Example Usage\n\nBasic Usage\n\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as alicloud from \"@pulumi/alicloud\";\n\nconst config = new pulumi.Config();\nconst name = config.get(\"name\") || \"terraform-example\";\nconst _default = alicloud.getZones({\n    availableResourceCreation: \"VSwitch\",\n});\nconst example = new alicloud.vpc.Network(\"example\", {vpcName: name});\nconst exampleSwitch = new alicloud.vpc.Switch(\"example\", {\n    vpcId: example.id,\n    zoneId: _default.then(_default =\u003e _default.zones?.[0]?.id),\n    cidrBlock: \"172.16.0.0/24\",\n    vswitchName: name,\n});\nconst defaultPolardbxInstance = new alicloud.drds.PolardbxInstance(\"default\", {\n    topologyType: \"3azones\",\n    vswitchId: exampleSwitch.id,\n    primaryZone: \"ap-southeast-1a\",\n    cnNodeCount: 2,\n    dnClass: \"mysql.n4.medium.25\",\n    cnClass: \"polarx.x4.medium.2e\",\n    dnNodeCount: 2,\n    secondaryZone: \"ap-southeast-1b\",\n    tertiaryZone: \"ap-southeast-1c\",\n    vpcId: example.id,\n});\n```\n```python\nimport pulumi\nimport pulumi_alicloud as alicloud\n\nconfig = pulumi.Config()\nname = config.get(\"name\")\nif name is None:\n    name = \"terraform-example\"\ndefault = alicloud.get_zones(available_resource_creation=\"VSwitch\")\nexample = alicloud.vpc.Network(\"example\", vpc_name=name)\nexample_switch = alicloud.vpc.Switch(\"example\",\n    vpc_id=example.id,\n    zone_id=default.zones[0].id,\n    cidr_block=\"172.16.0.0/24\",\n    vswitch_name=name)\ndefault_polardbx_instance = alicloud.drds.PolardbxInstance(\"default\",\n    topology_type=\"3azones\",\n    vswitch_id=example_switch.id,\n    primary_zone=\"ap-southeast-1a\",\n    cn_node_count=2,\n    dn_class=\"mysql.n4.medium.25\",\n    cn_class=\"polarx.x4.medium.2e\",\n    dn_node_count=2,\n    secondary_zone=\"ap-southeast-1b\",\n    tertiary_zone=\"ap-southeast-1c\",\n    vpc_id=example.id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing AliCloud = Pulumi.AliCloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var config = new Config();\n    var name = config.Get(\"name\") ?? \"terraform-example\";\n    var @default = AliCloud.GetZones.Invoke(new()\n    {\n        AvailableResourceCreation = \"VSwitch\",\n    });\n\n    var example = new AliCloud.Vpc.Network(\"example\", new()\n    {\n        VpcName = name,\n    });\n\n    var exampleSwitch = new AliCloud.Vpc.Switch(\"example\", new()\n    {\n        VpcId = example.Id,\n        ZoneId = @default.Apply(@default =\u003e @default.Apply(getZonesResult =\u003e getZonesResult.Zones[0]?.Id)),\n        CidrBlock = \"172.16.0.0/24\",\n        VswitchName = name,\n    });\n\n    var defaultPolardbxInstance = new AliCloud.Drds.PolardbxInstance(\"default\", new()\n    {\n        TopologyType = \"3azones\",\n        VswitchId = exampleSwitch.Id,\n        PrimaryZone = \"ap-southeast-1a\",\n        CnNodeCount = 2,\n        DnClass = \"mysql.n4.medium.25\",\n        CnClass = \"polarx.x4.medium.2e\",\n        DnNodeCount = 2,\n        SecondaryZone = \"ap-southeast-1b\",\n        TertiaryZone = \"ap-southeast-1c\",\n        VpcId = example.Id,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud\"\n\t\"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/drds\"\n\t\"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcfg := config.New(ctx, \"\")\n\t\tname := \"terraform-example\"\n\t\tif param := cfg.Get(\"name\"); param != \"\" {\n\t\t\tname = param\n\t\t}\n\t\t_default, err := alicloud.GetZones(ctx, \u0026alicloud.GetZonesArgs{\n\t\t\tAvailableResourceCreation: pulumi.StringRef(\"VSwitch\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\texample, err := vpc.NewNetwork(ctx, \"example\", \u0026vpc.NetworkArgs{\n\t\t\tVpcName: pulumi.String(name),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\texampleSwitch, err := vpc.NewSwitch(ctx, \"example\", \u0026vpc.SwitchArgs{\n\t\t\tVpcId:       example.ID(),\n\t\t\tZoneId:      pulumi.String(_default.Zones[0].Id),\n\t\t\tCidrBlock:   pulumi.String(\"172.16.0.0/24\"),\n\t\t\tVswitchName: pulumi.String(name),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = drds.NewPolardbxInstance(ctx, \"default\", \u0026drds.PolardbxInstanceArgs{\n\t\t\tTopologyType:  pulumi.String(\"3azones\"),\n\t\t\tVswitchId:     exampleSwitch.ID(),\n\t\t\tPrimaryZone:   pulumi.String(\"ap-southeast-1a\"),\n\t\t\tCnNodeCount:   pulumi.Int(2),\n\t\t\tDnClass:       pulumi.String(\"mysql.n4.medium.25\"),\n\t\t\tCnClass:       pulumi.String(\"polarx.x4.medium.2e\"),\n\t\t\tDnNodeCount:   pulumi.Int(2),\n\t\t\tSecondaryZone: pulumi.String(\"ap-southeast-1b\"),\n\t\t\tTertiaryZone:  pulumi.String(\"ap-southeast-1c\"),\n\t\t\tVpcId:         example.ID(),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    alicloud = {\n      source = \"pulumi/alicloud\"\n    }\n  }\n}\n\ndata \"alicloud_zones\" \"default\" {\n  available_resource_creation = \"VSwitch\"\n}\n\nresource \"alicloud_vpc_network\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  vpc_name = var.name\n}\nresource \"alicloud_vpc_switch\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  vpc_id       = alicloud_vpc_network.example.id\n  zone_id      = data.alicloud_zones.default.zones[0].id\n  cidr_block   = \"172.16.0.0/24\"\n  vswitch_name = var.name\n}\nresource \"alicloud_drds_polardbx_instance\" \"default\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  topology_type  = \"3azones\"\n  vswitch_id     = alicloud_vpc_switch.example.id\n  primary_zone   = \"ap-southeast-1a\"\n  cn_node_count  = \"2\"\n  dn_class       = \"mysql.n4.medium.25\"\n  cn_class       = \"polarx.x4.medium.2e\"\n  dn_node_count  = \"2\"\n  secondary_zone = \"ap-southeast-1b\"\n  tertiary_zone  = \"ap-southeast-1c\"\n  vpc_id         = alicloud_vpc_network.example.id\n}\nvariable \"name\" {\n  type    = string\n  default = \"terraform-example\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.alicloud.AlicloudFunctions;\nimport com.pulumi.alicloud.inputs.GetZonesArgs;\nimport com.pulumi.alicloud.vpc.Network;\nimport com.pulumi.alicloud.vpc.NetworkArgs;\nimport com.pulumi.alicloud.vpc.Switch;\nimport com.pulumi.alicloud.vpc.SwitchArgs;\nimport com.pulumi.alicloud.drds.PolardbxInstance;\nimport com.pulumi.alicloud.drds.PolardbxInstanceArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var config = ctx.config();\n        final var name = config.get(\"name\").orElse(\"terraform-example\");\n        final var default = AlicloudFunctions.getZones(GetZonesArgs.builder()\n            .availableResourceCreation(\"VSwitch\")\n            .build());\n\n        var example = new Network(\"example\", NetworkArgs.builder()\n            .vpcName(name)\n            .build());\n\n        var exampleSwitch = new Switch(\"exampleSwitch\", SwitchArgs.builder()\n            .vpcId(example.id())\n            .zoneId(default_.zones()[0].id())\n            .cidrBlock(\"172.16.0.0/24\")\n            .vswitchName(name)\n            .build());\n\n        var defaultPolardbxInstance = new PolardbxInstance(\"defaultPolardbxInstance\", PolardbxInstanceArgs.builder()\n            .topologyType(\"3azones\")\n            .vswitchId(exampleSwitch.id())\n            .primaryZone(\"ap-southeast-1a\")\n            .cnNodeCount(2)\n            .dnClass(\"mysql.n4.medium.25\")\n            .cnClass(\"polarx.x4.medium.2e\")\n            .dnNodeCount(2)\n            .secondaryZone(\"ap-southeast-1b\")\n            .tertiaryZone(\"ap-southeast-1c\")\n            .vpcId(example.id())\n            .build());\n\n    }\n}\n```\n```yaml\nconfiguration:\n  name:\n    type: string\n    default: terraform-example\nresources:\n  example:\n    type: alicloud:vpc:Network\n    properties:\n      vpcName: ${name}\n  exampleSwitch:\n    type: alicloud:vpc:Switch\n    name: example\n    properties:\n      vpcId: ${example.id}\n      zoneId: ${default.zones[0].id}\n      cidrBlock: 172.16.0.0/24\n      vswitchName: ${name}\n  defaultPolardbxInstance:\n    type: alicloud:drds:PolardbxInstance\n    name: default\n    properties:\n      topologyType: 3azones\n      vswitchId: ${exampleSwitch.id}\n      primaryZone: ap-southeast-1a\n      cnNodeCount: '2'\n      dnClass: mysql.n4.medium.25\n      cnClass: polarx.x4.medium.2e\n      dnNodeCount: '2'\n      secondaryZone: ap-southeast-1b\n      tertiaryZone: ap-southeast-1c\n      vpcId: ${example.id}\nvariables:\n  default:\n    fn::invoke:\n      function: alicloud:getZones\n      arguments:\n        availableResourceCreation: VSwitch\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n\n📚 Need more examples? VIEW MORE EXAMPLES\n\n## Import\n\nDistributed Relational Database Service (DRDS) Polardbx Instance can be imported using the id, e.g.\n\n```sh\n$ pulumi import alicloud:drds/polardbxInstance:PolardbxInstance example \u003cid\u003e\n```\n\n",

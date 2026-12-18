@@ -37,6 +37,10 @@ class ProviderArgs:
                  max_retry_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  mns_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  ots_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_tls: pulumi.Input[Optional[_builtins.bool]] = None,
+                 polardbx_username: pulumi.Input[Optional[_builtins.str]] = None,
                  profile: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
@@ -60,6 +64,10 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.str] ecs_role_name: The RAM Role Name attached on a ECS instance for API operations. You can retrieve this from the 'Access Control' section of the Alibaba Cloud console.
         :param pulumi.Input['ProviderFeaturesArgs'] features: Customize the behaviour of certain resources. Every toggle it holds is optional, and leaving the block out keeps the provider's default behaviour.
         :param pulumi.Input[_builtins.int] max_retry_timeout: The maximum retry timeout of the request.
+        :param pulumi.Input[_builtins.str] polardbx_endpoint: PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+        :param pulumi.Input[_builtins.str] polardbx_password: Password of the database user.
+        :param pulumi.Input[_builtins.bool] polardbx_tls: Verify the server certificate using TLS (default true).
+        :param pulumi.Input[_builtins.str] polardbx_username: PolarDB-X database user.
         :param pulumi.Input[_builtins.str] profile: The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
         :param pulumi.Input[_builtins.str] region: The region where Alibaba Cloud operations will take place. Examples are cn-beijing, cn-hangzhou, eu-central-1, etc.
         :param pulumi.Input[_builtins.str] secret_key: The secret key for API operations. You can retrieve this from the 'Security Management' section of the Alibaba Cloud console.
@@ -117,6 +125,14 @@ class ProviderArgs:
             pulumi.log.warn("""ots_instance_name is deprecated: Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.""")
         if ots_instance_name is not None:
             pulumi.set(__self__, "ots_instance_name", ots_instance_name)
+        if polardbx_endpoint is not None:
+            pulumi.set(__self__, "polardbx_endpoint", polardbx_endpoint)
+        if polardbx_password is not None:
+            pulumi.set(__self__, "polardbx_password", polardbx_password)
+        if polardbx_tls is not None:
+            pulumi.set(__self__, "polardbx_tls", polardbx_tls)
+        if polardbx_username is not None:
+            pulumi.set(__self__, "polardbx_username", polardbx_username)
         if profile is None:
             profile = _utilities.get_env('ALICLOUD_PROFILE')
         if profile is not None:
@@ -329,6 +345,54 @@ class ProviderArgs:
         pulumi.set(self, "ots_instance_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="polardbxEndpoint")
+    def polardbx_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+        """
+        return pulumi.get(self, "polardbx_endpoint")
+
+    @polardbx_endpoint.setter
+    def polardbx_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "polardbx_endpoint", value)
+
+    @_builtins.property
+    @pulumi.getter(name="polardbxPassword")
+    def polardbx_password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Password of the database user.
+        """
+        return pulumi.get(self, "polardbx_password")
+
+    @polardbx_password.setter
+    def polardbx_password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "polardbx_password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="polardbxTls")
+    def polardbx_tls(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Verify the server certificate using TLS (default true).
+        """
+        return pulumi.get(self, "polardbx_tls")
+
+    @polardbx_tls.setter
+    def polardbx_tls(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "polardbx_tls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="polardbxUsername")
+    def polardbx_username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        PolarDB-X database user.
+        """
+        return pulumi.get(self, "polardbx_username")
+
+    @polardbx_username.setter
+    def polardbx_username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "polardbx_username", value)
+
+    @_builtins.property
     @pulumi.getter
     def profile(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -475,6 +539,10 @@ class Provider(pulumi.ProviderResource):
                  max_retry_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  mns_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  ots_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_tls: pulumi.Input[Optional[_builtins.bool]] = None,
+                 polardbx_username: pulumi.Input[Optional[_builtins.str]] = None,
                  profile: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
@@ -505,6 +573,10 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.str] ecs_role_name: The RAM Role Name attached on a ECS instance for API operations. You can retrieve this from the 'Access Control' section of the Alibaba Cloud console.
         :param pulumi.Input[Union['ProviderFeaturesArgs', 'ProviderFeaturesArgsDict']] features: Customize the behaviour of certain resources. Every toggle it holds is optional, and leaving the block out keeps the provider's default behaviour.
         :param pulumi.Input[_builtins.int] max_retry_timeout: The maximum retry timeout of the request.
+        :param pulumi.Input[_builtins.str] polardbx_endpoint: PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+        :param pulumi.Input[_builtins.str] polardbx_password: Password of the database user.
+        :param pulumi.Input[_builtins.bool] polardbx_tls: Verify the server certificate using TLS (default true).
+        :param pulumi.Input[_builtins.str] polardbx_username: PolarDB-X database user.
         :param pulumi.Input[_builtins.str] profile: The profile for API operations. If not set, the default profile created with `aliyun configure` will be used.
         :param pulumi.Input[_builtins.str] region: The region where Alibaba Cloud operations will take place. Examples are cn-beijing, cn-hangzhou, eu-central-1, etc.
         :param pulumi.Input[_builtins.str] secret_key: The secret key for API operations. You can retrieve this from the 'Security Management' section of the Alibaba Cloud console.
@@ -559,6 +631,10 @@ class Provider(pulumi.ProviderResource):
                  max_retry_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  mns_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  ots_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 polardbx_tls: pulumi.Input[Optional[_builtins.bool]] = None,
+                 polardbx_username: pulumi.Input[Optional[_builtins.str]] = None,
                  profile: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
@@ -598,6 +674,10 @@ class Provider(pulumi.ProviderResource):
             __props__.__dict__["max_retry_timeout"] = pulumi.Output.from_input(max_retry_timeout).apply(pulumi.runtime.to_json) if max_retry_timeout is not None else None
             __props__.__dict__["mns_endpoint"] = mns_endpoint
             __props__.__dict__["ots_instance_name"] = ots_instance_name
+            __props__.__dict__["polardbx_endpoint"] = polardbx_endpoint
+            __props__.__dict__["polardbx_password"] = None if polardbx_password is None else pulumi.Output.secret(polardbx_password)
+            __props__.__dict__["polardbx_tls"] = pulumi.Output.from_input(polardbx_tls).apply(pulumi.runtime.to_json) if polardbx_tls is not None else None
+            __props__.__dict__["polardbx_username"] = polardbx_username
             if profile is None:
                 profile = _utilities.get_env('ALICLOUD_PROFILE')
             __props__.__dict__["profile"] = profile
@@ -613,6 +693,8 @@ class Provider(pulumi.ProviderResource):
             __props__.__dict__["sign_version"] = pulumi.Output.from_input(sign_version).apply(pulumi.runtime.to_json) if sign_version is not None else None
             __props__.__dict__["skip_region_validation"] = pulumi.Output.from_input(skip_region_validation).apply(pulumi.runtime.to_json) if skip_region_validation is not None else None
             __props__.__dict__["source_ip"] = source_ip
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["polardbxPassword"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Provider, __self__).__init__(
             'alicloud',
             resource_name,
@@ -687,6 +769,30 @@ class Provider(pulumi.ProviderResource):
     @_utilities.deprecated("""Field 'ots_instance_name' has been deprecated from provider version 1.10.0. New field 'instance_name' of resource 'alicloud_ots_table' instead.""")
     def ots_instance_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "ots_instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="polardbxEndpoint")
+    def polardbx_endpoint(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        PolarDB-X CN host:port. Use a dedicated provider instance for database branches.
+        """
+        return pulumi.get(self, "polardbx_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="polardbxPassword")
+    def polardbx_password(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Password of the database user.
+        """
+        return pulumi.get(self, "polardbx_password")
+
+    @_builtins.property
+    @pulumi.getter(name="polardbxUsername")
+    def polardbx_username(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        PolarDB-X database user.
+        """
+        return pulumi.get(self, "polardbx_username")
 
     @_builtins.property
     @pulumi.getter
