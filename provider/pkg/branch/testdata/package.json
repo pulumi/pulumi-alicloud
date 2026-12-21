@@ -1,0 +1,10 @@
+{
+  "name": "pxnative",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "@pulumi/pulumi": "3.280.0",
+    "mysql2": "3.27.0",
+    "typescript": "5.9.3"
+  }
+}

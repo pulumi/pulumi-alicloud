@@ -34,6 +34,7 @@ import (
 	shimv2 "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim/sdk-v2"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
 
+	"github.com/pulumi/pulumi-alicloud/provider/v4/pkg/branch"
 	"github.com/pulumi/pulumi-alicloud/provider/v4/pkg/version"
 )
 
@@ -388,6 +389,7 @@ func Provider() tfbridge.ProviderInfo {
 		GitHubOrg:    "aliyun",
 		Repository:   "https://github.com/pulumi/pulumi-alicloud",
 		MetadataInfo: tfbridge.NewProviderMetadata(metadata),
+		MuxWith:      []tfbridge.MuxProvider{branch.Mixin{}},
 		DocRules:     &tfbridge.DocRuleInfo{EditRules: docEditRules},
 		Config: map[string]*tfbridge.SchemaInfo{
 			"ecs_role_name": {
